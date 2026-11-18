@@ -1,4 +1,13 @@
 {
+  "nameBuilder": {
+    "previewTitle": "Your team name will be:",
+    "previewLabel": "Chosen team name: {{name}}",
+    "randomButton": "Randomize a fun name!",
+    "randomButtonLabel": "Randomize a team name",
+    "randomButtonHint": "Picks a random mascot and adjective",
+    "adjLabel": "1. Pick the first word:",
+    "nounLabel": "2. Pick the team mascot:"
+  },
   "o0": {
     "heading": "Which language do you want to use?",
     "sub": "You can change the language again later if you want.",
@@ -15,14 +24,24 @@
   "o1a": {
     "heading": "We couldn't find a team with the code {{inviteCode}}",
     "sub": "Is it a new team? Give it a name and we'll create it for you.",
+    "subUnder13": "Choose a safe and fun name for your team!",
     "nameLabel": "Team name",
-    "namePlaceholder": "e.g. IBK Falcons U13",
+    "namePlaceholder": "E.g. Snabba Falkarna",
     "permanentTip": "The name can't be changed later, so double-check it's right!",
     "createButton": "Create the team",
+    "createButtonWithParam": "Create team: {{name}}",
     "wrongCode": "I think I typed the code wrong",
     "headingNew": "Start a new team",
     "codeInfo": "You'll get the team's code as soon as the team is created — share it with your teammates so they can join.",
-    "haveCode": "I have a team code"
+    "haveCode": "I have a team code",
+    "useCustomNameLink": "✏️ I want to write my own team name instead",
+    "useBuilderLink": "← Back to the name builder",
+    "customRulesHint": "💡 No real names, ages or birth years (like U13 or 2015). All names are checked.",
+    "nameTooShort": "At least 3 characters required.",
+    "nameTooLong": "Maximum 24 characters.",
+    "errorAgeCodes": "Team name cannot contain age or gender codes (like P15 or U13).",
+    "errorYear": "Team name cannot contain birth years (like 2015).",
+    "errorDigits": "Maximum 2 digits are allowed in the team name."
   },
   "o2": {
     "heading": "Joining {{teamName}}?",

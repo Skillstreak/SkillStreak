@@ -48,5 +48,55 @@
     "golf": {
       "name": "Golf"
     }
+  },
+  "villageDrill": {
+    "safetyTitle": "SAFETY FIRST",
+    "safetyWarning": "Stop immediately if it hurts or you feel dizzy!",
+    "safetyZone": "Clear space at least 2 x 2 meters. No glass tables or sharp corners.",
+    "safetyFootwear": "Train barefoot or in non-slip shoes. Never jump in socks on slippery floors!",
+    "safetyCountdown": "Start training timer ({{seconds}}s)",
+    "startButton": "Start training timer (1 pt/min) ⏱️",
+    "startPlayOnlyButton": "Start exercise just for fun ⏱️",
+    "screenLockHint": "Screen can be locked",
+    "instructionsTitle": "HOW TO DO IT:",
+    "closeButton": "Close exercise"
+  },
+  "villageTimer": {
+    "pointsPill": "🔥 +{{count}} points to the team",
+    "pointsPillCapped": "🌟 Free training (Daily cap reached)",
+    "nextPointIn": "Next point in {{seconds}} s",
+    "pointEarnedJustNow": "Point registered! 🎉",
+    "dailyCapHint": "Daily limit: 60 minutes (max 60 pts to team)",
+    "dailyCapReachedHint": "Your body is resting – you are training just for fun!",
+    "pause": "⏸️  Pause exercise",
+    "resume": "▶️  Continue training",
+    "finish": "⏹️  Finish and save session",
+    "cancel": "Cancel without saving",
+    "screenLockHint": "🔒 Screen can be locked",
+    "a11yTimerLabel": "Training time: {{time}}",
+    "a11yPointsLabel": "{{count}} points to the team",
+    "a11yPointsCappedLabel": "Free training, daily cap reached for today",
+    "a11yMinuteAnnouncement": "{{minutes}} minutes completed. {{points}} points to the team."
+  },
+  "restBanner": {
+    "heading": "Your body needs rest!",
+    "body": "You have earned the max points for your team today (60 pts)! 🌟 Your body needs to rest, drink water, and eat a snack. You can still practice for fun, but no more points will be added today.",
+    "accessibilityLabel": "Your body needs rest! You have earned max points for your team today ({{minutes}} points). You can practice for fun, but no more points are added today.",
+    "pointsBadge": "{{points}} pts done 🌟"
+  },
+  "finishCelebration": {
+    "title": "GREAT WORK!",
+    "subTitle": "You completed {{drillName}} in awesome style!",
+    "yourPoints": "+{{points}} POINTS",
+    "durationLabel": "Time: {{minutes}} min {{seconds}} s",
+    "underOneMinuteTitle": "Awesome that you got started!",
+    "underOneMinuteNote": "The workout was shorter than 1 minute so no points were logged this time. Every effort counts – try again whenever you want!",
+    "teamPotHeader": "TEAM POT TOWARDS WORLD CUP GOLD",
+    "teamPotProgress": "{{current}} / {{target}} points",
+    "teamPotAdded": "+{{added}} points added just now!",
+    "streakTitle": "TEAM STREAK: {{days}} DAYS IN A ROW!",
+    "streakDescription": "Your workout keeps the team streak strong! 🔥",
+    "toVillageButton": "Go to arena in Village →",
+    "toHomeButton": "Done for today / Home screen"
   }
 }

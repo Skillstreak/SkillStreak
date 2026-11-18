@@ -12,6 +12,10 @@
       {
         "include": "drills/library/*.md",
         "outDir": "dist"
+      },
+      {
+        "include": "drills/data/*.json",
+        "outDir": "dist"
       }
     ]
   }

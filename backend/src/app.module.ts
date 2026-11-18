@@ -42,6 +42,7 @@ import { AccountLinkModule } from './account-link/account-link.module';
 import { PublicSharingModule } from './public-sharing/public-sharing.module';
 import { VideoClipsModule } from './video-clips/video-clips.module';
 import { WeeklyGoalModule } from './weekly-goal/weekly-goal.module';
+import { VillageModule } from './village/village.module';
 
 @Module({
   imports: [
@@ -172,6 +173,7 @@ import { WeeklyGoalModule } from './weekly-goal/weekly-goal.module';
     // behind ADR-0023 Part B's AdminAuthGuard. Decision 10's planning
     // endpoints and its step-up re-auth are not built.
     AdminModule,
+    VillageModule,
   ],
   providers: [
     {

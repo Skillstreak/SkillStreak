@@ -1,0 +1,550 @@
+[
+  {
+    "id": "innebandy_sidledshopp_teknik_v1",
+    "sport": "innebandy",
+    "slug": "innebandy-sidledshopp-teknik-v1",
+    "title": "Innebandy: Sidledshopp och klubbkontroll",
+    "duration_minutes": 3,
+    "points_rate": 1,
+    "security_banner": "⚠️ SÄKERHET FÖRST: Hoppa ALDRIG över en hård klubba! Använd alltid en mjuk rullad handduk som hinder. ⚠️ Hoppa ALDRIG i vanliga strumpor på trä-, parkett- eller laminatgolv! Träna barfota med bra fäste, med halksockor eller i inneskor med gummisula. Håll klubbladet lågt under knähöjd. Landa mjukt på böjda knän. Fri yta minst 2 x 2 meter utan glasbord, TV eller vassa hörn. ⚠️ Avbryt omedelbart om det gör ont eller om du känner dig yr!",
+    "equipment_home_0kr": "Kvast-/moppskaft med mjuk socka tejpad i änden (om klubba saknas), tejpad sockboll, rullad badhandduk som hopphinder",
+    "age_band": "9-13",
+    "ageBand": "11-13",
+    "focus": "teknik",
+    "arena": "floorball",
+    "village_zone": "rink",
+    "mascot_id": "hare_floorball",
+    "bot_screen_name": "CoachHare",
+    "difficulty": "Medel",
+    "safety_seconds": 6,
+    "safety_zone_meters": "2x2",
+    "video_prompt_disabled_under_13": true,
+    "commercial_product_placement": false,
+    "disclaimer_required": true,
+    "locale": "sv",
+    "author": "Anonym tränare",
+    "author_consented_named": false,
+    "coach_reviewed": true,
+    "source_note": "Skillstreak Village hemmaträning (I-004), Produkt 2026-11-13 (J1-J6)",
+    "intro": "Kombinerar sidledshopp med klubbkontroll. Ett pass anpassat för hemmamiljö som tränar spänst, balans och klubbkänsla.",
+    "setup": "En innebandyklubba (eller kvastskaft med tejpad socka), mjuk boll (eller sockboll) och en rullad handduk som hopphinder på golvet. Minst 2 x 2 meter fri yta. Träna barfota med bra fäste eller i inneskor – hoppa aldrig i vanliga strumpor på glatt golv.",
+    "steps": [
+      [
+        "Lägg ut linjen (1 min)",
+        "Rulla ihop en handduk och lägg den platt på golvet framför dig. Lägg bollen på ena sidan."
+      ],
+      [
+        "Grundposition och klubbfattning (1 min)",
+        "Fatta klubban med två händer i bekväm grundposition. Böj lätt på knäna och håll klubbladet under knähöjd."
+      ],
+      [
+        "Hopp och bollkontroll (1 min)",
+        "Ta ett mjukt sidledshopp över handduken med båda fötterna. Landa mjukt och fjädrande. Fånga direkt bollen med klubbladet och för den mjukt fram och tillbaka. Hoppa tillbaka till andra sidan och upprepa."
+      ]
+    ],
+    "coach_tips": "Påminn om att tyst landning innebär skonsam och rätt böjning i knän och fotleder. Håll blicken lyft från golvet.",
+    "cheer_text": "Stabilt fotarbete! Du bygger snabbhet och klubbkänsla som ger fördel i varje sargvinst."
+  },
+  {
+    "id": "innebandy_zorro_kontroll_v1",
+    "sport": "innebandy",
+    "slug": "innebandy-zorro-kontroll-v1",
+    "title": "Innebandy: Zorro-kontroll och mjuk åtta",
+    "duration_minutes": 2,
+    "points_rate": 1,
+    "security_banner": "⚠️ SÄKERHET FÖRST: Håll alltid klubban lågt! Bladet får aldrig lyftas över midjehöjd. Träna på en matta för att dämpa ljud och skydda golvet. Se till att ingen står bakom dig! Fri yta minst 2 x 2 meter utan glasbord, TV eller vassa hörn. ⚠️ Avbryt omedelbart om det gör ont eller om du känner dig yr!",
+    "equipment_home_0kr": "Tennisboll eller mjuk sockboll på en vardagsrumsmatta, innebandyklubba eller kvastskaft med strumpa",
+    "age_band": "9-13",
+    "ageBand": "11-13",
+    "focus": "teknik",
+    "arena": "floorball",
+    "village_zone": "rink",
+    "mascot_id": "hare_floorball",
+    "bot_screen_name": "CoachHare",
+    "difficulty": "Lätt/Medel",
+    "safety_seconds": 6,
+    "safety_zone_meters": "2x2",
+    "video_prompt_disabled_under_13": true,
+    "commercial_product_placement": false,
+    "disclaimer_required": true,
+    "locale": "sv",
+    "author": "Anonym tränare",
+    "author_consented_named": false,
+    "coach_reviewed": true,
+    "source_note": "Skillstreak Village hemmaträning (I-004), Produkt 2026-11-13 (J1-J6)",
+    "intro": "Tränar mjuk bollkontroll och handledsrörlighet i hemmiljö.",
+    "setup": "Innebandyklubba, mjuk skumboll eller innebandyboll på en dämpande vardagsrumsmatta. Fri yta på minst 2 x 2 meter.",
+    "steps": [
+      [
+        "Låg grundposition (1 min)",
+        "Stå med fötterna axelbrett isär och lätt böjda knän. Håll klubban med avslappnade händer där övre handen styr och nedre stöttar mjukt."
+      ],
+      [
+        "Måla en liggande åtta (1 min)",
+        "Rulla bollen mjukt på mattan i en liggande åtta. Vinkla bladet mjukt över bollen vid varje kurva så att bollen hela tiden klistras mot bladet. Försök hålla bollen på bladet i 3 sekunder utan att den trillar av innan du rullar vidare."
+      ]
+    ],
+    "coach_tips": "Mjuka handleder är nyckeln. Klubban ska kännas som en pensel mot mattan utan ryckiga rörelser.",
+    "cheer_text": "Grymt handledsarbete! Med den här bollkänslan kommer du kunna dribbla förbi vilket försvar som helst."
+  },
+  {
+    "id": "fotboll_sulduttar_snabbhet_v1",
+    "sport": "fotboll",
+    "slug": "fotboll-sulduttar-snabbhet-v1",
+    "title": "Fotboll: Sul-duttar och snabba fötter",
+    "duration_minutes": 2,
+    "points_rate": 1,
+    "security_banner": "⚠️ SÄKERHET FÖRST: Trampa ALDRIG med full kroppsvikt på bollen – då kan du halka! Dutta bara fjäderlätt med tåspetsen/främre fotsulan. Fri yta minst 2 x 2 meter utan glasbord, TV eller vassa hörn. ⚠️ Avbryt omedelbart om det gör ont eller om du känner dig yr!",
+    "equipment_home_0kr": "Liten gummiboll, mjuk prydnadskudde eller en hårt rullad sockboll",
+    "age_band": "9-13",
+    "ageBand": "9-11",
+    "focus": "teknik",
+    "arena": "soccer",
+    "village_zone": "pitch",
+    "mascot_id": "cheetah",
+    "bot_screen_name": "CheetahLeo",
+    "difficulty": "Lätt",
+    "safety_seconds": 6,
+    "safety_zone_meters": "2x2",
+    "video_prompt_disabled_under_13": true,
+    "commercial_product_placement": false,
+    "disclaimer_required": true,
+    "locale": "sv",
+    "author": "Anonym tränare",
+    "author_consented_named": false,
+    "coach_reviewed": true,
+    "source_note": "Skillstreak Village hemmaträning (I-004), Produkt 2026-11-13 (J1-J6)",
+    "intro": "Tränar snabbhet, balans och fot-öga-koordination med fjäderlätt bollkontakt.",
+    "setup": "En mjuk boll, futsalboll eller rullad sockboll. Minst 2 x 2 meter fri yta. Träna i strumpor med halkskydd, barfota eller i inneskor.",
+    "steps": [
+      [
+        "Placera bollen (30 sek)",
+        "Lägg bollen på golvet framför dig. Hitta en upprätt och fjädrande balans på tårna."
+      ],
+      [
+        "Rytm och växling (1 min)",
+        "Dutta försiktigt med höger fotsula på bollens ovansida utan att flytta den. Hoppa lätt och byt till vänster fotsula. Hitta en jämn trumtakt där bollen ligger blickstilla."
+      ],
+      [
+        "Lyft blicken (30 sek)",
+        "När takten sitter, lyft blicken från golvet och titta rakt framåt medan fötterna fortsätter arbeta."
+      ]
+    ],
+    "coach_tips": "Föreställ dig att bollen är ett ägg som inte får spricka. Fjäderlätta duttar ger snabbare fötter.",
+    "cheer_text": "Snabba fötter! 50 lätta duttar ger dig reflexer och förstatouch som proffsen."
+  },
+  {
+    "id": "fotboll_forstatouch_kudde_v1",
+    "sport": "fotboll",
+    "slug": "fotboll-forstatouch-kudde-v1",
+    "title": "Fotboll: Förstatouch och vardagsrumsvägg mot kudde",
+    "duration_minutes": 3,
+    "points_rate": 1,
+    "security_banner": "⚠️ SÄKERHET FÖRST: Spela bara med mjuka passningar längs marken! Skjut ALDRIG hårda skott inomhus. Placera kudden mot en stabil vägg utan tavlor eller lampor ovanför. Fri yta minst 2 x 2 meter utan glasbord, TV eller vassa hörn. ⚠️ Avbryt omedelbart om det gör ont eller om du känner dig yr!",
+    "equipment_home_0kr": "Tjock prydnadskudde, ihoprullad filt eller madrass mot vägg, mjuk skumboll eller sockboll",
+    "age_band": "9-13",
+    "ageBand": "11-13",
+    "focus": "teknik",
+    "arena": "soccer",
+    "village_zone": "pitch",
+    "mascot_id": "lion",
+    "bot_screen_name": "KeeperLeo",
+    "difficulty": "Lätt/Medel",
+    "safety_seconds": 6,
+    "safety_zone_meters": "2x2",
+    "video_prompt_disabled_under_13": true,
+    "commercial_product_placement": false,
+    "disclaimer_required": true,
+    "locale": "sv",
+    "author": "Anonym tränare",
+    "author_consented_named": false,
+    "coach_reviewed": true,
+    "source_note": "Skillstreak Village hemmaträning (I-004), Produkt 2026-11-13 (J1-J6)",
+    "intro": "Tränar förstatouch, dämpning och passningsprecision med en mjuk soffkudde som bollplank.",
+    "setup": "Mjuk skumboll eller sockboll, en soffkudde lutad mot en stadig vägg eller soffkant. Fri yta minst 2 x 2 meter.",
+    "steps": [
+      [
+        "Placera kudden (1 min)",
+        "Ställ en tjock kudde på golvet mot en stabil vägg eller soffkant. Backa två steg (cirka 1,5–2 meter)."
+      ],
+      [
+        "Pass och dämpning (1 min)",
+        "Rulla iväg bollen med insidan av foten mot kuddens mitt. När bollen studsar tillbaka, möt den med insidan av andra foten med en mjuk stötdämpande rörelse."
+      ],
+      [
+        "Växla fötter (1 min)",
+        "Passa med höger, dämpa med vänster. Passa med vänster, dämpa med höger. Räkna hur många kontrollerade mottagningar du klarar i rad."
+      ]
+    ],
+    "coach_tips": "Foten ska backa en aning precis vid bollträffen för att absorbera farten, precis som en stötdämpare.",
+    "cheer_text": "Briljant bollkontroll! En bra förstatouch sparar sekunder på matchplanen."
+  },
+  {
+    "id": "fys_kneetucks_sliders_core_v1",
+    "sport": "fys",
+    "slug": "fys-kneetucks-sliders-core-v1",
+    "title": "Allmänfys: Sock-sliders och bålstyrka i planka",
+    "duration_minutes": 2,
+    "points_rate": 1,
+    "security_banner": "⚠️ SÄKERHET FÖRST: Häng inte i svanken! Håll ryggen rak som ett stabilt bord. Händerna måste placeras på ett halkfritt underlag med stabilt grepp (t.ex. yogamatta eller torra händer på fast golv) så att överkroppen inte glider framåt. Händerna rakt under axlarna. Fri yta minst 2 x 2 meter utan glasbord, TV eller vassa hörn. ⚠️ Avbryt omedelbart om det gör ont eller om du känner dig yr!",
+    "equipment_home_0kr": "Glatta strumpor på parkett/linoleum ELLER handduk/trasa under tårna; två papperstallrikar på matta; halkfritt underlag för händer",
+    "age_band": "9-13",
+    "ageBand": "11-13",
+    "focus": "fys",
+    "arena": "athletics",
+    "village_zone": "track",
+    "mascot_id": "bear",
+    "bot_screen_name": "BearBjorn",
+    "difficulty": "Medel/Utmanande",
+    "safety_seconds": 6,
+    "safety_zone_meters": "2x2",
+    "video_prompt_disabled_under_13": true,
+    "commercial_product_placement": false,
+    "disclaimer_required": true,
+    "locale": "sv",
+    "author": "Anonym tränare",
+    "author_consented_named": false,
+    "coach_reviewed": true,
+    "source_note": "Skillstreak Village hemmaträning (I-004), Produkt 2026-11-13 (J1-J6)",
+    "intro": "Tränar bålstabilitet, magmuskler och axelstyrka med glidande rörelser.",
+    "setup": "Glatta strumpor på halt golv eller en liten handduk under tårna. Händerna vilar på ett halkfritt underlag (t.ex. matta). Minst 2 x 2 meter fri yta.",
+    "steps": [
+      [
+        "Intag plankposition (30 sek)",
+        "Ställ dig i en hög armhävningsposition med händerna rakt under axlarna på ett fast underlag och tårna på handduken/strumporna."
+      ],
+      [
+        "Knädrag / sliders (1 min)",
+        "Spänn magen och dra långsamt båda knäna framåt mot bröstet genom att glida med fötterna längs golvet. Skjut sedan kontrollerat tillbaka fötterna till rak planka."
+      ],
+      [
+        "Kontrollerad repetition (30 sek)",
+        "Kör 3 omgångar à 30 sekunder med 15 sekunders vila. Håll kroppen rak utan att svacka i ländryggen."
+      ]
+    ],
+    "coach_tips": "Fem långsamma och kontrollerade repetitioner bygger mer stabilitet än femton stressade. Håll ryggen stabil som ett bord.",
+    "cheer_text": "Otrolig bålstyrka! Starka magmuskler skyddar ryggen och ger dig kraft i alla sporter."
+  },
+  {
+    "id": "agility_reflex_vandningsbana_v1",
+    "sport": "fys",
+    "slug": "agility-reflex-vandningsbana-v1",
+    "title": "Koordination: Mjuk hinderbana och reflexvändning",
+    "duration_minutes": 3,
+    "points_rate": 1,
+    "security_banner": "⚠️ SÄKERHET FÖRST: Använd BARA helt mjuka saker som hinder (t.ex. strumpor eller tofflor). ⚠️ Trampa ALDRIG på de utlagda strumporna – de kan glida som skridskor på golvet! Kör övningen barfota med bra fäste eller med halkskydd. Använd ALDRIG hårda koner, böcker eller flaskor som man kan stuka foten på! Fri yta minst 2 x 2 meter utan glasbord, TV eller vassa hörn. ⚠️ Avbryt omedelbart om det gör ont eller om du känner dig yr!",
+    "equipment_home_0kr": "3-4 rullade sockor, mjuka tofflor eller små kuddar utlagda med 50 cm mellanrum",
+    "age_band": "9-13",
+    "ageBand": "11-13",
+    "focus": "fys",
+    "arena": "athletics",
+    "village_zone": "track",
+    "mascot_id": "lynx",
+    "bot_screen_name": "LynxLova",
+    "difficulty": "Lätt/Medel",
+    "safety_seconds": 6,
+    "safety_zone_meters": "2x2",
+    "video_prompt_disabled_under_13": true,
+    "commercial_product_placement": false,
+    "disclaimer_required": true,
+    "locale": "sv",
+    "author": "Anonym tränare",
+    "author_consented_named": false,
+    "coach_reviewed": true,
+    "source_note": "Skillstreak Village hemmaträning (I-004), Produkt 2026-11-13 (J1-J6)",
+    "intro": "Tränar agility, fotarbete och snabba vändningar på liten yta.",
+    "setup": "3–4 mjuka strumpor eller tofflor utlagda i en rak linje med ett stort stegs mellanrum. Minst 2 x 2 meter fri yta. Träna barfota med bra fäste eller med halksockor.",
+    "steps": [
+      [
+        "Bygg banan (1 min)",
+        "Lägg ut strumporna i en rak linje. Trampa aldrig på dem – de fungerar endast som visuella slalommarkörer."
+      ],
+      [
+        "Slalom och kvicka fötter (1 min)",
+        "Trippla snabbt på tårna i sicksack mellan markörerna utan att vidröra dem."
+      ],
+      [
+        "Vändning och sidledsretur (1 min)",
+        "Bromsa mjukt vid sista strumpan, vänd 180 grader med låg tyngdpunkt och ta snabba sidleds-chassésteg tillbaka till startlinjen."
+      ]
+    ],
+    "coach_tips": "Korta, snabba steg och låg tyngdpunkt ger maximal kontroll i vändningen.",
+    "cheer_text": "Blixtrande snabbhet! Den här typen av fotarbete gör dig svårstoppad i alla lagidrotter."
+  },
+  {
+    "id": "badminton_skuggfotarbete_splitstep_v1",
+    "sport": "badminton",
+    "slug": "badminton-skuggfotarbete-splitstep-v1",
+    "title": "Badminton: Skuggfotarbete och split-step",
+    "duration_minutes": 3,
+    "points_rate": 1,
+    "security_banner": "⚠️ SÄKERHET FÖRST: Hoppa ALDRIG i vanliga strumpor på glatt golv – halkrisk! Träna barfota med bra fäste eller i stabila inneskor. Se till att ha 2 x 2 meter fri yta utan bord eller lampor. Landa mjukt på framfoten i varje split-step och böj knäna i utfallet. ⚠️ Avbryt omedelbart om det gör ont eller om du känner dig yr!",
+    "equipment_home_0kr": "Ingen utrustning krävs (ren skuggträning) ELLER en rullad socka att hålla i handen som racket",
+    "age_band": "9-13",
+    "ageBand": "11-13",
+    "focus": "fys",
+    "arena": "racket",
+    "village_zone": "court",
+    "mascot_id": "owl_tennis",
+    "bot_screen_name": "CoachOwl",
+    "difficulty": "Lätt/Medel",
+    "safety_seconds": 6,
+    "safety_zone_meters": "2x2",
+    "video_prompt_disabled_under_13": true,
+    "commercial_product_placement": false,
+    "disclaimer_required": true,
+    "locale": "sv",
+    "author": "Anonym tränare",
+    "author_consented_named": false,
+    "coach_reviewed": true,
+    "source_note": "Skillstreak Village hemmaträning (I-004), Produkt 2026-11-16 (J1-J6)",
+    "intro": "Tränar reaktionsförmåga, fjädrande fotarbete och utfall utan krav på nät eller racket.",
+    "setup": "Ren skuggträning med händerna eller en rullad socka i handen. Minst 2 x 2 meter fri yta på halkfritt golv. Träna barfota eller i inneskor med gummisula.",
+    "steps": [
+      [
+        "Grundposition och split-step (1 min)",
+        "Stå centrerat med lätt böjda knän. Gör ett litet fjädrande jämfotaskutt och landa mjukt och brett på främre delen av fötterna."
+      ],
+      [
+        "Utfall framåt höger (1 min)",
+        "Ta direkt ett snabbt kliv snett framåt med höger fot, böj knät och sträck fram handen i en låtsassmash vid nätet. Skjut ifrån tillbaka till mitten."
+      ],
+      [
+        "Ny split-step och utfall vänster (1 min)",
+        "Gör en ny split-step och ta ett utfall framåt med vänster fot. Hitta rytmen: Hopp – Kliv – Tillbaka!"
+      ]
+    ],
+    "coach_tips": "Landa fjäderlätt på framfoten i varje split-step för att spara knän och öka explosionskraften.",
+    "cheer_text": "Blixtrande reaktion! Det där split-steppet kommer ge dig ett halvt stegs försprång i varje bollduell."
+  },
+  {
+    "id": "fotboll_vardagsrumstouch_tennisboll_v1",
+    "sport": "fotboll",
+    "slug": "fotboll-vardagsrumstouch-tennisboll-v1",
+    "title": "Fotboll: Vardagsrumstouch med tennisboll/strumpa",
+    "duration_minutes": 3,
+    "points_rate": 1,
+    "security_banner": "⚠️ SÄKERHET FÖRST: Använd ALDRIG en hård utomhusfotboll inomhus! Använd en tennisboll eller mjuk sockboll. Trampa inte med full kroppsvikt på bollen (halkrisk). Fri yta minst 2 x 2 meter utan glasbord eller TV. Hoppa ALDRIG i vanliga strumpor på glatt golv. ⚠️ Avbryt omedelbart om det gör ont eller om du känner dig yr!",
+    "equipment_home_0kr": "Tennisboll, mjuk skumboll eller 2-3 ihoprullade strumpor till en boll",
+    "age_band": "9-13",
+    "ageBand": "11-13",
+    "focus": "teknik",
+    "arena": "soccer",
+    "village_zone": "pitch",
+    "mascot_id": "cheetah",
+    "bot_screen_name": "CheetahLeo",
+    "difficulty": "Lätt/Medel",
+    "safety_seconds": 6,
+    "safety_zone_meters": "2x2",
+    "video_prompt_disabled_under_13": true,
+    "commercial_product_placement": false,
+    "disclaimer_required": true,
+    "locale": "sv",
+    "author": "Anonym tränare",
+    "author_consented_named": false,
+    "coach_reviewed": true,
+    "source_note": "Skillstreak Village hemmaträning (I-004), Produkt 2026-11-16 (J1-J6)",
+    "intro": "Tränar mikrokontroll, bollkänsla och snabba fötter med liten boll.",
+    "setup": "En tennisboll eller en mjuk sockboll. Minst 2 x 2 meter fri yta. Träna barfota med bra grepp, med halksockor eller i inneskor.",
+    "steps": [
+      [
+        "Korta insidor / pendeln (1 min)",
+        "Knuffa bollen mjukt fram och tillbaka mellan höger och vänster fotinsida. Håll bollen inom en radie på 50 cm."
+      ],
+      [
+        "Insida-utsida på samma fot (1 min)",
+        "Peta bollen med höger fots insida åt sidan, fånga och dra tillbaka den med samma fots utsida. Upprepa tre gånger och växla till vänster fot."
+      ],
+      [
+        "Sultouch och blick (1 min)",
+        "Rulla bollen bakåt med fotsulan och putta den framåt med vristen. Försök att lyfta blicken från golvet medan du håller igång touchen."
+      ]
+    ],
+    "coach_tips": "Kan man kontrollera en liten tennisboll i vardagsrummet blir en vanlig fotboll enkel att bemästra på match.",
+    "cheer_text": "Silkeslen förstatouch! Med den här precisionen kommer bollen sitta som fastklistrad vid foten i nästa match."
+  },
+  {
+    "id": "basket_behind_the_back_wrap_v1",
+    "sport": "basket",
+    "slug": "basket-behind-the-back-wrap-v1",
+    "title": "Basket: Behind-the-back wrap i låg position",
+    "duration_minutes": 2,
+    "points_rate": 1,
+    "security_banner": "⚠️ SÄKERHET FÖRST: Denna övning genomförs utan att studsa bollen i golvet (tyst för grannar och golvsäkert). Håll stark rygg och böjda knän – svanka inte! Fri yta minst 2 x 2 meter utan glasbord, TV eller vassa hörn. ⚠️ Avbryt omedelbart om det gör ont eller om du känner dig yr!",
+    "equipment_home_0kr": "Basketboll, gummiboll, skumboll, kudde eller hoprullad handduk (helt utan studs)",
+    "age_band": "9-13",
+    "ageBand": "11-13",
+    "focus": "teknik",
+    "arena": "basketball",
+    "village_zone": "court",
+    "mascot_id": "lion_basketball",
+    "bot_screen_name": "CoachLion",
+    "difficulty": "Lätt/Medel",
+    "safety_seconds": 6,
+    "safety_zone_meters": "2x2",
+    "video_prompt_disabled_under_13": true,
+    "commercial_product_placement": false,
+    "disclaimer_required": true,
+    "locale": "sv",
+    "author": "Anonym tränare",
+    "author_consented_named": false,
+    "coach_reviewed": true,
+    "source_note": "Skillstreak Village hemmaträning (I-004), Produkt 2026-11-16 (J1-J6)",
+    "intro": "Tränar bollbehandling, fingertoppskänsla och benstyrka utan att studsa bollen i golvet.",
+    "setup": "Basketboll, gummiboll, soffkudde eller handduk. Ingen studsning – tyst och tryggt inomhus. Fri yta minst 2 x 2 meter.",
+    "steps": [
+      [
+        "Låg grundställning (30 sek)",
+        "Stå med fötterna bredare än axlarna, böj knäna som på en stol och håll ryggen rak och stolt. Håll bollen framför magen."
+      ],
+      [
+        "Skicka bollen bakom ryggen (1 min)",
+        "För bollen med höger hand runt höften, bakom ländryggen och fånga den mjukt med vänster hand utan att titta bakåt. För bollen framför magen tillbaka till höger hand."
+      ],
+      [
+        "Öka tempot och byt håll (30 sek)",
+        "Gör 10 snabba varv medurs, stanna till och kör 10 varv moturs. Känn hur fingertopparna kontrollerar bollen. Håll stadigt i bollen med fingertopparna. Om du tappar bollen – stanna helt, kliv lugnt framåt och hämta upp den innan du fortsätter. Trampa aldrig bakåt i blindo!"
+      ]
+    ],
+    "coach_tips": "Använd fingertopparna snarare än handflatorna för att styra bollen. Håll ben och bål stabila.",
+    "cheer_text": "Blind bollkontroll! Du behöver inte titta på bollen för att veta exakt var den är – ren basketmagi."
+  },
+  {
+    "id": "innebandy_zorro_klubbteknik_mjukboll_v1",
+    "sport": "innebandy",
+    "slug": "innebandy-zorro-klubbteknik-mjukboll-v1",
+    "title": "Innebandy: Zorro- och klubbteknik med mjukboll",
+    "duration_minutes": 3,
+    "points_rate": 1,
+    "security_banner": "⚠️ SÄKERHET FÖRST: Använd ALDRIG en hård matchboll inomhus! Träna endast med mjuk skumboll eller tejpad sockboll. Håll klubbladet lågt – lyft ALDRIG bladet över midjehöjd och håll alltid klubbladet riktat bort från glasrutor och möbler. Träna på en matta för att skydda golv. Fri yta minst 2 x 2 meter. ⚠️ Avbryt omedelbart om det gör ont eller om du känner dig yr!",
+    "equipment_home_0kr": "Innebandyklubba (eller kvastskaft med strumpa), mjuk skumboll eller sockboll, vardagsrumsmatta",
+    "age_band": "9-13",
+    "ageBand": "11-13",
+    "focus": "teknik",
+    "arena": "floorball",
+    "village_zone": "rink",
+    "mascot_id": "hare_floorball",
+    "bot_screen_name": "CoachHare",
+    "difficulty": "Medel",
+    "safety_seconds": 6,
+    "safety_zone_meters": "2x2",
+    "video_prompt_disabled_under_13": true,
+    "commercial_product_placement": false,
+    "disclaimer_required": true,
+    "locale": "sv",
+    "author": "Anonym tränare",
+    "author_consented_named": false,
+    "coach_reviewed": true,
+    "source_note": "Skillstreak Village hemmaträning (I-004), Produkt 2026-11-16 (J1-J6)",
+    "intro": "Tränar avancerad klubbteknik, bladskålning och handledsrotation med dämpande mjukboll.",
+    "setup": "Innebandyklubba och mjuk skumboll/sockboll på en matta. Fri yta minst 2 x 2 meter.",
+    "steps": [
+      [
+        "Låg tyngdpunkt och grepp (1 min)",
+        "Stå med fötterna axelbrett och lätt böjda knän. Håll klubban med ett mjukt tvåhandsgrepp."
+      ],
+      [
+        "Skåla och vagga (1 min)",
+        "Lägg bollen på mattan och vinkla bladet så att bollen vilar i bladets böj. Vagga bollen fram och tillbaka genom att rotera handlederna mjukt."
+      ],
+      [
+        "Mjukt lyft (1 min)",
+        "Försök lyfta bollen 10–20 cm från mattan och vagga bladet i en liggande åtta i luften. Håll alltid bladet strikt under midjehöjd. Sätt ner bollen mjukt och fortsätt rulla."
+      ]
+    ],
+    "coach_tips": "Handlederna ska göra jobbet med mjuka cirkulära rörelser, inte hela armarna.",
+    "cheer_text": "Otrolig bollkontroll! Zorro-teknik bygger en klubbkänsla som lurar motståndarna upp på läktaren."
+  },
+  {
+    "id": "plyo_assisterade_hopp_trappsteg_v1",
+    "sport": "fys",
+    "slug": "plyo-assisterade-hopp-trappsteg-v1",
+    "title": "Plyometrisk spänst: Assisterade upphopp med säkerhetsräcke/trappsteg",
+    "duration_minutes": 2,
+    "points_rate": 1,
+    "security_banner": "⚠️ SÄKERHET FÖRST: Hoppa ENDAST på det allra nedersta trappsteget! Hoppa ALDRIG högre upp i en trappa. Ersätt ALDRIG trappsteget med en stol, pall eller ett bord (extrem vält- och fallrisk)! Om du saknar trappsteg med fast räcke, gör mjuka jämfotahopp direkt på golvet framför en dörrkarm eller vägg där händerna stöttar balansen. Håll alltid i ett fast räcke eller väggstöd med båda händerna för att dämpa landningen och avlasta knäna. Hoppa ALDRIG i vanliga strumpor (halkrisk). Se till att trappsteget är helt tomt från prylar. Fri yta minst 2 x 2 meter runt trappans fot. ⚠️ Avbryt omedelbart om det gör ont eller om du känner dig yr!",
+    "equipment_home_0kr": "Nedersta trappsteget i trappa med fast räcke ELLER tröskel/golv med stabilt väggstöd för händerna",
+    "age_band": "9-13",
+    "ageBand": "11-13",
+    "focus": "fys",
+    "arena": "athletics",
+    "village_zone": "track",
+    "mascot_id": "kangaroo_volleyball",
+    "bot_screen_name": "CoachKangaroo",
+    "difficulty": "Medel",
+    "safety_seconds": 6,
+    "safety_zone_meters": "2x2",
+    "video_prompt_disabled_under_13": true,
+    "commercial_product_placement": false,
+    "disclaimer_required": true,
+    "locale": "sv",
+    "author": "Anonym tränare",
+    "author_consented_named": false,
+    "coach_reviewed": true,
+    "source_note": "Skillstreak Village hemmaträning (I-004), Produkt 2026-11-16 (J1-J6)",
+    "intro": "Tränar explosiv spänst och vadstyrka med skonsam avlastning för lederna.",
+    "setup": "Det allra nedersta trappsteget i en trappa med fast räcke, eller en låg tröskel med väggstöd. Minst 2 x 2 meter fri yta runt steget. Träna barfota eller i inneskor med bra grepp – hoppa aldrig i vanliga strumpor.",
+    "steps": [
+      [
+        "Grepp och förberedelse (30 sek)",
+        "Stå framför det nedersta trappsteget. Ta ett fast grepp om räcket med båda händerna. Böj knäna lätt och spänn bålen."
+      ],
+      [
+        "Explosivt upphopp (1 min)",
+        "Skjut ifrån med båda fötterna och hoppa jämfota upp på det nedersta steget. Låt armarna ta emot en del av landningen så att fötterna landar mjukt och fjädrande."
+      ],
+      [
+        "Kliv ner kontrollerat (30 sek)",
+        "Kliv lugnt och säkert ner ett steg i taget tillbaka till golvet (hoppa aldrig ner bakåt). Upprepa i ett lugnt tempo (10 hopp per omgång)."
+      ]
+    ],
+    "coach_tips": "Armarna och räcket ska hjälpa till att dämpa och avlasta så att landningen blir helt ljudlös och skonsam för knäna.",
+    "cheer_text": "Explosiv spänst! Assisterade hopp bygger studs i benen som gör dig snabbare i starter och upphopp."
+  },
+  {
+    "id": "core_rorlighet_katten_och_kon_v1",
+    "sport": "fys",
+    "slug": "core-rorlighet-katten-och-kon-v1",
+    "title": "Core & Rörlighet: Katten och kon (bäcken- och ryggmobilisering)",
+    "duration_minutes": 3,
+    "points_rate": 1,
+    "security_banner": "⚠️ SÄKERHET FÖRST: Gör alla rörelser lugnt, mjukt och i takt med din andning – ryck aldrig i ryggen! Om du får ont i handlederna, vila på underarmarna istället för på handflatorna. Fri yta minst 2 x 2 meter på ett mjukt underlag. ⚠️ Avbryt omedelbart om det gör ont eller om du känner dig yr!",
+    "equipment_home_0kr": "Mjuk vardagsrumsmatta, yogamatta eller en vikt filt/kudde under knäna",
+    "age_band": "9-13",
+    "ageBand": "11-13",
+    "focus": "fys",
+    "arena": "athletics",
+    "village_zone": "track",
+    "mascot_id": "bear_rugby",
+    "bot_screen_name": "CoachBear",
+    "difficulty": "Lätt",
+    "safety_seconds": 6,
+    "safety_zone_meters": "2x2",
+    "video_prompt_disabled_under_13": true,
+    "commercial_product_placement": false,
+    "disclaimer_required": true,
+    "locale": "sv",
+    "author": "Anonym tränare",
+    "author_consented_named": false,
+    "coach_reviewed": true,
+    "source_note": "Skillstreak Village hemmaträning (I-004), Produkt 2026-11-16 (J1-J6)",
+    "intro": "Skonsam rörlighet och återhämtning för rygg, bäcken och nacke efter stillasittande.",
+    "setup": "Mjuk vardagsrumsmatta eller filt under knäna. Minst 2 x 2 meter fri yta. Träna barfota eller i mjuka strumpor.",
+    "steps": [
+      [
+        "Utgångsläge fyrfota (1 min)",
+        "Ställ dig på alla fyra med knäna under höfterna och händerna (eller underarmarna) rakt under axlarna."
+      ],
+      [
+        "Katten och kon (1 min)",
+        "Andas ut långsamt, skjut upp ryggen mot taket som en arg katt och låt huvudet sjunka ner mjukt. Andas in djupt, sänk magen mjukt och lyft bröstet framåt som en stolt ko. Växla i ett lugnt flöde (4 sekunder krum, 4 sekunder stolt)."
+      ],
+      [
+        "Bäckenmobilisering (1 min)",
+        "Gör mjuka, långsamma cirklar med höfterna för att mjuka upp ländryggen och avsluta med djupa, lugna andetag."
+      ]
+    ],
+    "coach_tips": "Rörligheten ska komma från avslappning och kontrollerad andning, inte från att pressa fram ytterlägen.",
+    "cheer_text": "Mjuk och stark rygg! Den här rörligheten motverkar stelhet från skärmsittande och skyddar kroppen i alla sporter."
+  }
+]

@@ -5,6 +5,7 @@ import {
   PrimaryGeneratedColumn,
 } from 'typeorm';
 import { Jurisdiction } from '../../common/age/article8-age';
+import { TeamNameStatus } from '../display-team-name.util';
 
 // A Team is only ever reachable via its invite_code — no public listing/
 // searchability, satisfying CLAUDE.md's "closed team bubbles" constraint
@@ -67,6 +68,41 @@ export class Team {
 
   set is_test(value: boolean) {
     this.isTest = value;
+  }
+
+  /**
+   * ADR-0039 / Krav K3: Name status (ok, hidden, renamed_by_staff).
+   * Determines whether the team name is masked for external viewers.
+   */
+  @Column({
+    name: 'name_status',
+    type: 'varchar',
+    length: 32,
+    default: TeamNameStatus.OK,
+  })
+  nameStatus!: TeamNameStatus;
+
+  get name_status(): TeamNameStatus {
+    return this.nameStatus;
+  }
+
+  set name_status(value: TeamNameStatus) {
+    this.nameStatus = value;
+  }
+
+  /**
+   * Krav K2 & K3: True if the team name was selected via the official Name Builder.
+   * Only name builder names are exposed unmasked to other teams in Village.
+   */
+  @Column({ name: 'is_name_builder', type: 'boolean', default: false })
+  isNameBuilder!: boolean;
+
+  get is_name_builder(): boolean {
+    return this.isNameBuilder;
+  }
+
+  set is_name_builder(value: boolean) {
+    this.isNameBuilder = value;
   }
 
   @CreateDateColumn({ name: 'created_at', type: 'timestamptz' })

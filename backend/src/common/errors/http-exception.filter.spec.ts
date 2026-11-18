@@ -6,6 +6,7 @@ import {
   BadRequestException,
 } from '@nestjs/common';
 import { AppException } from './app.exception';
+import { TeamNameRejectedByFilterException } from './exceptions';
 import { AppExceptionFilter } from './http-exception.filter';
 
 function buildHost(request: unknown): {
@@ -54,6 +55,28 @@ describe('AppExceptionFilter response envelope', () => {
         code: 'consent_required',
         message: 'Parental consent required.',
       },
+    });
+  });
+
+  it('exposes reason when an AppException has a reason property', () => {
+    const { filter, host, status, json } = buildFilter();
+
+    filter.catch(
+      new TeamNameRejectedByFilterException(
+        'Det namnet går inte.',
+        'age_year_code',
+      ),
+      host,
+    );
+
+    expect(status).toHaveBeenCalledWith(HttpStatus.UNPROCESSABLE_ENTITY);
+    expect(json).toHaveBeenCalledWith({
+      error: {
+        code: 'team_name_rejected_by_filter',
+        message: 'Det namnet går inte.',
+        reason: 'age_year_code',
+      },
+      reason: 'age_year_code',
     });
   });
 

@@ -26,12 +26,17 @@ import { TrainingTimersService } from './training-timers.service';
 const WEDNESDAY = new Date('2026-10-07T10:00:00Z');
 const MINUTE = 60 * 1000;
 
-function makeCountQueryBuilder(count: number) {
+function makeCountQueryBuilder(options: { count?: number; sum?: number } = {}) {
   const qb: Record<string, jest.Mock> = {};
   for (const method of ['select', 'where', 'andWhere']) {
     qb[method] = jest.fn().mockReturnValue(qb);
   }
-  qb.getRawOne = jest.fn().mockResolvedValue({ count: String(count) });
+  qb.getRawOne = jest.fn().mockImplementation(() =>
+    Promise.resolve({
+      count: String(options.count ?? 0),
+      sum: String(options.sum ?? 0),
+    }),
+  );
   return qb;
 }
 
@@ -52,11 +57,15 @@ function makePlayer(overrides: Record<string, unknown> = {}) {
 function buildService(
   options: {
     priorClickOnlyLogs?: number;
+    priorDailyTimedMinutes?: number;
     timer?: Partial<TrainingTimer> | null;
     clip?: { createdAt: Date } | null;
   } = {},
 ) {
-  const countQb = makeCountQueryBuilder(options.priorClickOnlyLogs ?? 0);
+  const countQb = makeCountQueryBuilder({
+    count: options.priorClickOnlyLogs ?? 0,
+    sum: options.priorDailyTimedMinutes ?? 0,
+  });
 
   const logRepository = {
     create: jest.fn((input: Partial<TrainingLogEntry>) => input),
@@ -564,5 +573,153 @@ describe('TrainingTimersService.start (ADR-0038 Decision 2)', () => {
       }),
     ).rejects.toBeInstanceOf(ConsentRequiredException);
     expect(dataSource.transaction).not.toHaveBeenCalled();
+  });
+});
+
+describe('TrainingLogsService — daily timed minutes servertak (I-010)', () => {
+  beforeEach(() => {
+    jest.useFakeTimers().setSystemTime(WEDNESDAY);
+  });
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+
+  const startedMinutesAgo = (minutes: number) =>
+    new Date(WEDNESDAY.getTime() - minutes * MINUTE);
+
+  it('pays full points when daily accumulated timed minutes are under 60', async () => {
+    const { service, teamPoolService } = buildService({
+      priorDailyTimedMinutes: 0,
+      timer: { plannedMinutes: 20, startedAt: startedMinutesAgo(20) },
+    });
+
+    const result = await service.logTraining('player-1', {
+      activityType: ActivityType.RUNNING,
+      durationMinutes: 20,
+      timerId: 'timer-1',
+    });
+
+    expect(result.pointsAwarded).toBe(20);
+    expect(teamPoolService.addPoints).toHaveBeenCalledWith(
+      expect.anything(),
+      'pot-1',
+      20,
+    );
+    expect(result.dailyTimedAllowance).toEqual({
+      usedMinutes: 20,
+      accumulatedMinutes: 20,
+      limitMinutes: 60,
+      remainingMinutes: 40,
+      date: '2026-10-07',
+    });
+  });
+
+  it('caps points when a session crosses the 60-minute daily threshold', async () => {
+    const { service, teamPoolService } = buildService({
+      priorDailyTimedMinutes: 45,
+      timer: { plannedMinutes: 20, startedAt: startedMinutesAgo(20) },
+    });
+
+    const result = await service.logTraining('player-1', {
+      activityType: ActivityType.RUNNING,
+      durationMinutes: 20,
+      timerId: 'timer-1',
+    });
+
+    // 45 + 20 = 65, so only 15 points are awarded to cap at 60 points for the day.
+    expect(result.pointsAwarded).toBe(15);
+    expect(teamPoolService.addPoints).toHaveBeenCalledWith(
+      expect.anything(),
+      'pot-1',
+      15,
+    );
+    expect(result.dailyTimedAllowance).toEqual({
+      usedMinutes: 60,
+      accumulatedMinutes: 65,
+      limitMinutes: 60,
+      remainingMinutes: 0,
+      date: '2026-10-07',
+    });
+  });
+
+  it('awards 0 points and does not increase the team pot when daily 60 minutes already reached', async () => {
+    const { service, logRepository, teamPoolService } = buildService({
+      priorDailyTimedMinutes: 60,
+      timer: { plannedMinutes: 10, startedAt: startedMinutesAgo(10) },
+    });
+
+    const result = await service.logTraining('player-1', {
+      activityType: ActivityType.RUNNING,
+      durationMinutes: 10,
+      timerId: 'timer-1',
+    });
+
+    expect(result.pointsAwarded).toBe(0);
+    expect(teamPoolService.addPoints).not.toHaveBeenCalled();
+    // Log entry is still recorded for the child's training history
+    expect(logRepository.save).toHaveBeenCalledWith(
+      expect.objectContaining({
+        durationMinutes: 10,
+        evidenceTier: EvidenceTier.TIMED,
+        timerId: 'timer-1',
+      }),
+    );
+    expect(result.dailyTimedAllowance).toEqual({
+      usedMinutes: 60,
+      accumulatedMinutes: 70,
+      limitMinutes: 60,
+      remainingMinutes: 0,
+      date: '2026-10-07',
+    });
+  });
+
+  it('serves daily timed allowance from getDailyTimedAllowance preview endpoint', async () => {
+    const { service } = buildService({ priorDailyTimedMinutes: 35 });
+
+    await expect(service.getDailyTimedAllowance('player-1')).resolves.toEqual({
+      usedMinutes: 35,
+      accumulatedMinutes: 35,
+      limitMinutes: 60,
+      remainingMinutes: 25,
+      date: '2026-10-07',
+    });
+  });
+
+  it('omits dailyTimedAllowance on non-timed (CLICK_ONLY) training logs to avoid resetting client quota', async () => {
+    const { service } = buildService({
+      priorDailyTimedMinutes: 45,
+    });
+
+    const result = await service.logTraining('player-1', {
+      activityType: ActivityType.RUNNING,
+      durationMinutes: 15,
+    });
+
+    expect(result.pointsAwarded).toBe(2);
+    expect(result.dailyTimedAllowance).toBeUndefined();
+  });
+
+  it('correctly queries repository with player_id, evidence_tier timed and Europe/Stockholm date', async () => {
+    const { service, countQb } = buildService({ priorDailyTimedMinutes: 25 });
+
+    const minutes = await service.getDailyLoggedTimedMinutes(
+      'player-1',
+      '2026-10-07',
+    );
+    expect(minutes).toBe(25);
+    expect(countQb.select).toHaveBeenCalledWith(
+      'SUM(log.duration_minutes)',
+      'sum',
+    );
+    expect(countQb.where).toHaveBeenCalledWith('log.player_id = :playerId', {
+      playerId: 'player-1',
+    });
+    expect(countQb.andWhere).toHaveBeenCalledWith('log.evidence_tier = :tier', {
+      tier: EvidenceTier.TIMED,
+    });
+    expect(countQb.andWhere).toHaveBeenCalledWith(
+      expect.stringContaining("AT TIME ZONE 'Europe/Stockholm'"),
+      { date: '2026-10-07' },
+    );
   });
 });

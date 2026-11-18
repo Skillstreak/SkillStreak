@@ -26,7 +26,7 @@ import { TeamSeasonPotStatus } from '../team-pool/team-season-pot-status.enum';
 import { DEFAULT_TEAM_SEASON_POT_GOAL_THRESHOLD } from '../team-pool/team-season-pot-defaults';
 
 const SEED_INVITE_CODE = 'FALKEN13';
-const SEED_TEAM_NAME = 'IBK Falken P13';
+const SEED_TEAM_NAME = 'Snabba Falkarna';
 const SEED_COACH_EMAIL = 'coach@ibkfalken.example';
 const SEED_SEASON_LABEL = 'Vår 2026';
 
@@ -67,10 +67,11 @@ async function run(): Promise<void> {
 
   // The RotateHumanChosenInviteCodes migration replaces FALKEN13 on any
   // database that existed before it, so fall back to the team name —
-  // otherwise a re-run would create a second "IBK Falken P13".
+  // otherwise a re-run would create a second team.
   let team =
     (await teamRepo.findOne({ where: { inviteCode: SEED_INVITE_CODE } })) ??
-    (await teamRepo.findOne({ where: { name: SEED_TEAM_NAME } }));
+    (await teamRepo.findOne({ where: { name: SEED_TEAM_NAME } })) ??
+    (await teamRepo.findOne({ where: { name: 'IBK Falken P13' } }));
 
   if (!team) {
     let coach = await coachRepo.findOne({
@@ -87,7 +88,11 @@ async function run(): Promise<void> {
     }
 
     team = await teamRepo.save(
-      teamRepo.create({ name: SEED_TEAM_NAME, inviteCode: SEED_INVITE_CODE }),
+      teamRepo.create({
+        name: SEED_TEAM_NAME,
+        inviteCode: SEED_INVITE_CODE,
+        isNameBuilder: true,
+      }),
     );
     console.log(
       `Created team ${team.id} (${team.name}), invite_code=${team.inviteCode}`,

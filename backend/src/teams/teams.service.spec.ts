@@ -81,7 +81,36 @@ describe('TeamsService — server-generated invite codes (ADR-0009, 2026-11-08)'
 
     await expect(
       service.createTeam(manager as never, { name: 'rude' }),
-    ).rejects.toBeInstanceOf(TeamNameRejectedByFilterException);
+    ).rejects.toMatchObject({
+      code: 'team_name_rejected_by_filter',
+      reason: 'moderation',
+    });
+  });
+
+  it('rejects team names with age codes (Krav K1) via checkTeamNamePattern and exposes reason', async () => {
+    const { repository, manager } = buildRepository();
+    const service = new TeamsService(repository as never, allowAll());
+
+    await expect(
+      service.createTeam(manager as never, { name: 'Ackers P15' }),
+    ).rejects.toMatchObject({
+      code: 'team_name_rejected_by_filter',
+      reason: 'age_year_code',
+    });
+
+    await expect(
+      service.createTeam(manager as never, { name: 'Täby F13' }),
+    ).rejects.toMatchObject({
+      code: 'team_name_rejected_by_filter',
+      reason: 'age_year_code',
+    });
+
+    await expect(
+      service.createTeam(manager as never, { name: 'Falkarna 2015' }),
+    ).rejects.toMatchObject({
+      code: 'team_name_rejected_by_filter',
+      reason: 'age_year_code',
+    });
   });
 
   it('re-rolls a generated code the filter refuses instead of failing the signup', async () => {

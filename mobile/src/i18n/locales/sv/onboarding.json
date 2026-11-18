@@ -1,4 +1,13 @@
 {
+  "nameBuilder": {
+    "previewTitle": "Ert lagnamn blir:",
+    "previewLabel": "Valt lagnamn: {{name}}",
+    "randomButton": "Slumpa ett kul namn!",
+    "randomButtonLabel": "Slumpa ett lagnamn",
+    "randomButtonHint": "Väljer ett slumpmässigt djur och adjektiv",
+    "adjLabel": "1. Välj första ordet:",
+    "nounLabel": "2. Välj lagfigur:"
+  },
   "o0": {
     "heading": "Vilket språk vill du använda?",
     "sub": "Du kan byta språk senare om du vill.",
@@ -15,14 +24,24 @@
   "o1a": {
     "heading": "Vi hittade inget lag med koden {{inviteCode}}",
     "sub": "Är det ett nytt lag? Ge det ett namn så skapar vi det åt dig.",
+    "subUnder13": "Välj ett tryggt och kul namn till ert lag!",
     "nameLabel": "Lagnamn",
-    "namePlaceholder": "T.ex. IBK Falken P13",
+    "namePlaceholder": "T.ex. Snabba Falkarna",
     "permanentTip": "Namnet går inte att ändra sen, så dubbelkolla att det stämmer!",
     "createButton": "Skapa laget",
+    "createButtonWithParam": "Skapa laget: {{name}}",
     "wrongCode": "Jag skrev nog fel kod",
     "headingNew": "Starta ett nytt lag",
     "codeInfo": "Du får lagets kod så fort laget är skapat — dela den med dina lagkompisar så kan de gå med.",
-    "haveCode": "Jag har en lagkod"
+    "haveCode": "Jag har en lagkod",
+    "useCustomNameLink": "✏️ Jag vill skriva ett eget lagnamn istället",
+    "useBuilderLink": "← Tillbaka till namnbyggaren",
+    "customRulesHint": "💡 Inga personnamn, åldrar eller födelseår (som P15 eller 2015). Alla namn granskas.",
+    "nameTooShort": "Minst 3 tecken krävs.",
+    "nameTooLong": "Högst 24 tecken.",
+    "errorAgeCodes": "Lagnamnet får inte innehålla ålders- eller könskoder (som P15 eller F13).",
+    "errorYear": "Lagnamnet får inte innehålla årtal.",
+    "errorDigits": "Högst 2 siffror är tillåtna i lagnamnet."
   },
   "o2": {
     "heading": "Ansluter du till {{teamName}}?",

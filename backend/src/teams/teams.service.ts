@@ -12,9 +12,12 @@ import {
   generateTeamInviteCode,
   normalizeInviteCode,
 } from './team-invite-code.util';
+import { checkTeamNamePattern } from './team-name-pattern.util';
+import { isOfficialNameBuilderName } from './display-team-name.util';
 
 export interface CreateTeamInput {
   name: string;
+  isNameBuilder?: boolean;
 }
 
 /**
@@ -91,14 +94,29 @@ export class TeamsService {
     manager: EntityManager,
     input: CreateTeamInput,
   ): Promise<Team> {
+    const patternResult = checkTeamNamePattern(input.name);
+    if (!patternResult.ok) {
+      throw new TeamNameRejectedByFilterException(
+        undefined,
+        patternResult.reason,
+      );
+    }
+
     const nameResult = await this.chatModerationCheck.check(input.name);
     if (!nameResult.allowed) {
-      throw new TeamNameRejectedByFilterException();
+      throw new TeamNameRejectedByFilterException(
+        undefined,
+        'moderation',
+      );
     }
 
     const repository = manager.getRepository(Team);
     const inviteCode = await this.pickUnusedInviteCode(manager);
-    const team = repository.create({ name: input.name, inviteCode });
+    const teamData: Partial<Team> = { name: input.name, inviteCode };
+    if (input.isNameBuilder !== undefined) {
+      teamData.isNameBuilder = input.isNameBuilder;
+    }
+    const team = repository.create(teamData);
     return repository.save(team);
   }
 

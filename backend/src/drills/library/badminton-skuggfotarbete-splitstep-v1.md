@@ -14,7 +14,7 @@ focus: "fys"
 locale: "sv"
 author: "Anonym tränare"
 authorConsentedNamed: false
-coachReviewed: false
+coachReviewed: true
 sourceNote: "Skillstreak Village hemmaträning (I-004), Produkt 2026-11-16 (J1-J6)"
 arena: "racket"
 villageZone: "court"

@@ -1,5 +1,7 @@
 import {
   CLICK_ONLY_WEEKLY_LIMIT,
+  DAILY_TIMED_MINUTES_CAP,
+  MAX_DAILY_TIMED_MINUTES,
   EvidenceTier,
   evidenceMultiplier,
   pointsForTrainingLog,
@@ -144,6 +146,43 @@ describe('pointsForTrainingLog — weekly click-only cap', () => {
     expect(pointsForTrainingLog(20, EvidenceTier.VIDEO, 10)).toBe(24);
     expect(
       pointsForTrainingLog(20, EvidenceTier.VIDEO_SHARED_WITH_TEAM, 10),
+    ).toBe(28);
+  });
+});
+
+// Servertak I-010 (Beslut 2026-11-12 & 2026-11-16 / Juridisk kontroll 2026-11-17)
+describe('pointsForTrainingLog — daily timed cap (I-010 servertak)', () => {
+  it('caps daily timed minutes at 60', () => {
+    expect(DAILY_TIMED_MINUTES_CAP).toBe(60);
+    expect(MAX_DAILY_TIMED_MINUTES).toBe(60);
+  });
+
+  it('pays full points for a timed session when daily accumulated minutes are 0', () => {
+    expect(pointsForTrainingLog(15, EvidenceTier.TIMED, 0, 0)).toBe(15);
+    expect(pointsForTrainingLog(60, EvidenceTier.TIMED, 0, 0)).toBe(60);
+  });
+
+  it('caps points when a timed session causes total daily minutes to exceed 60', () => {
+    // 45 minutes already logged today; a new 20-minute session should only earn 15 points (to reach 60).
+    expect(pointsForTrainingLog(20, EvidenceTier.TIMED, 0, 45)).toBe(15);
+    // 55 minutes already logged; a 10-minute session earns 5 points.
+    expect(pointsForTrainingLog(10, EvidenceTier.TIMED, 0, 55)).toBe(5);
+  });
+
+  it('pays exactly 0 points when 60 timed minutes have already been logged today', () => {
+    expect(pointsForTrainingLog(5, EvidenceTier.TIMED, 0, 60)).toBe(0);
+    expect(pointsForTrainingLog(15, EvidenceTier.TIMED, 0, 60)).toBe(0);
+    expect(pointsForTrainingLog(60, EvidenceTier.TIMED, 0, 60)).toBe(0);
+  });
+
+  it('pays 0 points when prior daily timed minutes exceed 60', () => {
+    expect(pointsForTrainingLog(10, EvidenceTier.TIMED, 0, 75)).toBe(0);
+  });
+
+  it('does not cap video or team-shared video logs by the daily timed cap', () => {
+    expect(pointsForTrainingLog(20, EvidenceTier.VIDEO, 0, 60)).toBe(24);
+    expect(
+      pointsForTrainingLog(20, EvidenceTier.VIDEO_SHARED_WITH_TEAM, 0, 60),
     ).toBe(28);
   });
 });

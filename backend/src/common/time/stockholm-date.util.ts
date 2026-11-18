@@ -4,8 +4,10 @@
 // 'YYYY-MM-DD' strings (calendar days), which sidesteps DST edge cases for
 // the arithmetic below because we never do instant/duration math on them.
 
+export const STOCKHOLM_TIMEZONE = 'Europe/Stockholm';
+
 const STOCKHOLM_DATE_FORMATTER = new Intl.DateTimeFormat('en-CA', {
-  timeZone: 'Europe/Stockholm',
+  timeZone: STOCKHOLM_TIMEZONE,
   year: 'numeric',
   month: '2-digit',
   day: '2-digit',

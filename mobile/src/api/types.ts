@@ -159,6 +159,20 @@ export function isClickOnlyUsedUp(allowance: ClickOnlyAllowance | null): boolean
   return allowance !== null && allowance.used >= allowance.limit;
 }
 
+/** Servertak I-010 (Beslut 2026-11-12 & 2026-11-16 / Juridisk analys 2026-11-17) —
+ * `GET /training-logs/daily-timed-allowance`, daglig tidsgräns på max 60 minuter/dygn. */
+export interface DailyTimedAllowance {
+  usedMinutes: number;
+  accumulatedMinutes: number;
+  limitMinutes: number;
+  remainingMinutes: number;
+  date: string;
+}
+
+export function isDailyTimedLimitReached(allowance: DailyTimedAllowance | null): boolean {
+  return allowance !== null && allowance.usedMinutes >= allowance.limitMinutes;
+}
+
 // --- POST /training-timers (docs/adr/0038 Decision 2) ------------------------
 
 export interface CreateTrainingTimerRequest {
@@ -209,6 +223,7 @@ export interface TrainingLogResponse {
    * silent zero. */
   pointsAwarded: number;
   clickOnlyAllowance: ClickOnlyAllowance;
+  dailyTimedAllowance?: DailyTimedAllowance;
 }
 
 // --- 4. GET /players/me ------------------------------------------------------

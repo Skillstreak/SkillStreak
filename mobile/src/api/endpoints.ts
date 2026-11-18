@@ -10,6 +10,7 @@ import type {
   ClipPublicationResult,
   ClipsResponse,
   ClickOnlyAllowance,
+  DailyTimedAllowance,
   CompleteClipUploadResponse,
   ConsentReminderResponse,
   CreateClipUploadUrlRequest,
@@ -121,6 +122,14 @@ export function postTrainingTimer(
  * the evidence picker before the choice is made. */
 export function getClickOnlyAllowance(): Promise<ClickOnlyAllowance> {
   return apiClient.request<ClickOnlyAllowance>('/training-logs/click-only-allowance', {
+    auth: true,
+  });
+}
+
+/** Servertak I-010 — daglig kvotstatus för tidsmätta övningar (max 60 minuter/dygn).
+ * Används för att visa hälsosam vilobanner i Village vid uppnått tak. */
+export function getDailyTimedAllowance(): Promise<DailyTimedAllowance> {
+  return apiClient.request<DailyTimedAllowance>('/training-logs/daily-timed-allowance', {
     auth: true,
   });
 }

@@ -6,6 +6,7 @@ import {
   streakSaverCoveredDates,
 } from '../common/streak/streak.util';
 import {
+  STOCKHOLM_TIMEZONE,
   stockholmDateString,
   stockholmWeekBounds,
 } from '../common/time/stockholm-date.util';
@@ -19,6 +20,7 @@ import { ActivityType } from './activity-type.enum';
 import { TrainingTimer } from './entities/training-timer.entity';
 import {
   CLICK_ONLY_WEEKLY_LIMIT,
+  DAILY_TIMED_MINUTES_CAP,
   EvidenceTier,
   pointsForTrainingLog,
 } from './points.util';
@@ -60,6 +62,19 @@ export interface ClickOnlyAllowance {
   resetsOn: string;
 }
 
+/**
+ * Servertak I-010 (Beslut 2026-11-12 & 2026-11-16 / Juridisk analys 2026-11-17) —
+ * Hur många av dagens poänggivande tidsmätta minuter (max 60) spelaren har förbrukat
+ * under kalenderdygnet (Europe/Stockholm).
+ */
+export interface DailyTimedAllowance {
+  usedMinutes: number;
+  accumulatedMinutes: number;
+  limitMinutes: number;
+  remainingMinutes: number;
+  date: string;
+}
+
 export interface TrainingLogResponse {
   trainingLogId: string;
   loggedAt: string;
@@ -92,6 +107,8 @@ export interface TrainingLogResponse {
   // The allowance AFTER this log — same shape as
   // GET /training-logs/click-only-allowance.
   clickOnlyAllowance: ClickOnlyAllowance;
+  // Servertak I-010 — daglig ackumulering och kvot för tidsmätt träning.
+  dailyTimedAllowance?: DailyTimedAllowance;
 }
 
 // The "Jag har tränat" core loop. Follows ADR-0002's mandated write order:
@@ -234,7 +251,7 @@ export class TrainingLogsService {
         tier: EvidenceTier.CLICK_ONLY,
       })
       .andWhere(
-        "(log.logged_at AT TIME ZONE 'Europe/Stockholm')::date BETWEEN :weekStart AND :weekEnd",
+        `(log.logged_at AT TIME ZONE '${STOCKHOLM_TIMEZONE}')::date BETWEEN :weekStart AND :weekEnd`,
         { weekStart, weekEnd },
       )
       .getRawOne<{ count: string }>();
@@ -259,6 +276,60 @@ export class TrainingLogsService {
       used: Math.min(count, CLICK_ONLY_WEEKLY_LIMIT),
       limit: CLICK_ONLY_WEEKLY_LIMIT,
       resetsOn: nextWeekStart,
+    };
+  }
+
+  /**
+   * Servertak I-010: Summerar ackumulerade tidsmätta träningsminuter (EvidenceTier.TIMED)
+   * för spelaren under angivet kalenderdygn (Europe/Stockholm).
+   *
+   * Används för att begränsa poänggivande minuter till max 60 minuter per dygn,
+   * vilket motverkar hets och överträning vid upprepade korta övningsstarter i Village.
+   */
+  async getDailyLoggedTimedMinutes(
+    playerId: string,
+    date: string = stockholmDateString(),
+    manager?: EntityManager,
+  ): Promise<number> {
+    const repository = manager
+      ? manager.getRepository(TrainingLogEntry)
+      : this.trainingLogEntryRepository;
+    const raw = await repository
+      .createQueryBuilder('log')
+      .select('SUM(log.duration_minutes)', 'sum')
+      .where('log.player_id = :playerId', { playerId })
+      .andWhere('log.evidence_tier = :tier', {
+        tier: EvidenceTier.TIMED,
+      })
+      .andWhere(
+        `(log.logged_at AT TIME ZONE '${STOCKHOLM_TIMEZONE}')::date = :date`,
+        { date },
+      )
+      .getRawOne<{ sum: string | null }>();
+    return Number(raw?.sum ?? 0);
+  }
+
+  /**
+   * Servertak I-010: Hämtar daglig kvotstatus för tidsmätt träning (max 60 min/dygn).
+   * Visar hur mycket av dagens tak som använts och återstår under innevarande kalenderdygn.
+   */
+  async getDailyTimedAllowance(
+    playerId: string,
+    date: string = stockholmDateString(),
+  ): Promise<DailyTimedAllowance> {
+    const accumulatedMinutes = await this.getDailyLoggedTimedMinutes(
+      playerId,
+      date,
+    );
+    const limitMinutes = DAILY_TIMED_MINUTES_CAP;
+    const usedMinutes = Math.min(accumulatedMinutes, limitMinutes);
+    const remainingMinutes = Math.max(0, limitMinutes - accumulatedMinutes);
+    return {
+      usedMinutes,
+      accumulatedMinutes,
+      limitMinutes,
+      remainingMinutes,
+      date,
     };
   }
 
@@ -291,6 +362,7 @@ export class TrainingLogsService {
       goalBonus,
       pointsAwarded,
       clickOnlyUsed,
+      dailyTimedAllowance,
     } = await this.dataSource.transaction(async (manager) => {
       // Row-locked re-read: guards against a consent revocation racing in
       // between the check above and this transaction, and serializes
@@ -329,6 +401,13 @@ export class TrainingLogsService {
         priorClickOnlyLogs + (evidenceTier === EvidenceTier.CLICK_ONLY ? 1 : 0),
         CLICK_ONLY_WEEKLY_LIMIT,
       );
+
+      // Servertak I-010: Ackumulerad daglig träningstid för tidsmätta pass (TIMED)
+      // under kalenderdygnet (Europe/Stockholm). Räknas före insert under radlåset.
+      const priorDailyTimedMinutes =
+        evidenceTier === EvidenceTier.TIMED
+          ? await this.getDailyLoggedTimedMinutes(playerId, today, manager)
+          : 0;
 
       const streakUpdate = computeStreakUpdate(
         {
@@ -387,13 +466,15 @@ export class TrainingLogsService {
         lockedPlayer.teamId,
         manager,
       );
-      // An over-cap tap pays 0 (ADR-0038 Decision 4) and skips the pot
+      // An over-cap tap or timed session past the daily 60-min cap pays 0
+      // (ADR-0038 Decision 4 & I-010 Servertak) and skips the pot
       // write entirely; it still reaches the goal-bonus check below, since
       // its minutes and session still count toward the weekly goal.
       const pointsAwarded = pointsForTrainingLog(
         durationMinutes,
         evidenceTier,
         priorClickOnlyLogs,
+        priorDailyTimedMinutes,
       );
       let updatedPot =
         pointsAwarded > 0
@@ -418,6 +499,26 @@ export class TrainingLogsService {
         goalBonus = { awardedPoints: goalBonusResult.awardedPoints };
       }
 
+      const postDailyTimedMinutes =
+        priorDailyTimedMinutes +
+        (evidenceTier === EvidenceTier.TIMED ? durationMinutes : 0);
+      const dailyTimedAllowance: DailyTimedAllowance | undefined =
+        evidenceTier === EvidenceTier.TIMED
+          ? {
+              usedMinutes: Math.min(
+                postDailyTimedMinutes,
+                DAILY_TIMED_MINUTES_CAP,
+              ),
+              accumulatedMinutes: postDailyTimedMinutes,
+              limitMinutes: DAILY_TIMED_MINUTES_CAP,
+              remainingMinutes: Math.max(
+                0,
+                DAILY_TIMED_MINUTES_CAP - postDailyTimedMinutes,
+              ),
+              date: today,
+            }
+          : undefined;
+
       return {
         trainingLog,
         streakUpdate,
@@ -425,6 +526,7 @@ export class TrainingLogsService {
         goalBonus,
         pointsAwarded,
         clickOnlyUsed,
+        dailyTimedAllowance,
       };
     });
 
@@ -463,6 +565,7 @@ export class TrainingLogsService {
         limit: CLICK_ONLY_WEEKLY_LIMIT,
         resetsOn: nextWeekStart,
       },
+      dailyTimedAllowance,
     };
   }
 }

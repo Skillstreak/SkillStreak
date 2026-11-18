@@ -189,15 +189,25 @@ export function OnboardingFlow({ onComplete }: OnboardingFlowProps) {
           onNotFound={(inviteCode) => {
             setO1Error(null);
             setSelectCodeOnO1(false);
-            setData((prev) => ({ ...prev, inviteCode, teamId: null }));
-            setStep('O1a');
+            setData((prev) => ({
+              ...prev,
+              inviteCode,
+              teamId: null,
+              isCreatingTeam: true,
+            }));
+            setStep(data.birthYear === null ? 'O4' : 'O1a');
           }}
           onReturningUser={() => setStep('RA1')}
           onStartNewTeam={() => {
             setO1Error(null);
             setSelectCodeOnO1(false);
-            setData((prev) => ({ ...prev, inviteCode: '', teamId: null }));
-            setStep('O1a');
+            setData((prev) => ({
+              ...prev,
+              inviteCode: '',
+              teamId: null,
+              isCreatingTeam: true,
+            }));
+            setStep(data.birthYear === null ? 'O4' : 'O1a');
           }}
         />
       );
@@ -222,15 +232,18 @@ export function OnboardingFlow({ onComplete }: OnboardingFlowProps) {
     // screens to answer "is this a new team?" was the actual usability
     // problem the project owner's 11-year-old tester ran into; nothing
     // about the data collected changed, only the number of taps.
+    // Krav K2: För barn under 13 år låses lagnamnet till namnbyggaren.
     case 'O1a':
       return (
         <O1aCreateTeam
           inviteCode={data.inviteCode}
           initialTeamName={data.teamName ?? ''}
+          birthYear={data.birthYear}
           externalError={teamNameError}
           focusNameOnMount={focusTeamName}
           onWrongCode={() => {
             setSelectCodeOnO1(true);
+            setData((prev) => ({ ...prev, isCreatingTeam: false }));
             setStep('O1');
           }}
           onCreate={(teamName) => {
@@ -270,7 +283,11 @@ export function OnboardingFlow({ onComplete }: OnboardingFlowProps) {
             setO3Error(null);
             setFocusNameOnO3(false);
             setData((prev) => ({ ...prev, screenName, avatarId }));
-            setStep('O4');
+            if (data.birthYear !== null) {
+              setStep('O5');
+            } else {
+              setStep('O4');
+            }
           }}
         />
       );
@@ -283,7 +300,11 @@ export function OnboardingFlow({ onComplete }: OnboardingFlowProps) {
           onNext={(birthYear) => {
             setO4Error(null);
             setData((prev) => ({ ...prev, birthYear }));
-            setStep('O5');
+            if (data.isCreatingTeam && !data.teamName) {
+              setStep('O1a');
+            } else {
+              setStep('O5');
+            }
           }}
         />
       );

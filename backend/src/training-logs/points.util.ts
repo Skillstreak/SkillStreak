@@ -87,6 +87,17 @@ function toWholePoints(raw: number): number {
 export const CLICK_ONLY_WEEKLY_LIMIT = 3;
 
 /**
+ * Servertak I-010 (Beslut 2026-11-12 & 2026-11-16 / Juridisk analys 2026-11-17) —
+ * Absolut dygnsackumulerat maxtak om 60 minuter (max 60 poäng) per spelare och
+ * kalenderdygn (Europe/Stockholm) för tidsmätta pass (EvidenceTier.TIMED).
+ *
+ * Motverkar hets, dopaminfällor och överträning vid upprepade korta
+ * mikroutmaningar i Skillstreak Village.
+ */
+export const DAILY_TIMED_MINUTES_CAP = 60;
+export const MAX_DAILY_TIMED_MINUTES = DAILY_TIMED_MINUTES_CAP;
+
+/**
  * Points for one training log.
  *
  * The Phase 1 comment this replaces called the flat per-minute rate "an
@@ -103,11 +114,16 @@ export const CLICK_ONLY_WEEKLY_LIMIT = 3;
  * `priorClickOnlyLogsThisWeek` is how many click-only logs the player had
  * already made this week *before* this one (ADR-0038 Decision 4). It only
  * matters for CLICK_ONLY; every other tier ignores it.
+ *
+ * `currentDailyTimedMinutes` is the accumulated duration in minutes of timed
+ * sessions logged by this player earlier today (Europe/Stockholm). Applies only
+ * to TIMED (I-010 Servertak); caps points-earning at 60 minutes per day.
  */
 export function pointsForTrainingLog(
   durationMinutes: number,
   tier: EvidenceTier = EvidenceTier.CLICK_ONLY,
   priorClickOnlyLogsThisWeek = 0,
+  currentDailyTimedMinutes = 0,
 ): number {
   if (
     tier === EvidenceTier.CLICK_ONLY &&
@@ -115,7 +131,24 @@ export function pointsForTrainingLog(
   ) {
     return 0;
   }
-  return toWholePoints(durationMinutes * MULTIPLIER_BY_TIER[tier]);
+
+  let effectiveMinutes = durationMinutes;
+  if (tier === EvidenceTier.TIMED) {
+    const remainingMinutes = Math.max(
+      0,
+      DAILY_TIMED_MINUTES_CAP - currentDailyTimedMinutes,
+    );
+    if (remainingMinutes <= 0) {
+      return 0;
+    }
+    effectiveMinutes = Math.min(durationMinutes, remainingMinutes);
+  }
+
+  if (effectiveMinutes <= 0) {
+    return 0;
+  }
+
+  return toWholePoints(effectiveMinutes * MULTIPLIER_BY_TIER[tier]);
 }
 
 /** Exposed so the client can show what each option is worth *before* the

@@ -48,5 +48,55 @@
     "golf": {
       "name": "Golf"
     }
+  },
+  "villageDrill": {
+    "safetyTitle": "SÄKERHET FÖRST",
+    "safetyWarning": "Avbryt omedelbart om det gör ont eller känns yr!",
+    "safetyZone": "Fri yta minst 2 x 2 meter. Inga glasbord eller vassa hörn.",
+    "safetyFootwear": "Träna barfota eller i inneskor med bra grepp. Hoppa aldrig i vanliga strumpor på hala golv!",
+    "safetyCountdown": "Starta träningsklockan ({{seconds}}s)",
+    "startButton": "Starta träningsklockan (1 p/min) ⏱️",
+    "startPlayOnlyButton": "Starta övningen på skoj ⏱️",
+    "screenLockHint": "Skärmen kan låsas",
+    "instructionsTitle": "SÅ HÄR GÖR DU:",
+    "closeButton": "Stäng övningsvy"
+  },
+  "villageTimer": {
+    "pointsPill": "🔥 +{{count}} poäng till laget",
+    "pointsPillCapped": "🌟 Fri träning (Maxpoäng nådd)",
+    "nextPointIn": "Nästa poäng om {{seconds}} s",
+    "pointEarnedJustNow": "Poäng registrerad! 🎉",
+    "dailyCapHint": "Dygnsmax: 60 minuter (max 60 p till laget)",
+    "dailyCapReachedHint": "Kroppen vilar – du tränar bara för att det är kul!",
+    "pause": "⏸️  Pausa övning",
+    "resume": "▶️  Fortsätt träna",
+    "finish": "⏹️  Avsluta och spara pass",
+    "cancel": "Avbryt utan att spara",
+    "screenLockHint": "🔒 Skärmen kan låsas",
+    "a11yTimerLabel": "Träningstid: {{time}}",
+    "a11yPointsLabel": "{{count}} poäng till laget",
+    "a11yPointsCappedLabel": "Fri träning, maxpoäng nådd för idag",
+    "a11yMinuteAnnouncement": "{{minutes}} minuter genomförda. {{points}} poäng till laget."
+  },
+  "restBanner": {
+    "heading": "Kroppen behöver vila!",
+    "body": "Du har fixat maxpoäng till laget idag (60 p)! 🌟 Kroppen behöver vila, dricka vatten och äta mellis. Du kan göra övningen på skoj om du vill, men laget får inga fler poäng idag.",
+    "accessibilityLabel": "Kroppen behöver vila! Du har fixat maxpoäng till laget idag ({{minutes}} poäng). Du kan göra övningen på skoj, men laget får inga fler poäng idag.",
+    "pointsBadge": "{{points}} p klara 🌟"
+  },
+  "finishCelebration": {
+    "title": "BRA KÖRT!",
+    "subTitle": "Du genomförde {{drillName}} på ett grymt sätt!",
+    "yourPoints": "+{{points}} POÄNG",
+    "durationLabel": "Tid: {{minutes}} min {{seconds}} s",
+    "underOneMinuteTitle": "Grymt att du kom igång!",
+    "underOneMinuteNote": "Träningen var kortare än 1 minut så inga poäng registrerades denna gång. Alla minuter räknas – ta nya tag när du vill!",
+    "teamPotHeader": "LAGETS GEMENSAMMA POTT MOT VM-GULD",
+    "teamPotProgress": "{{current}} / {{target}} poäng",
+    "teamPotAdded": "+{{added}} poäng adderade just nu!",
+    "streakTitle": "LAGETS STREAK: {{days}} DAGAR I RAD!",
+    "streakDescription": "Ditt pass stärker lagets streak! 🔥",
+    "toVillageButton": "Gå till arenan i Village →",
+    "toHomeButton": "Klar för idag / Hemskärmen"
   }
 }

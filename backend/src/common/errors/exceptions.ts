@@ -274,16 +274,28 @@ export class ChatReportRateLimitedException extends AppException {
 // docs/api/phase1-contract.md's 2026-07-09 addendum.
 
 export class TeamNameRejectedByFilterException extends AppException {
-  constructor() {
+  constructor(
+    message = 'Det namnet går inte. Välj ett påhittat namn utan ålder, siffror eller riktiga namn, eller använd vår namnbyggare!',
+    public readonly reason?: string,
+  ) {
     // Mirrors ChatMessageRejectedByFilterException's shape (ADR-0009
     // Decision 5) — thrown whether the team *name* or the (also-checked,
     // per ACTION_PLAN.md's Phase 2.9 decision) invite *code* fails the
     // filter; the contract doesn't need to distinguish which field failed.
     super(
       'team_name_rejected_by_filter',
-      'Team name (or invite code) contains a disallowed term.',
+      message,
       HttpStatus.UNPROCESSABLE_ENTITY,
     );
+  }
+
+  override getResponse(): object | string {
+    return {
+      statusCode: HttpStatus.UNPROCESSABLE_ENTITY,
+      message: this.message,
+      code: this.code,
+      ...(this.reason !== undefined ? { reason: this.reason } : {}),
+    };
   }
 }
 

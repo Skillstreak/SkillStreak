@@ -12,6 +12,7 @@ import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { CreateTrainingLogDto } from './dto/create-training-log.dto';
 import {
   ClickOnlyAllowance,
+  DailyTimedAllowance,
   TrainingLogResponse,
   TrainingLogsService,
 } from './training-logs.service';
@@ -38,5 +39,14 @@ export class TrainingLogsController {
     @CurrentPlayerId() playerId: string,
   ): Promise<ClickOnlyAllowance> {
     return this.trainingLogsService.getClickOnlyAllowance(playerId);
+  }
+
+  // Servertak I-010 — daglig tidsgräns för klockan (max 60 minuter per kalenderdygn)
+  @UseGuards(JwtAuthGuard)
+  @Get('daily-timed-allowance')
+  async dailyTimedAllowance(
+    @CurrentPlayerId() playerId: string,
+  ): Promise<DailyTimedAllowance> {
+    return this.trainingLogsService.getDailyTimedAllowance(playerId);
   }
 }

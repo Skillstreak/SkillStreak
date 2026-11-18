@@ -94,9 +94,22 @@ export class AppExceptionFilter implements ExceptionFilter {
 
     if (exception instanceof AppException) {
       this.record(request, exception.getStatus(), exception);
-      response
-        .status(exception.getStatus())
-        .json({ error: { code: exception.code, message: exception.message } });
+      const errorBody: Record<string, unknown> = {
+        code: exception.code,
+        message: exception.message,
+      };
+      const reason =
+        'reason' in exception
+          ? (exception as { reason?: string }).reason
+          : undefined;
+      if (reason !== undefined) {
+        errorBody.reason = reason;
+      }
+      const responsePayload: Record<string, unknown> = { error: errorBody };
+      if (reason !== undefined) {
+        responsePayload.reason = reason;
+      }
+      response.status(exception.getStatus()).json(responsePayload);
       return;
     }
 
