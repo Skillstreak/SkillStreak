@@ -94,6 +94,8 @@ COPY site/index.html /usr/share/nginx/marketing/index.html
 COPY site/i18n.js /usr/share/nginx/marketing/i18n.js
 COPY site/download.html /usr/share/nginx/marketing/download.html
 COPY site/assets/ /usr/share/nginx/marketing/assets/
+COPY site/radera-konto/ /usr/share/nginx/marketing/radera-konto/
+COPY site/support/ /usr/share/nginx/marketing/support/
 # Served at /privacy — nginx's `try_files $uri/` resolves the directory to
 # its index.html, so the URL needs no extension.
 COPY --from=privacy-build /src/site/privacy/index.html /usr/share/nginx/marketing/privacy/index.html
