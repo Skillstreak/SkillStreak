@@ -10,7 +10,17 @@
   },
   "appHeader": {
     "profileAccessibilityLabel": "Din profil",
+    "profileAccessibilityHint": "Öppnar din profil och inställningar",
+    "villageAccessibilityLabel": "Skillstreak Village, arenabyn",
+    "villageAccessibilityHint": "Öppnar arenabyn där du ser ditt lag och andras arenor",
     "workingTitle": "arbetstitel"
+  },
+  "villageReward": {
+    "title": "Skillstreak Village är igång!",
+    "badge": "Loggat idag ✓",
+    "body": "Ditt lag har tränat idag! Se er arena lysa upp i Sportmetropolen och se lagets samlade poäng rulla in.",
+    "cta": "Besök Skillstreak Village →",
+    "a11yHint": "Öppnar Skillstreak Village där du ser ditt lag i arenan"
   },
   "homeScreen": {
     "loadError": "Kunde inte hämta din data. Kolla din uppkoppling.",

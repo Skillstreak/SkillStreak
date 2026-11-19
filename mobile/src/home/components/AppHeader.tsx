@@ -14,31 +14,66 @@ interface AppHeaderProps {
    * so AppHeader stays usable/testable standalone without wiring a
    * profile screen through every call site. */
   onAvatarPress?: () => void;
+  /** Ingång till Skillstreak Village i v1-alpha (Koncept 1 Sportmetropolen). */
+  onVillagePress?: () => void;
 }
 
 /** Home tab's top banner: wordmark + working-title note, the player's own
  * avatar (rendered by the shared `<Avatar>` from its id — the API only
  * ever sends `avatarId`, never the emoji itself), and a screen-name-only
  * greeting (never the real name, per the "screen names in any player-facing
- * UI" rule). Otherwise purely presentational — no fetch, no state. */
-export function AppHeader({ screenName, avatarId, onAvatarPress }: AppHeaderProps) {
+ * UI" rule). Updated for Koncept 1 (Sportmetropolen) with a dedicated
+ * actions row for Village and Profile. */
+export function AppHeader({
+  screenName,
+  avatarId,
+  onAvatarPress,
+  onVillagePress,
+}: AppHeaderProps) {
   const { t } = useTranslation('home');
 
   return (
     <View style={styles.container}>
-      <View>
-        <Text style={styles.wordmark}>SkillStreak</Text>
-        <Text style={styles.workingTitle}>{t('appHeader.workingTitle')}</Text>
+      <View style={styles.topRow}>
+        <View style={styles.brandBlock}>
+          <Text style={styles.wordmark}>SkillStreak</Text>
+          <Text style={styles.workingTitle}>{t('appHeader.workingTitle')}</Text>
+        </View>
+
+        <View style={styles.actionsRow}>
+          {onVillagePress ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={t('appHeader.villageAccessibilityLabel', {
+                defaultValue: 'Skillstreak Village, arenabyn',
+              })}
+              accessibilityHint={t('appHeader.villageAccessibilityHint', {
+                defaultValue: 'Öppnar arenabyn där du ser ditt lag och andras arenor',
+              })}
+              onPress={onVillagePress}
+              hitSlop={{ top: 6, bottom: 6, left: 4, right: 4 }}
+              style={({ pressed }) => [styles.villageButton, pressed && styles.actionPressed]}
+            >
+              <Text style={styles.villageIcon}>🏟️</Text>
+            </Pressable>
+          ) : null}
+
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('appHeader.profileAccessibilityLabel')}
+            accessibilityHint={t('appHeader.profileAccessibilityHint', {
+              defaultValue: 'Öppnar din profil och inställningar',
+            })}
+            onPress={onAvatarPress}
+            disabled={!onAvatarPress}
+            hitSlop={{ top: 6, bottom: 6, left: 4, right: 4 }}
+            style={({ pressed }) => [styles.avatarCircle, pressed && styles.actionPressed]}
+          >
+            <Avatar avatarId={avatarId} size={24} />
+          </Pressable>
+        </View>
       </View>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={t('appHeader.profileAccessibilityLabel')}
-        onPress={onAvatarPress}
-        disabled={!onAvatarPress}
-        style={({ pressed }) => [styles.avatarCircle, pressed && styles.avatarPressed]}
-      >
-        <Avatar avatarId={avatarId} size={24} />
-      </Pressable>
+
       <Text style={styles.greeting}>
         {/* Pilot t()/Trans wiring (docs/adr/0014-multi-language-support.md
          * Decision 2's part-(a) pilot) — the `bold` tag in the `home`
@@ -60,6 +95,14 @@ const styles = StyleSheet.create({
   container: {
     gap: 6,
   },
+  topRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+  },
+  brandBlock: {
+    gap: 2,
+  },
   wordmark: {
     fontFamily: fonts.headingBold,
     fontSize: 18,
@@ -70,10 +113,26 @@ const styles = StyleSheet.create({
     fontSize: 9,
     color: colors.textMuted,
   },
+  actionsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+  villageButton: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: colors.goldRowTint,
+    borderWidth: 1,
+    borderColor: colors.goldRowBorder,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  villageIcon: {
+    fontSize: 18,
+    lineHeight: 22,
+  },
   avatarCircle: {
-    position: 'absolute',
-    top: 0,
-    right: 0,
     width: 36,
     height: 36,
     borderRadius: 18,
@@ -81,11 +140,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  avatarPressed: {
+  actionPressed: {
     opacity: 0.7,
-  },
-  avatarEmoji: {
-    fontSize: 18,
   },
   greeting: {
     fontFamily: fonts.body,

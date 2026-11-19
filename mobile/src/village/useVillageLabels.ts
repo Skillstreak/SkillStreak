@@ -44,6 +44,22 @@ export function useVillageLabels(): VillageScreenLabels {
       intro: tt('village.intro'),
       ownHeading: tt('village.ownHeading'),
       cardLabels,
+      backButton: tt('village.backButton', { defaultValue: '← Tillbaka till träningen' }),
+      trainNowTitle: tt('village.trainNowTitle', { defaultValue: 'Vill du väcka arenan idag?' }),
+      trainNowBody: tt('village.trainNowBody', {
+        defaultValue:
+          'Kör ett pass när det passar dig – varje minut lyser upp arenan och ger poäng till lagets VM-Guld.',
+      }),
+      trainNowCta: tt('village.trainNowCta', { defaultValue: 'Kör ett pass ⏱️ →' }),
+      loading: tt('village.loading', { defaultValue: 'Laddar arenabyn...' }),
+      offlineTitle: tt('village.offlineTitle', { defaultValue: 'Kunde inte nå arenabyn' }),
+      offlineBody: tt('village.offlineBody', {
+        defaultValue: 'Kolla din internetanslutning och försök igen.',
+      }),
+      retryButton: tt('village.retryButton', { defaultValue: 'Försök igen 🔄' }),
+      cachedNotice: tt('village.cachedNotice', {
+        defaultValue: 'Visar senast sparade vyn från arenan (offline)',
+      }),
     }),
     [tt, cardLabels],
   );

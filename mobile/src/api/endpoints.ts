@@ -73,6 +73,7 @@ import type {
   ClipReportReason,
   SavedClipsResponse,
 } from './types';
+import type { VillageView } from '../village/villageTypes';
 
 // The only four endpoints Phase 1's Expo app talks to, per
 // docs/api/phase1-contract.md. Deliberately thin — no extra client-side
@@ -130,6 +131,14 @@ export function getClickOnlyAllowance(): Promise<ClickOnlyAllowance> {
  * Används för att visa hälsosam vilobanner i Village vid uppnått tak. */
 export function getDailyTimedAllowance(): Promise<DailyTimedAllowance> {
   return apiClient.request<DailyTimedAllowance>('/training-logs/daily-timed-allowance', {
+    auth: true,
+  });
+}
+
+/** 12. GET /village — auth required (spec I-004 v3 section 5.1).
+ * Aggregated sport arenas and anonymized team names via displayTeamNameFor. */
+export function getVillage(): Promise<VillageView> {
+  return apiClient.request<VillageView>('/village', {
     auth: true,
   });
 }

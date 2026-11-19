@@ -10,7 +10,17 @@
   },
   "appHeader": {
     "profileAccessibilityLabel": "Your profile",
+    "profileAccessibilityHint": "Opens your profile and settings",
+    "villageAccessibilityLabel": "Skillstreak Village, the arena village",
+    "villageAccessibilityHint": "Opens the arena village where you see your team and other arenas",
     "workingTitle": "working title"
+  },
+  "villageReward": {
+    "title": "Skillstreak Village is open!",
+    "badge": "Logged today ✓",
+    "body": "Your team trained today! See your arena light up in the Sports Metropolis and watch the team points roll in.",
+    "cta": "Visit Skillstreak Village →",
+    "a11yHint": "Opens Skillstreak Village where you see your team in the arena"
   },
   "homeScreen": {
     "loadError": "Couldn't load your data. Check your connection.",

@@ -11,7 +11,11 @@ export {
   VillageDrillModal,
   type VillageDrillModalProps,
 } from './VillageDrillModal';
-export { VillageScreen, type VillageScreenLabels } from './VillageScreen';
+export {
+  VillageScreen,
+  type VillageScreenLabels,
+  type VillageScreenProps,
+} from './VillageScreen';
 export { SportArenaCard, type SportArenaCardLabels } from './SportArenaCard';
 export { SportMascot } from './SportMascot';
 export {
