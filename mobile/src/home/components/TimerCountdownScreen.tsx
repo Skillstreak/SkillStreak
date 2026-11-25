@@ -3,6 +3,7 @@ import { AppState, Modal, Pressable, StyleSheet, Text, View } from 'react-native
 import { useTranslation } from 'react-i18next';
 
 import { PrimaryButton } from '../../components/PrimaryButton';
+import { HealthSafetySheet } from '../../components/HealthSafetySheet';
 import { colors } from '../../theme/colors';
 import { fonts } from '../../theme/fonts';
 import { evidencePointsPreview } from '../../api/types';
@@ -69,6 +70,7 @@ export function TimerCountdownScreen({
   const [phase, setPhase] = useState<'running' | 'confirmStop' | 'finish'>('running');
   const [finishMinutes, setFinishMinutes] = useState(0);
   const [choice, setChoice] = useState<TimerLogChoice>('timer');
+  const [infoSheetVisible, setInfoSheetVisible] = useState(false);
 
   useEffect(() => {
     if (!visible) return;
@@ -86,6 +88,7 @@ export function TimerCountdownScreen({
   useEffect(() => {
     setPhase('running');
     setChoice('timer');
+    setInfoSheetVisible(false);
   }, [timer.timerId]);
 
   const elapsed = elapsedMs(timer);
@@ -146,6 +149,15 @@ export function TimerCountdownScreen({
             </Pressable>
           );
         })}
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => setInfoSheetVisible(true)}
+          style={styles.finishInfoLink}
+        >
+          <Text style={styles.finishInfoLinkText}>
+            {t('trainingTimer.safetyInfoLink', 'ℹ️ Säker träning, vila och friskvård')}
+          </Text>
+        </Pressable>
         <PrimaryButton
           label={t('trainingTimer.submit')}
           loading={loading}
@@ -218,6 +230,16 @@ export function TimerCountdownScreen({
   return (
     <Modal visible={visible} animationType="slide" onRequestClose={handleBack}>
       <View style={styles.screen}>
+        <View style={styles.topBar}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('trainingTimer.safetyInfoA11y', 'Information om säker träning och vila')}
+            onPress={() => setInfoSheetVisible(true)}
+            style={styles.infoCircleButton}
+          >
+            <Text style={styles.infoCircleButtonText}>ℹ️</Text>
+          </Pressable>
+        </View>
         <View style={styles.clockBlock}>
           <Text
             style={styles.clock}
@@ -250,12 +272,43 @@ export function TimerCountdownScreen({
           {errorText ? <Text style={styles.error}>{errorText}</Text> : null}
           {content}
         </View>
+        <HealthSafetySheet
+          visible={infoSheetVisible}
+          onClose={() => setInfoSheetVisible(false)}
+        />
       </View>
     </Modal>
   );
 }
 
 const styles = StyleSheet.create({
+  topBar: {
+    position: 'absolute',
+    top: 50,
+    right: 22,
+    zIndex: 10,
+  },
+  infoCircleButton: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: 'rgba(27,27,58,0.06)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  infoCircleButtonText: {
+    fontSize: 16,
+    color: colors.textMuted,
+  },
+  finishInfoLink: {
+    paddingVertical: 8,
+    alignItems: 'center',
+  },
+  finishInfoLinkText: {
+    fontFamily: fonts.bodyBold,
+    fontSize: 13.5,
+    color: colors.textMuted,
+  },
   screen: {
     flex: 1,
     backgroundColor: colors.paper,

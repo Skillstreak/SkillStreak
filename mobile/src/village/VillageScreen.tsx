@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FlatList, Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native';
 
 import { colors } from '../theme/colors';
@@ -9,6 +9,8 @@ import { useVillageLabels } from './useVillageLabels';
 import { getVillage } from '../api/endpoints';
 import { LoadingOrRetry } from '../components/LoadingOrRetry';
 import { secureGetItem, secureSetItem } from '../api/secureStorage';
+import { VillageMapView } from './VillageMapView';
+import { adaptVillageViewToOverview } from './villageMockData';
 
 const CACHED_VILLAGE_KEY = 'skillstreak.cachedVillageView';
 
@@ -42,15 +44,15 @@ export interface VillageScreenProps {
   onBack?: () => void;
   onTrainNow?: () => void;
   contentOffset?: { x: number; y: number };
+  /** Initial view mode: 2D panning map or vertical arena list. Defaults to 'map'. */
+  initialViewMode?: 'map' | 'list';
 }
 
 /**
- * The scrollable Skillstreak Village (I-004, Sportmetropolen).
+ * The interactive Skillstreak Village (I-004, Sportmetropolen).
  *
- * Displays a vertical list of arena cards, one per sport.
- * Handles data fetching from GET /village, offline cache recovery,
- * loading state, inviting motivation banner if streak is not completed today,
- * and deterministic scroll position.
+ * Defaults to the 2D Panning Map View (VillageMapView) with all 10 sports arenas,
+ * while allowing fluid toggle to the classic vertical arena card list.
  *
  * Child safety: zero personal data (k-anonymity, masked team names, no profiles).
  */
@@ -61,10 +63,12 @@ export function VillageScreen({
   onBack,
   onTrainNow,
   contentOffset = { x: 0, y: 0 },
+  initialViewMode = 'map',
 }: VillageScreenProps) {
   const hookLabels = useVillageLabels();
   const labels = controlledLabels ?? hookLabels;
 
+  const [viewMode, setViewMode] = useState<'map' | 'list'>(initialViewMode);
   const [data, setData] = useState<VillageView | null>(controlledView ?? null);
   const [loading, setLoading] = useState<boolean>(!controlledView);
   const [refreshing, setRefreshing] = useState<boolean>(false);
@@ -109,6 +113,12 @@ export function VillageScreen({
       void fetchVillageData();
     }
   }, [controlledView, fetchVillageData]);
+
+  const activeView = controlledView ?? data;
+
+  const overviewData = useMemo(() => {
+    return activeView ? adaptVillageViewToOverview(activeView) : undefined;
+  }, [activeView]);
 
   if (loading && !data) {
     return (
@@ -163,7 +173,18 @@ export function VillageScreen({
     );
   }
 
-  const activeView = controlledView ?? data;
+  if (viewMode === 'map') {
+    return (
+      <VillageMapView
+        overview={overviewData}
+        onBack={onBack}
+        onTrainNow={onTrainNow}
+        alreadyLoggedToday={alreadyLoggedToday}
+        onToggleViewMode={() => setViewMode('list')}
+      />
+    );
+  }
+
   if (!activeView) return null;
 
   return (
@@ -187,19 +208,30 @@ export function VillageScreen({
       }
       ListHeaderComponent={
         <View style={styles.header}>
-          {onBack ? (
+          <View style={styles.topNavRow}>
+            {onBack ? (
+              <Pressable
+                onPress={onBack}
+                accessibilityRole="button"
+                accessibilityLabel={labels.backButton ?? '← Tillbaka till träningen'}
+                style={styles.backButton}
+                hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+              >
+                <Text style={styles.backButtonText}>
+                  {labels.backButton ?? '← Tillbaka till träningen'}
+                </Text>
+              </Pressable>
+            ) : null}
+
             <Pressable
-              onPress={onBack}
+              onPress={() => setViewMode('map')}
               accessibilityRole="button"
-              accessibilityLabel={labels.backButton ?? '← Tillbaka till träningen'}
-              style={styles.backButton}
-              hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+              accessibilityLabel="Byt till 2D-panoreringskarta"
+              style={styles.toggleToMapButton}
             >
-              <Text style={styles.backButtonText}>
-                {labels.backButton ?? '← Tillbaka till träningen'}
-              </Text>
+              <Text style={styles.toggleToMapText}>🗺️ 2D-Karta</Text>
             </Pressable>
-          ) : null}
+          </View>
 
           {isOffline ? (
             <View style={styles.offlineBanner}>
@@ -285,6 +317,25 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   header: { gap: 12, marginBottom: 16 },
+  topNavRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 8,
+  },
+  toggleToMapButton: {
+    paddingVertical: 6,
+    paddingHorizontal: 12,
+    backgroundColor: '#1E1E42',
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: colors.gold,
+  },
+  toggleToMapText: {
+    fontFamily: fonts.bodyBold,
+    fontSize: 12,
+    color: colors.gold,
+  },
   backButton: {
     alignSelf: 'flex-start',
     paddingVertical: 6,
@@ -293,7 +344,6 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     borderWidth: 1,
     borderColor: colors.border,
-    marginBottom: 8,
   },
   backButtonText: {
     fontFamily: fonts.bodyBold,

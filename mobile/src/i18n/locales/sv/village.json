@@ -91,7 +91,11 @@
     "heading": "Kroppen behöver vila!",
     "body": "Du har fixat maxpoäng till laget idag (60 p)! 🌟 Kroppen behöver vila, dricka vatten och äta mellis. Du kan göra övningen på skoj om du vill, men laget får inga fler poäng idag.",
     "accessibilityLabel": "Kroppen behöver vila! Du har fixat maxpoäng till laget idag ({{minutes}} poäng). Du kan göra övningen på skoj, men laget får inga fler poäng idag.",
-    "pointsBadge": "{{points}} p klara 🌟"
+    "pointsBadge": "{{points}} p klara 🌟",
+    "whyCapLink": "Varför 60 minuter?",
+    "whyCapHeading": "Varför finns vilobannern?",
+    "whyCapBody": "SkillStreak sätter stopp vid 60 minuter per dygn för att skydda din kropp och motverka skärmstress. Återhämtning, vätska och mellanmål bygger upp kroppen så att du orkar mer imorgon!",
+    "whyCapGotIt": "Jag förstår!"
   },
   "finishCelebration": {
     "title": "BRA KÖRT!",

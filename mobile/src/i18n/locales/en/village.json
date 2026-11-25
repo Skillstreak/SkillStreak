@@ -91,7 +91,11 @@
     "heading": "Your body needs rest!",
     "body": "You have earned the max points for your team today (60 pts)! 🌟 Your body needs to rest, drink water, and eat a snack. You can still practice for fun, but no more points will be added today.",
     "accessibilityLabel": "Your body needs rest! You have earned max points for your team today ({{minutes}} points). You can practice for fun, but no more points are added today.",
-    "pointsBadge": "{{points}} pts done 🌟"
+    "pointsBadge": "{{points}} pts done 🌟",
+    "whyCapLink": "Why 60 minutes?",
+    "whyCapHeading": "Why is there a rest banner?",
+    "whyCapBody": "SkillStreak stops tracking at 60 minutes per day to protect your body and prevent screen stress. Rest, hydration, and healthy snacks rebuild your energy for tomorrow!",
+    "whyCapGotIt": "I understand!"
   },
   "finishCelebration": {
     "title": "GREAT WORK!",

@@ -171,7 +171,8 @@
       "trainerLinked": "Tränarläge",
       "trainerLinkAccounts": "Koppla ihop med ditt tränarkonto",
       "trainerUnlink": "Koppla från tränarkontot",
-      "trainerLinkFailed": "Det gick inte just nu. Testa igen."
+      "trainerLinkFailed": "Det gick inte just nu. Testa igen.",
+      "aboutHealth": "Om SkillStreak & Hälsa"
     }
   },
   "erasureCheckEmail": {
@@ -330,7 +331,9 @@
     "back": "Tillbaka",
     "notifTitle": "60 minuter klara! ⏱️",
     "notifBody": "Bra kämpat! Öppna appen och logga dina 60 poäng till laget.",
-    "rejected": "Klockan gick inte att använda den här gången. Avbryt klockan och logga passet i efterhand i stället — det räknas ändå."
+    "rejected": "Klockan gick inte att använda den här gången. Avbryt klockan och logga passet i efterhand i stället — det räknas ändå.",
+    "safetyInfoLink": "ℹ️ Säker träning, vila och friskvård",
+    "safetyInfoA11y": "Information om säker träning och vila"
   },
   "adultFeedback": {
     "cardTitle": "Säg vad du tycker",
@@ -378,5 +381,49 @@
     "thanksHeading": "Tack!",
     "thanksBody": "Du hjälper oss göra appen bättre.",
     "thanksButton": "Klart"
+  },
+  "aboutHealth": {
+    "title": "Om SkillStreak & Hälsa",
+    "tabPlayers": "För spelare",
+    "tabGuardians": "För vårdnadshavare",
+    "player": {
+      "section1Title": "🏃 Rörelseglädje & Laganda",
+      "section1Body": "SkillStreak finns för att göra det kul och enkelt att röra på sig tillsammans med kompisarna i laget. Du behöver inte träna i timmar – 5 till 15 minuter om dagen gör stor skillnad!",
+      "section2Title": "🧘 Lyssna på kroppen",
+      "section2Body": "Kroppen bestämmer alltid. Känns det tungt, tråkigt, gör ont eller om du blir yr ska du stanna klockan direkt. Appen är ingen läkare och du ska aldrig träna om du är sjuk eller skadad. Att vila och dricka ett glas vatten är precis lika viktigt som att röra på sig!",
+      "section3Title": "🛑 Varför stoppar klockan vid 60 minuter?",
+      "section3Body": "För att motverka stress och hets har appen en spärr på max 60 poäng per dygn. Efter 60 minuter påminner vi om att ta en paus, dricka vatten och äta ett gott mellanmål. Laget får inga fler poäng idag, för kroppen måste få vila!",
+      "section4Title": "👟 Säker träning hemma",
+      "section4Rules": [
+        "Se till att ha en fri yta på minst 2 × 2 meter.",
+        "Träna aldrig nära glasbord eller vassa möbelhörn.",
+        "Träna barfota eller i inneskor med bra grepp.",
+        "Hoppa aldrig i vanliga sockor på hala golv!"
+      ]
+    },
+    "guardian": {
+      "section1Title": "📋 Allmän friskvård och rörelseglädje",
+      "section1Body": "SkillStreak är ett pedagogiskt och lekfullt verktyg utformat för att stimulera allmän rörelseglädje och gemenskap hos barn och unga. Innehållet – inklusive övningar, klocka, tips om vila och vätskeintag – utgör allmän friskvård.",
+      "section2Title": "⚕️ Ej medicinteknisk produkt (EU MDR)",
+      "section2Body": "SkillStreak tillhandahåller inte medicinsk rådgivning, diagnos, rehabilitering eller fysioterapi. Appen utgör inte en medicinteknisk produkt enligt EU:s förordning om medicintekniska produkter (MDR 2017/745, skäl 19). Inga biometriska data (puls, syresättning) samlas in.",
+      "section3Title": "🩺 Eget ansvar och medicinsk rådgivning",
+      "section3Body": "Träning sker på egen risk och ska anpassas efter barnets dagsform. Vid befintliga skador, sjukdom eller medicinska tillstånd ska legitimerad läkare eller fysioterapeut alltid rådfrågas innan appens övningar påbörjas.",
+      "section4Title": "🛡️ Skydd mot överträning och skärmstress",
+      "section4Body": "Den automatiska spärren vid 60 minuter per dygn är en aktiv skyddsmekanism mot dopaminhets, skärmberoende och fysisk överbelastning. All data stannar inom laget under slutna former utan tredjepartsreklam.",
+      "termsLink": "Läs fullständiga användarvillkor (Avsnitt 9) →",
+      "termsUrl": "https://skillstreak.xyz/terms/"
+    },
+    "back": "Tillbaka till profilen"
+  },
+  "healthSafetySheet": {
+    "title": "Träna säkert & lyssna på kroppen",
+    "close": "Jag fattar!",
+    "body1": "Kroppen bestämmer alltid! Om en övning gör ont, känns fel eller om du blir yr ska du stanna direkt och vila.",
+    "body2": "SkillStreak är till för rörelseglädje på skoj och ersätter inte läkare eller sjukvård. Träna aldrig om du är sjuk.",
+    "safetyListTitle": "Kom ihåg:",
+    "safetyItem1": "Ha fri yta (minst 2 × 2 meter) utan vassa hörn.",
+    "safetyItem2": "Träna barfota eller med inneskor – inga hala strumpor!",
+    "safetyItem3": "Drick vatten och ta paus när klockan säger till.",
+    "guardianNotice": "Information för vårdnadshavare: Appen är allmän friskvård och utgör inte en medicinteknisk produkt (EU MDR 2017/745)."
   }
 }

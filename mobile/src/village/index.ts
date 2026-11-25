@@ -24,6 +24,17 @@ export {
   type VillageLevel,
   type VillageSport,
   type VillageView,
+  type SportType,
+  type ArenaSummaryDto,
+  type VillageOverviewResponseDto,
+  type LeagueStandingItemDto,
+  type OwnTeamLeagueSummaryDto,
+  type ArenaLeagueResponseDto,
+  type ArenaFieldZoneDto,
+  type AmbientRunnerDto,
+  type MapCoordinatePoint,
+  type ArenaMapNode,
+  type SplinePathDefinition,
 } from './villageTypes';
 export {
   levelKey,
@@ -33,3 +44,30 @@ export {
   type VillageLevelKey,
 } from './villageLabels';
 export { useVillageLabels } from './useVillageLabels';
+
+// 2D Pan Map Components & Constants (I-004 v4)
+export {
+  CANVAS_WIDTH,
+  CANVAS_HEIGHT,
+  VIEWPORT_CONFIG,
+  VM_TORGET_NODE,
+  ARENA_NODES,
+  FIELD_ZONES_FOOTBALL,
+  AMBIENT_RUNNER_PATHS,
+  getCenterTranslation,
+  getPanBounds,
+} from './constants/mapCoordinates';
+export {
+  MOCK_VILLAGE_OVERVIEW,
+  MOCK_LEAGUE_STANDINGS,
+  MOCK_AMBIENT_RUNNERS,
+  getMockLeagueForSport,
+  getMockFieldZones,
+  adaptVillageViewToOverview,
+} from './villageMockData';
+export { ArenaMarkerBubble, type ArenaMarkerBubbleProps } from './components/ArenaMarkerBubble';
+export { ArenaNode, type ArenaNodeProps } from './components/ArenaNode';
+export { LeagueSummaryCard, type LeagueSummaryCardProps } from './components/LeagueSummaryCard';
+export { ArenaFieldZones, type ArenaFieldZonesProps } from './components/ArenaFieldZones';
+export { AmbientRunnerLayer, type AmbientRunnerLayerProps } from './components/AmbientRunnerLayer';
+export { VillageMapView, type VillageMapViewProps } from './VillageMapView';

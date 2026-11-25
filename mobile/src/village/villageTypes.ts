@@ -1,9 +1,31 @@
 /**
- * Shape of `GET /village` (spec I-004 v3, section 5.1). Mirrors the server
- * response and nothing more. There is deliberately no team id, no player
- * count, no timestamp per team and no screen name anywhere in it.
+ * TypeScript contract and DTO models for Skillstreak Village (I-004 v4).
+ *
+ * Implements:
+ * - Ä1 (k-anonymity): Strict typing with number | null for activeNow (k >= 5)
+ *   and activeToday (k >= 10). UI renders neutral fallback ("Lugnt i arenan"),
+ *   never strings like "< 5".
+ * - Ä2 (server cap): 60-min session cap and 60-min daily accumulation.
+ * - Ä3 (ambient runners & team name protection): Purely client-side ambient graphics
+ *   without session data, and strict team name filtering.
  */
+
 export type VillageLevel = 'CALM' | 'SOME' | 'MANY' | 'VERY_MANY';
+
+export type SportType =
+  | 'FOOTBALL'
+  | 'FLOORBALL'
+  | 'ICE_HOCKEY'
+  | 'HANDBALL'
+  | 'ATHLETICS'
+  | 'BASKETBALL'
+  | 'TENNIS'
+  | 'VOLLEYBALL'
+  | 'SKATEBOARD'
+  | 'SKIING'
+  | 'RUGBY'
+  | 'ROWING'
+  | 'GOLF';
 
 export interface VillageArena {
   /** One-off per response. Never a team id; do not store or log it. */
@@ -29,4 +51,147 @@ export interface VillageView {
 /** Backend enum value -> lower-case mascot key (FLOORBALL -> floorball). */
 export function sportKey(sport: string): string {
   return sport.toLowerCase();
+}
+
+// ============================================================================
+// I-004 v4 2D Pan Map DTOs & Contracts
+// ============================================================================
+
+/**
+ * Aggregated arena summary for the 2D Village Map.
+ * Notice: activeNow and activeToday are strictly number | null (Ä1).
+ */
+export interface ArenaSummaryDto {
+  slot: string;
+  sport: SportType;
+  name: string;
+  /** Active right now (timer running in last 5m). null if < 5 (k-anonymity k >= 5, Ä1). */
+  activeNow: number | null;
+  /** Unique active players today since midnight CET. null if < 10 (k-anonymity k >= 10, Ä1). */
+  activeToday: number | null;
+  /** Cumulative points contributed to VM-Guld. */
+  totalPoints: number;
+  level: VillageLevel;
+  /** Whether this is the user's registered home team arena. */
+  isOwn?: boolean;
+  /** Filtered team name for home arena (passed through displayTeamNameFor, Ä3). */
+  teamName?: string;
+}
+
+/**
+ * Full village overview response (GET /village).
+ */
+export interface VillageOverviewResponseDto {
+  generatedAt: string;
+  ownArena: {
+    sport: SportType;
+    name: string;
+    teamName: string;
+    optedIn: boolean;
+  } | null;
+  arenas: ArenaSummaryDto[];
+}
+
+/**
+ * Single team entry in division league standings table (Screen 2).
+ * Strictly contains zero PII or individual player data (ADR-0008).
+ */
+export interface LeagueStandingItemDto {
+  position: number;
+  /** Team name filtered through displayTeamNameFor and age-code regex (Ä3). */
+  teamName: string;
+  pointsTotal: number;
+  isOwnTeam: boolean;
+}
+
+/**
+ * Summary for the user's own team in the league view.
+ */
+export interface OwnTeamLeagueSummaryDto {
+  teamId: string;
+  teamName: string;
+  position: number;
+  pointsTotal: number;
+  pointsToday: number;
+}
+
+/**
+ * Response for arena division league view (GET /village/arenas/:sport/league).
+ */
+export interface ArenaLeagueResponseDto {
+  division: string;
+  sport: SportType;
+  totalTeams: number;
+  ownTeam: OwnTeamLeagueSummaryDto;
+  standings: LeagueStandingItemDto[];
+}
+
+/**
+ * Exercise zone on the arena playing field (Screen 3).
+ * Represents one of the 6 interactive zones (e.g. Finter, Passning, Avslut, etc.).
+ */
+export interface ArenaFieldZoneDto {
+  id: number;
+  name: string;
+  sport: SportType;
+  /** Relative 0..1 horizontal offset on the playing pitch. */
+  relativeX: number;
+  /** Relative 0..1 vertical offset on the playing pitch. */
+  relativeY: number;
+  /** Relative 0..1 width on the playing pitch. */
+  relativeWidth: number;
+  /** Relative 0..1 height on the playing pitch. */
+  relativeHeight: number;
+  drillId?: string;
+  drillTitle?: string;
+  description?: string;
+  accentColor?: string;
+}
+
+/**
+ * Client-side ambient runner particle (Ä3).
+ * 100% decorative graphics along predefined street splines.
+ * Zero connection to user sessions or real presence.
+ */
+export interface AmbientRunnerDto {
+  id: string;
+  pathId: string;
+  /** Progress along the spline path (0..1). */
+  t: number;
+  /** Running speed in px/s or normalized units. */
+  speed: number;
+  color: string;
+  direction: 1 | -1;
+}
+
+// ============================================================================
+// Canvas Coordinate & Node Structures (2400x1600 px)
+// ============================================================================
+
+export interface MapCoordinatePoint {
+  x: number;
+  y: number;
+}
+
+export interface ArenaMapNode {
+  id: string;
+  name: string;
+  sport: SportType;
+  mascotKey?: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  /** Camera zoom & center target point. */
+  anchor: MapCoordinatePoint;
+  primaryColor: string;
+  lineColor: string;
+  role: string;
+}
+
+export interface SplinePathDefinition {
+  id: string;
+  name: string;
+  length: number;
+  points: MapCoordinatePoint[];
 }

@@ -1,6 +1,8 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import { HealthSafetySheet } from '../components/HealthSafetySheet';
 import { colors } from '../theme/colors';
 import { fonts } from '../theme/fonts';
 
@@ -20,6 +22,7 @@ export interface RestBannerProps {
  */
 export function RestBanner({ dailyMinutes = 60, compact = false }: RestBannerProps) {
   const { t } = useTranslation('village');
+  const [infoVisible, setInfoVisible] = useState(false);
 
   return (
     <View
@@ -41,13 +44,23 @@ export function RestBanner({ dailyMinutes = 60, compact = false }: RestBannerPro
           <Text style={styles.heading}>
             {t('restBanner.heading', 'Kroppen behöver vila!')}
           </Text>
-          <View style={styles.pointsBadge}>
-            <Text style={styles.pointsBadgeText}>
-              {t('restBanner.pointsBadge', {
-                points: dailyMinutes,
-                defaultValue: `${dailyMinutes} p klara 🌟`,
-              })}
-            </Text>
+          <View style={styles.headerRight}>
+            <View style={styles.pointsBadge}>
+              <Text style={styles.pointsBadgeText}>
+                {t('restBanner.pointsBadge', {
+                  points: dailyMinutes,
+                  defaultValue: `${dailyMinutes} p klara 🌟`,
+                })}
+              </Text>
+            </View>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={t('restBanner.whyCapLink', 'Varför 60 minuter?')}
+              onPress={() => setInfoVisible(true)}
+              style={styles.infoButton}
+            >
+              <Text style={styles.infoButtonText}>ℹ️</Text>
+            </Pressable>
           </View>
         </View>
 
@@ -57,7 +70,23 @@ export function RestBanner({ dailyMinutes = 60, compact = false }: RestBannerPro
             'Du har fixat maxpoäng till laget idag (60 p)! 🌟 Kroppen behöver vila, dricka vatten och äta mellis. Du kan göra övningen på skoj om du vill, men laget får inga fler poäng idag.',
           )}
         </Text>
+
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => setInfoVisible(true)}
+          style={styles.whyLink}
+        >
+          <Text style={styles.whyLinkText}>
+            {t('restBanner.whyCapLink', 'Varför 60 minuter?')} →
+          </Text>
+        </Pressable>
       </View>
+
+      <HealthSafetySheet
+        visible={infoVisible}
+        onClose={() => setInfoVisible(false)}
+        mode="restCap"
+      />
     </View>
   );
 }
@@ -127,5 +156,33 @@ const styles = StyleSheet.create({
     fontSize: 13.5,
     color: colors.textBody,
     lineHeight: 19,
+  },
+  headerRight: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  infoButton: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    backgroundColor: colors.white,
+    borderWidth: 1,
+    borderColor: colors.freshStartBorder,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  infoButtonText: {
+    fontSize: 14,
+  },
+  whyLink: {
+    marginTop: 4,
+    alignSelf: 'flex-start',
+    paddingVertical: 2,
+  },
+  whyLinkText: {
+    fontFamily: fonts.bodyBold,
+    fontSize: 12.5,
+    color: colors.goldText,
   },
 });

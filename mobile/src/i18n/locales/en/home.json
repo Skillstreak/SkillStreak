@@ -171,7 +171,8 @@
       "trainerLinked": "Trainer mode",
       "trainerLinkAccounts": "Link your trainer account",
       "trainerUnlink": "Unlink the trainer account",
-      "trainerLinkFailed": "That didn't work just now. Try again."
+      "trainerLinkFailed": "That didn't work just now. Try again.",
+      "aboutHealth": "About SkillStreak & Health"
     }
   },
   "erasureCheckEmail": {
@@ -330,7 +331,9 @@
     "back": "Back",
     "notifTitle": "60 minutes done! ⏱️",
     "notifBody": "Great work! Open the app and log your 60 points for the team.",
-    "rejected": "The clock couldn't be used this time. Cancel it and log the session afterwards instead — it still counts."
+    "rejected": "The clock couldn't be used this time. Cancel it and log the session afterwards instead — it still counts.",
+    "safetyInfoLink": "ℹ️ Safe practice, rest and wellness",
+    "safetyInfoA11y": "Information about safe practice and rest"
   },
   "adultFeedback": {
     "cardTitle": "Tell us what you think",
@@ -378,5 +381,49 @@
     "thanksHeading": "Thanks!",
     "thanksBody": "You're helping us make the app better.",
     "thanksButton": "Done"
+  },
+  "aboutHealth": {
+    "title": "About SkillStreak & Health",
+    "tabPlayers": "For Players",
+    "tabGuardians": "For Guardians",
+    "player": {
+      "section1Title": "🏃 Playful Movement & Team Spirit",
+      "section1Body": "SkillStreak is here to make daily movement fun and easy together with your teammates. You don't need to practice for hours – 5 to 15 minutes a day makes a huge difference!",
+      "section2Title": "🧘 Listen to Your Body",
+      "section2Body": "Your body is always in charge. If an exercise feels heavy, boring, hurts, or makes you dizzy, stop the clock right away. The app is not a doctor and you should never train when sick or injured. Resting and drinking a glass of water is just as important as being active!",
+      "section3Title": "🛑 Why does the clock stop at 60 minutes?",
+      "section3Body": "To prevent stress and screen obsession, the app limits earnings to 60 points per day. After 60 minutes, we remind you to pause, drink water, and grab a snack. The team earns no more points today, because your body needs to rest!",
+      "section4Title": "👟 Safe Practice at Home",
+      "section4Rules": [
+        "Make sure you have an open space of at least 2 × 2 meters.",
+        "Never train close to glass tables or sharp furniture edges.",
+        "Train barefoot or wear indoor shoes with good grip.",
+        "Never jump around in regular socks on slippery floors!"
+      ]
+    },
+    "guardian": {
+      "section1Title": "📋 General Wellness & Sports Motivation",
+      "section1Body": "SkillStreak is an educational, playful tool created to promote general physical activity and teamwork among youth. All content – including home drills, the timer, and recovery tips – constitutes general wellness.",
+      "section2Title": "⚕️ Not a Medical Device (EU MDR)",
+      "section2Body": "SkillStreak does not provide medical advice, diagnosis, rehabilitation, or physiotherapy. The application is not a medical device under the EU Medical Device Regulation (MDR 2017/745, Recital 19). No biometric data (heart rate, vitals) is collected.",
+      "section3Title": "🩺 Personal Responsibility & Medical Guidance",
+      "section3Body": "Physical exercise is performed at your own risk and must always match the child's daily form. In case of preexisting conditions, illness, or injuries, a licensed physician or physiotherapist must always be consulted prior to starting drills.",
+      "section4Title": "🛡️ Protection Against Overtraining & Screen Stress",
+      "section4Body": "The automatic 60-minute daily limit is an intentional safeguard against dopamine chasing, digital fatigue, and physical strain. All data remains within the closed team bubble with zero third-party ads.",
+      "termsLink": "Read full Terms of Service (Section 9) →",
+      "termsUrl": "https://skillstreak.xyz/terms/"
+    },
+    "back": "Back to Profile"
+  },
+  "healthSafetySheet": {
+    "title": "Train safely & listen to your body",
+    "close": "Got it!",
+    "body1": "Your body is always the boss! If an exercise hurts, feels wrong, or makes you feel dizzy, stop immediately and rest.",
+    "body2": "SkillStreak is made for playful movement and does not replace healthcare or medical advice. Never train when sick.",
+    "safetyListTitle": "Remember:",
+    "safetyItem1": "Clear an area of at least 2 × 2 meters free of sharp corners.",
+    "safetyItem2": "Go barefoot or use indoor shoes – avoid slippery socks!",
+    "safetyItem3": "Drink water and take a break when the clock reminds you.",
+    "guardianNotice": "Notice for guardians: This app promotes general wellness only and is not a medical device under EU MDR 2017/745."
   }
 }

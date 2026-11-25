@@ -46,6 +46,7 @@ import { TrainingReminderCard } from './TrainingReminderCard';
 import { PtRelationshipsScreen } from './PtRelationshipsScreen';
 import { BugReportScreen } from './bugReport/BugReportScreen';
 import { BugReportSentScreen } from './bugReport/BugReportSentScreen';
+import { AboutHealthView } from './AboutHealthView';
 import { APP_VERSION } from '../appVersion';
 
 interface ProfileScreenProps {
@@ -96,7 +97,8 @@ type ProfileView =
   // more values in this union rather than a new screen container, which
   // is the same call Fas 4.2's three erasure steps made.
   | 'bugReport'
-  | 'bugReportSent';
+  | 'bugReportSent'
+  | 'aboutHealth';
 
 /** Fas 4.1 — docs/adr/0012-profile-page-and-contact-email-change.md.
  * Reached by tapping the avatar circle in `AppHeader`. Own local
@@ -718,6 +720,28 @@ export function ProfileScreen({
     return <BugReportSentScreen onDone={() => setView('view')} />;
   }
 
+  if (view === 'aboutHealth') {
+    return (
+      <View style={styles.container}>
+        <AboutHealthView
+          onBack={() => setView('view')}
+          onOpenExternalUrl={(url) => {
+            setGatedAction(() => () => void Linking.openURL(url));
+          }}
+        />
+        <ParentalGate
+          visible={gatedAction !== null}
+          onPass={() => {
+            const run = gatedAction;
+            setGatedAction(null);
+            run?.();
+          }}
+          onClose={() => setGatedAction(null)}
+        />
+      </View>
+    );
+  }
+
   return (
     <View style={styles.container}>
       {/* One gate for every exit on this screen — Kids Category requires
@@ -794,6 +818,11 @@ export function ProfileScreen({
             with a permanent invitation to file "the app is boring".
             Ungated by consent on purpose — a child stuck waiting for a
             parent is exactly who most needs this. */}
+        <SecondaryLink
+          label={t('profileScreen.view.aboutHealth')}
+          onPress={() => setView('aboutHealth')}
+        />
+
         <SecondaryLink
           label={t('profileScreen.view.reportProblem')}
           onPress={() => setView('bugReport')}
