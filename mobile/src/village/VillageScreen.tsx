@@ -41,6 +41,7 @@ export interface VillageScreenProps {
   view?: VillageView;
   labels?: VillageScreenLabels;
   alreadyLoggedToday?: boolean;
+  dailyMinutesAlreadyLogged?: number;
   onBack?: () => void;
   onTrainNow?: () => void;
   contentOffset?: { x: number; y: number };
@@ -60,6 +61,7 @@ export function VillageScreen({
   view: controlledView,
   labels: controlledLabels,
   alreadyLoggedToday = false,
+  dailyMinutesAlreadyLogged,
   onBack,
   onTrainNow,
   contentOffset = { x: 0, y: 0 },
@@ -180,6 +182,7 @@ export function VillageScreen({
         onBack={onBack}
         onTrainNow={onTrainNow}
         alreadyLoggedToday={alreadyLoggedToday}
+        dailyMinutesAlreadyLogged={dailyMinutesAlreadyLogged}
         onToggleViewMode={() => setViewMode('list')}
       />
     );

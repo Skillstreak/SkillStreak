@@ -58,6 +58,25 @@
       "name": "Golf"
     }
   },
+  "arenaDrill": {
+    "tabHomeTraining": "Home training",
+    "tabLeague": "Division 3 (League)",
+    "equipmentTitle": "HOUSEHOLD EQUIPMENT YOU HAVE (0 KR):",
+    "safetyHeading": "SAFETY FIRST – CHECK THIS:",
+    "safetyHaltAlert": "Stop immediately if it hurts or you feel dizzy!",
+    "safetyZone": "Clear floor space: At least 2 x 2 meters without sharp corners.",
+    "safetyFootwear": "Barefoot or in non-slip shoes. Never jump in normal socks on slippery floors!",
+    "stepsHeading": "HOW TO DO IT:",
+    "coachTipPrefix": "Tip from {{mascot}}:",
+    "safetyCountdown": "Safety check ({{seconds}}s)",
+    "startTimer": "Start training stopwatch (1 pt/min) ⏱️",
+    "startPlayOnly": "Start exercise for fun (0 pts) ⏱️",
+    "pointsToTeam": "{{points}} POINTS TO THE TEAM",
+    "calmNow": "🌱 Quiet in the arena",
+    "activeNow": "⚡ {{count}} active right now",
+    "newToday": "🌟 Fresh start today",
+    "activeToday": "🌟 {{count}} active today"
+  },
   "villageDrill": {
     "safetyTitle": "SAFETY FIRST",
     "safetyWarning": "Stop immediately if it hurts or you feel dizzy!",

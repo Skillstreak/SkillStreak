@@ -8,6 +8,18 @@ export {
   type TrainingTimerModalProps,
 } from './TrainingTimerModal';
 export {
+  ArenaDrillSheet,
+  type SnapPoint,
+} from './ArenaDrillSheet';
+export {
+  DrillCardView,
+  type DrillCardViewProps,
+} from './components/DrillCardView';
+export {
+  ArenaExerciseSelector,
+  type ArenaExerciseSelectorProps,
+} from './components/ArenaExerciseSelector';
+export {
   VillageDrillModal,
   type VillageDrillModalProps,
 } from './VillageDrillModal';
@@ -35,6 +47,9 @@ export {
   type MapCoordinatePoint,
   type ArenaMapNode,
   type SplinePathDefinition,
+  type HomeDrillStep,
+  type HomeDrillDto,
+  type ArenaDrillSheetProps,
 } from './villageTypes';
 export {
   levelKey,
@@ -65,6 +80,10 @@ export {
   getMockFieldZones,
   adaptVillageViewToOverview,
 } from './villageMockData';
+export {
+  VILLAGE_HOME_DRILLS,
+  getDrillsForArena,
+} from './constants/villageDrillsData';
 export { ArenaMarkerBubble, type ArenaMarkerBubbleProps } from './components/ArenaMarkerBubble';
 export { ArenaNode, type ArenaNodeProps } from './components/ArenaNode';
 export { LeagueSummaryCard, type LeagueSummaryCardProps } from './components/LeagueSummaryCard';

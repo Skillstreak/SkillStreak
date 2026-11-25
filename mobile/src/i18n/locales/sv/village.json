@@ -58,6 +58,25 @@
       "name": "Golf"
     }
   },
+  "arenaDrill": {
+    "tabHomeTraining": "Träna hemma",
+    "tabLeague": "Division 3 (Liga)",
+    "equipmentTitle": "UTRUSTNING DU HAR HEMMA (0 KR):",
+    "safetyHeading": "SÄKERHET FÖRST – KOLLA DETTA:",
+    "safetyHaltAlert": "Avbryt omedelbart om det gör ont eller om du känner dig yr!",
+    "safetyZone": "Fri golvyta: Minst 2 x 2 meter utan vassa bordshörn.",
+    "safetyFootwear": "Barfota eller i inneskor med bra grepp. Hoppa aldrig i vanliga strumpor på hala golv!",
+    "stepsHeading": "SÅ HÄR GÖR DU:",
+    "coachTipPrefix": "Tips från {{mascot}}:",
+    "safetyCountdown": "Säkerhetskoll ({{seconds}}s)",
+    "startTimer": "Starta träningsklockan (1 p/min) ⏱️",
+    "startPlayOnly": "Starta övningen på skoj (0 p) ⏱️",
+    "pointsToTeam": "{{points}} POÄNG TILL LAGET",
+    "calmNow": "🌱 Lugnt i arenan",
+    "activeNow": "⚡ {{count}} aktiva just nu",
+    "newToday": "🌟 Nystartad idag",
+    "activeToday": "🌟 {{count}} aktiva idag"
+  },
   "villageDrill": {
     "safetyTitle": "SÄKERHET FÖRST",
     "safetyWarning": "Avbryt omedelbart om det gör ont eller känns yr!",

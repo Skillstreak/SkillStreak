@@ -31,12 +31,15 @@ import {
 import {
   ArenaFieldZoneDto,
   ArenaSummaryDto,
+  HomeDrillDto,
   VillageOverviewResponseDto,
 } from './villageTypes';
 import { AmbientRunnerLayer } from './components/AmbientRunnerLayer';
 import { ArenaFieldZones } from './components/ArenaFieldZones';
 import { ArenaNode } from './components/ArenaNode';
-import { LeagueSummaryCard } from './components/LeagueSummaryCard';
+import { ArenaDrillSheet } from './ArenaDrillSheet';
+import { TrainingTimerModal } from './TrainingTimerModal';
+import { TimerFinishDialog } from './TimerFinishDialog';
 
 export interface VillageMapViewProps {
   /** Full village overview DTO with all arena summaries. */
@@ -49,6 +52,8 @@ export interface VillageMapViewProps {
   onSelectZoneDrill?: (zone: ArenaFieldZoneDto) => void;
   /** Whether the user has already logged a workout today. */
   alreadyLoggedToday?: boolean;
+  /** Daily accumulated training minutes logged today. */
+  dailyMinutesAlreadyLogged?: number;
   /** Optional toggle to switch to card list view mode. */
   onToggleViewMode?: () => void;
 }
@@ -78,6 +83,7 @@ export const VillageMapView = React.memo(function VillageMapView({
   onTrainNow,
   onSelectZoneDrill,
   alreadyLoggedToday = false,
+  dailyMinutesAlreadyLogged,
   onToggleViewMode,
 }: VillageMapViewProps) {
   const { width: screenWidth, height: screenHeight } = useWindowDimensions();
@@ -86,6 +92,19 @@ export const VillageMapView = React.memo(function VillageMapView({
   const [selectedArenaId, setSelectedArenaId] = useState<string | null>(null);
   const [showZonesScreen, setShowZonesScreen] = useState<boolean>(false);
   const [currentScaleValue, setCurrentScaleValue] = useState<number>(VIEWPORT_CONFIG.defaultScale);
+
+  // Active home exercise timer & finish dialog states (I-010)
+  const [activeTimerDrill, setActiveTimerDrill] = useState<HomeDrillDto | null>(null);
+  const [dailyMinutesLogged, setDailyMinutesLogged] = useState<number>(
+    dailyMinutesAlreadyLogged ?? (alreadyLoggedToday ? 60 : 0)
+  );
+  const [finishData, setFinishData] = useState<{
+    drillName: string;
+    sportIcon?: string;
+    durationMinutes: number;
+    durationSeconds: number;
+    earnedPoints: number;
+  } | null>(null);
 
   // Target arena for initial camera centering (Football home arena)
   const homeNode = useMemo(
@@ -184,8 +203,8 @@ export const VillageMapView = React.memo(function VillageMapView({
     [scale, pan, screenWidth, screenHeight]
   );
 
-  // Close league card & reset zoom to default
-  const handleCloseLeagueCard = useCallback(() => {
+  // Close arena sheet & reset zoom to default
+  const handleCloseSheet = useCallback(() => {
     setSelectedArenaId(null);
     setCurrentScaleValue(VIEWPORT_CONFIG.defaultScale);
 
@@ -195,6 +214,27 @@ export const VillageMapView = React.memo(function VillageMapView({
       useNativeDriver: false,
     }).start();
   }, [scale]);
+
+  const handleStartDrillTimer = useCallback((drill: HomeDrillDto) => {
+    setActiveTimerDrill(drill);
+  }, []);
+
+  const handleTimerFinish = useCallback(
+    (elapsedMinutes: number, earnedPoints: number) => {
+      if (activeTimerDrill) {
+        setFinishData({
+          drillName: activeTimerDrill.title,
+          sportIcon: activeTimerDrill.sportIcon,
+          durationMinutes: elapsedMinutes,
+          durationSeconds: elapsedMinutes * 60,
+          earnedPoints,
+        });
+        setDailyMinutesLogged((prev) => prev + elapsedMinutes);
+      }
+      setActiveTimerDrill(null);
+    },
+    [activeTimerDrill]
+  );
 
   // Zoom control helpers (+, -, reset)
   const handleZoom = useCallback(
@@ -418,16 +458,46 @@ export const VillageMapView = React.memo(function VillageMapView({
         </Pressable>
       </View>
 
-      {/* Screen 2: Bottom Sliding League Summary Card Overlay */}
-      {selectedArenaSummary && selectedArenaLeague && !showZonesScreen && (
-        <View style={styles.bottomOverlay}>
-          <LeagueSummaryCard
-            summary={selectedArenaSummary}
-            league={selectedArenaLeague}
-            onExploreZones={() => setShowZonesScreen(true)}
-            onClose={handleCloseLeagueCard}
-          />
-        </View>
+      {/* Screen 2: Interactive Arena Drill Sheet with Snap Points (0%, 48%, 90%) and Backdrop */}
+      {selectedArenaSummary && !showZonesScreen && (
+        <ArenaDrillSheet
+          visible={!!selectedArenaId}
+          arenaId={selectedArenaId}
+          arenaSummary={selectedArenaSummary}
+          dailyMinutesAlreadyLogged={dailyMinutesLogged}
+          onStartDrillTimer={handleStartDrillTimer}
+          onExploreZones={() => setShowZonesScreen(true)}
+          onClose={handleCloseSheet}
+        />
+      )}
+
+      {/* Training Stopwatch Modal (I-010) */}
+      {activeTimerDrill && (
+        <TrainingTimerModal
+          visible={!!activeTimerDrill}
+          drillTitle={activeTimerDrill.title}
+          sportIcon={activeTimerDrill.sportIcon}
+          dailyMinutesAlreadyLogged={dailyMinutesLogged}
+          onFinish={handleTimerFinish}
+          onCancel={() => setActiveTimerDrill(null)}
+        />
+      )}
+
+      {/* Completion & Point Delivery Dialog (I-010) */}
+      {finishData && (
+        <TimerFinishDialog
+          visible={!!finishData}
+          drillName={finishData.drillName}
+          sportIcon={finishData.sportIcon}
+          durationMinutes={finishData.durationMinutes}
+          durationSeconds={finishData.durationSeconds}
+          earnedPoints={finishData.earnedPoints}
+          onToVillage={() => setFinishData(null)}
+          onToHome={() => {
+            setFinishData(null);
+            if (onBack) onBack();
+          }}
+        />
       )}
 
       {/* Screen 3: Fullscreen Arena Pitch with 6 Interactive Exercise Zones */}

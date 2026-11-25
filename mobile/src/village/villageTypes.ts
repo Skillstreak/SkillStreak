@@ -195,3 +195,40 @@ export interface SplinePathDefinition {
   length: number;
   points: MapCoordinatePoint[];
 }
+
+// ============================================================================
+// Arena Drill Sheet & Home Drills Contracts (I-004 v4 / I-010)
+// ============================================================================
+
+export interface HomeDrillStep {
+  stepNumber: number;
+  instruction: string;
+}
+
+export interface HomeDrillDto {
+  id: string;                         // e.g. 'innebandy_sidledshopp_teknik_v1'
+  arenaId: string;                    // 'floorball' | 'football' | 'athletics' | etc.
+  sportName: string;                  // 'Innebandy'
+  title: string;                      // 'Sidledshopp och klubbkontroll'
+  durationMinutes: number;            // 2 or 3
+  points: number;                     // 2 or 3 (1 p/min)
+  difficulty: 'Lätt' | 'Medel' | 'Utmanande';
+  mascotId: string;                   // 'hare_floorball' | 'cheetah' | 'bear' | 'lynx' | 'lion'
+  mascotName: string;                 // 'CoachHare'
+  sportIcon?: string;                 // '🏑' | '⚽' | '🏃'
+  equipmentHousehold: string[];       // ['Mjuk badhandduk', 'Mjuk boll', 'Klubba eller kvast']
+  safetyWarnings: string[];           // Standardpunkter + övningsspecifika risker
+  instructions: HomeDrillStep[];      // Steg-för-steg-instruktioner
+  coachTip: string;                   // 'Tyst landning = bra landning!'
+  praiseText: string;                 // 'Stabilt fotarbete! Du bygger snabbhet...'
+}
+
+export interface ArenaDrillSheetProps {
+  visible: boolean;
+  arenaId: string | null;
+  arenaSummary?: ArenaSummaryDto | null;
+  dailyMinutesAlreadyLogged?: number;
+  onStartDrillTimer: (drill: HomeDrillDto) => void;
+  onExploreZones?: () => void;
+  onClose: () => void;
+}
