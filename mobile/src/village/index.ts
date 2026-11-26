@@ -87,6 +87,7 @@ export {
 export { ArenaMarkerBubble, type ArenaMarkerBubbleProps } from './components/ArenaMarkerBubble';
 export { ArenaNode, type ArenaNodeProps } from './components/ArenaNode';
 export { LeagueSummaryCard, type LeagueSummaryCardProps } from './components/LeagueSummaryCard';
+export { LeagueStandingsList, type LeagueStandingsListProps } from './components/LeagueStandingsList';
 export { ArenaFieldZones, type ArenaFieldZonesProps } from './components/ArenaFieldZones';
 export { AmbientRunnerLayer, type AmbientRunnerLayerProps } from './components/AmbientRunnerLayer';
 export { VillageMapView, type VillageMapViewProps } from './VillageMapView';

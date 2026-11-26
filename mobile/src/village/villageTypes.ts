@@ -50,7 +50,7 @@ export interface VillageView {
 
 /** Backend enum value -> lower-case mascot key (FLOORBALL -> floorball). */
 export function sportKey(sport: string): string {
-  return sport.toLowerCase();
+  return sport ? sport.toLowerCase() : 'floorball';
 }
 
 // ============================================================================
@@ -227,6 +227,8 @@ export interface ArenaDrillSheetProps {
   visible: boolean;
   arenaId: string | null;
   arenaSummary?: ArenaSummaryDto | null;
+  /** Optional league data for Tab 2. Falls back to mock data if omitted (F1/F3). */
+  league?: ArenaLeagueResponseDto | null;
   dailyMinutesAlreadyLogged?: number;
   onStartDrillTimer: (drill: HomeDrillDto) => void;
   onExploreZones?: () => void;

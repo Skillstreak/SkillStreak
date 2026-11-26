@@ -75,7 +75,11 @@
     "calmNow": "🌱 Lugnt i arenan",
     "activeNow": "⚡ {{count}} aktiva just nu",
     "newToday": "🌟 Nystartad idag",
-    "activeToday": "🌟 {{count}} aktiva idag"
+    "activeToday": "🌟 {{count}} aktiva idag",
+    "a11yStartLocked": "Läs säkerhetsråden. Knappen är låst i ytterligare {{seconds}} sekunder",
+    "a11yStartPlayOnly": "Starta övningen på skoj utan extra poäng",
+    "a11yStartTimer": "Starta träningsklockan och samla poäng till laget",
+    "a11yStartHint": "Startar stoppuret i helskärm"
   },
   "villageDrill": {
     "safetyTitle": "SÄKERHET FÖRST",

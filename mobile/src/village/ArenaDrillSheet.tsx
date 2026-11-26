@@ -3,7 +3,6 @@ import {
   Animated,
   PanResponder,
   Pressable,
-  ScrollView,
   StyleSheet,
   Text,
   useWindowDimensions,
@@ -15,31 +14,40 @@ import { colors } from '../theme/colors';
 import { fonts } from '../theme/fonts';
 import { ArenaExerciseSelector } from './components/ArenaExerciseSelector';
 import { DrillCardView } from './components/DrillCardView';
-import { LeagueSummaryCard } from './components/LeagueSummaryCard';
+import { LeagueStandingsList } from './components/LeagueStandingsList';
 import { getDrillsForArena } from './constants/villageDrillsData';
 import { SportMascot } from './SportMascot';
 import { getMockLeagueForSport } from './villageMockData';
-import { ArenaDrillSheetProps, HomeDrillDto } from './villageTypes';
+import {
+  ArenaDrillSheetProps,
+  HomeDrillDto,
+  sportKey,
+} from './villageTypes';
 
 export type SnapPoint = 'closed' | 'compact' | 'expanded';
 
 /**
- * ArenaDrillSheet (I-004 v4 / I-010)
+ * ArenaDrillSheet (I-004 v4 / I-010 - v2)
  *
  * Interactive Arena Bottom Sheet for Skillstreak Village with snap points:
  * - 0% (closed): Translated off-screen.
- * - 48% (compact): Initial presentation upon arena selection.
+ * - 48% (compact): Initial presentation upon arena selection. Klistrad fot with 6s safety lock is visible immediately!
  * - 90% (expanded): Full drill instructions, safety warnings, and start timer CTA.
  *
  * Enforces child safety:
  * - Zero PII, k-anonymity (k >= 5 for activeNow, k >= 10 for activeToday).
- * - 6-second safety countdown lock on drill start button.
- * - RestBanner for daily 60-min cap with MDR skäl 19 health safety sheet.
+ * - 6-second safety countdown lock on drill start button (F1).
+ * - Klistrad bottenfot at 48% and 90% snap points (F2).
+ * - Clean LeagueStandingsList without nested modals or duplicate close buttons (F3).
+ * - Correct mascot lookup via sportKey (F4).
+ * - Full accessible touch targets >= 44x44 pt (F4/F5/WCAG 2.5.5).
+ * - Tab reset to 'drills' on arena change (F7).
  */
 export function ArenaDrillSheet({
   visible,
   arenaId,
   arenaSummary,
+  league,
   dailyMinutesAlreadyLogged = 0,
   onStartDrillTimer,
   onExploreZones,
@@ -52,11 +60,11 @@ export function ArenaDrillSheet({
   const [selectedDrillId, setSelectedDrillId] = useState<string | null>(null);
   const [currentSnap, setCurrentSnap] = useState<SnapPoint>('closed');
 
-  // Heights for snap points
+  // Heights for snap points (48% compact, 90% expanded)
   const compactHeight = Math.round(screenHeight * 0.48);
   const expandedHeight = Math.round(screenHeight * 0.90);
 
-  // Animated translation along Y axis: 0 is expanded (or relative to sheet container)
+  // Animated translation along Y axis
   const translateY = useRef(new Animated.Value(screenHeight)).current;
   const backdropOpacity = useRef(new Animated.Value(0)).current;
 
@@ -72,6 +80,18 @@ export function ArenaDrillSheet({
       setSelectedDrillId(drills[0].id);
     }
   }, [drills, selectedDrillId]);
+
+  // F7: Reset tab to 'drills' whenever arena changes
+  useEffect(() => {
+    setActiveTab('drills');
+  }, [arenaId]);
+
+  // F1/F3: Fallback for league data
+  const leagueData = useMemo(() => {
+    if (league) return league;
+    if (arenaSummary?.sport) return getMockLeagueForSport(arenaSummary.sport);
+    return null;
+  }, [league, arenaSummary?.sport]);
 
   // Animation helper
   const animateToSnap = useCallback(
@@ -98,7 +118,7 @@ export function ArenaDrillSheet({
         }),
         Animated.timing(backdropOpacity, {
           toValue: targetOpacity,
-          duration: 250,
+          duration: 200,
           useNativeDriver: true,
         }),
       ]).start(() => {
@@ -112,24 +132,24 @@ export function ArenaDrillSheet({
 
   // Handle open / close transitions when visible prop changes
   useEffect(() => {
-    if (visible && arenaId) {
+    if (visible && arenaId && arenaSummary) {
       animateToSnap('compact');
     } else {
       animateToSnap('closed');
     }
-  }, [visible, arenaId, animateToSnap]);
+  }, [visible, arenaId, arenaSummary, animateToSnap]);
 
   // Handle user drag on the handle bar
   const panResponder = useMemo(
     () =>
       PanResponder.create({
         onStartShouldSetPanResponder: () => true,
-        onMoveShouldSetPanResponder: (_, gestureState) => Math.abs(gestureState.dy) > 5,
+        onMoveShouldSetPanResponder: (_, gestureState) => Math.abs(gestureState.dy) > 6,
         onPanResponderRelease: (_, gestureState) => {
-          if (gestureState.dy < -40) {
+          if (gestureState.dy < -50) {
             // Dragged upwards -> expand to 90%
             animateToSnap('expanded');
-          } else if (gestureState.dy > 60) {
+          } else if (gestureState.dy > 70) {
             // Dragged downwards
             if (currentSnap === 'expanded') {
               animateToSnap('compact');
@@ -142,11 +162,14 @@ export function ArenaDrillSheet({
     [animateToSnap, currentSnap, onClose]
   );
 
-  const handleSelectDrill = useCallback((drillId: string) => {
-    setSelectedDrillId(drillId);
-    // Automatically expand to 90% so the user sees full instructions & safety
-    animateToSnap('expanded');
-  }, [animateToSnap]);
+  const handleSelectDrill = useCallback(
+    (drillId: string) => {
+      setSelectedDrillId(drillId);
+      // Automatically expand to 90% so user sees full instructions & safety
+      animateToSnap('expanded');
+    },
+    [animateToSnap]
+  );
 
   const toggleSnap = useCallback(() => {
     if (currentSnap === 'compact') {
@@ -160,18 +183,12 @@ export function ArenaDrillSheet({
     animateToSnap('closed', onClose);
   }, [animateToSnap, onClose]);
 
-  const currentDrill: HomeDrillDto | undefined = useMemo(() => {
-    return drills.find((d) => d.id === selectedDrillId) ?? drills[0];
-  }, [drills, selectedDrillId]);
-
-  const mockLeague = useMemo(() => {
-    if (!arenaSummary) return null;
-    return getMockLeagueForSport(arenaSummary.sport);
-  }, [arenaSummary]);
-
   if (!visible || !arenaId || !arenaSummary) {
     return null;
   }
+
+  const currentDrill: HomeDrillDto | undefined =
+    drills.find((d) => d.id === selectedDrillId) ?? drills[0];
 
   const isBelowThresholdNow = arenaSummary.activeNow === null;
   const isBelowThresholdToday = arenaSummary.activeToday === null;
@@ -186,6 +203,7 @@ export function ArenaDrillSheet({
             opacity: backdropOpacity,
           },
         ]}
+        pointerEvents={visible ? 'auto' : 'none'}
       >
         <Pressable
           style={StyleSheet.absoluteFill}
@@ -205,7 +223,7 @@ export function ArenaDrillSheet({
           },
         ]}
       >
-        {/* Drag Handle & Top Controls */}
+        {/* Drag Handle & Top Controls (F4/F5: Touch target >= 44x44 pt) */}
         <View style={styles.topHandleBar} {...panResponder.panHandlers}>
           <Pressable
             onPress={toggleSnap}
@@ -222,6 +240,7 @@ export function ArenaDrillSheet({
           <Pressable
             onPress={() => animateToSnap('closed', onClose)}
             style={styles.closeBtn}
+            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
             accessibilityRole="button"
             accessibilityLabel={t('common.close', 'Stäng')}
             accessibilityHint="Stänger arenakortet och återgår till kartan"
@@ -230,9 +249,9 @@ export function ArenaDrillSheet({
           </Pressable>
         </View>
 
-        {/* Arena Header with Mascot and K-Anonymity Stats */}
+        {/* Arena Header with Mascot (F4: sportKey) and K-Anonymity Stats */}
         <View style={styles.arenaHeader}>
-          <SportMascot sport={arenaSummary.sport.toLowerCase()} height={54} />
+          <SportMascot sport={sportKey(arenaSummary.sport)} height={52} />
           <View style={styles.headerInfo}>
             <Text style={styles.arenaTitle}>{arenaSummary.name}</Text>
             <View style={styles.statusRow}>
@@ -283,18 +302,17 @@ export function ArenaDrillSheet({
 
         {/* Tab Content */}
         {activeTab === 'drills' ? (
-          <ScrollView
-            contentContainerStyle={styles.scrollContent}
-            showsVerticalScrollIndicator={false}
-          >
-            {/* Quick Drill Selector Pills */}
-            <ArenaExerciseSelector
-              drills={drills}
-              selectedDrillId={selectedDrillId ?? drills[0]?.id ?? ''}
-              onSelectDrill={handleSelectDrill}
-            />
+          <View style={styles.tabDrillsContainer}>
+            {/* Quick Drill Selector Pills (if multiple drills) */}
+            {drills.length > 1 && (
+              <ArenaExerciseSelector
+                drills={drills}
+                selectedDrillId={selectedDrillId ?? drills[0]?.id ?? ''}
+                onSelectDrill={handleSelectDrill}
+              />
+            )}
 
-            {/* Drill Detail Card with Safety 6s Countdown & Start Button */}
+            {/* Drill Detail Card with Safety 6s Countdown & Sticky Start Button (F2) */}
             {currentDrill && (
               <DrillCardView
                 drill={currentDrill}
@@ -302,18 +320,14 @@ export function ArenaDrillSheet({
                 onStartTimer={() => onStartDrillTimer(currentDrill)}
               />
             )}
-          </ScrollView>
-        ) : (
-          <View style={styles.leagueContainer}>
-            {mockLeague && (
-              <LeagueSummaryCard
-                summary={arenaSummary}
-                league={mockLeague}
-                onExploreZones={onExploreZones ?? (() => {})}
-                onClose={() => animateToSnap('closed', onClose)}
-              />
-            )}
           </View>
+        ) : (
+          /* F1/F3: Clean LeagueStandingsList without nested modals or duplicate close buttons */
+          <LeagueStandingsList
+            league={leagueData}
+            totalPoints={arenaSummary.totalPoints}
+            onExploreZones={onExploreZones}
+          />
         )}
       </Animated.View>
     </View>
@@ -343,13 +357,18 @@ const styles = StyleSheet.create({
     elevation: 10,
   },
   topHandleBar: {
-    paddingVertical: 10,
+    paddingVertical: 8,
     alignItems: 'center',
+    justifyContent: 'center',
     position: 'relative',
+    minHeight: 44,
   },
   dragHandleTouch: {
-    paddingVertical: 6,
+    paddingVertical: 12,
     paddingHorizontal: 24,
+    minHeight: 44,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   dragHandle: {
     width: 44,
@@ -359,11 +378,11 @@ const styles = StyleSheet.create({
   },
   closeBtn: {
     position: 'absolute',
-    right: 4,
-    top: 6,
-    width: 36,
-    height: 36,
-    borderRadius: 18,
+    right: 0,
+    top: 4,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     backgroundColor: 'rgba(255, 255, 255, 0.08)',
     alignItems: 'center',
     justifyContent: 'center',
@@ -381,7 +400,7 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     borderBottomWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.08)',
-    marginBottom: 10,
+    marginBottom: 8,
   },
   headerInfo: {
     flex: 1,
@@ -418,12 +437,14 @@ const styles = StyleSheet.create({
     backgroundColor: '#1A1A36',
     borderRadius: 14,
     padding: 4,
-    marginBottom: 10,
+    marginBottom: 8,
   },
   tabItem: {
     flex: 1,
-    paddingVertical: 8,
+    paddingVertical: 10,
+    minHeight: 44,
     alignItems: 'center',
+    justifyContent: 'center',
     borderRadius: 10,
   },
   tabItemActive: {
@@ -437,11 +458,7 @@ const styles = StyleSheet.create({
   tabTextActive: {
     color: '#0A0A1E',
   },
-  scrollContent: {
-    paddingBottom: 40,
-  },
-  leagueContainer: {
+  tabDrillsContainer: {
     flex: 1,
-    paddingTop: 8,
   },
 });

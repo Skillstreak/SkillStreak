@@ -75,7 +75,11 @@
     "calmNow": "🌱 Quiet in the arena",
     "activeNow": "⚡ {{count}} active right now",
     "newToday": "🌟 Fresh start today",
-    "activeToday": "🌟 {{count}} active today"
+    "activeToday": "🌟 {{count}} active today",
+    "a11yStartLocked": "Read the safety advice. The button is locked for another {{seconds}} seconds",
+    "a11yStartPlayOnly": "Start exercise for fun without extra points",
+    "a11yStartTimer": "Start the training timer and collect points for the team",
+    "a11yStartHint": "Starts the stopwatch in full screen"
   },
   "villageDrill": {
     "safetyTitle": "SAFETY FIRST",

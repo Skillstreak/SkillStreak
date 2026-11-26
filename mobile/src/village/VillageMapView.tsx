@@ -216,6 +216,7 @@ export const VillageMapView = React.memo(function VillageMapView({
   }, [scale]);
 
   const handleStartDrillTimer = useCallback((drill: HomeDrillDto) => {
+    setSelectedArenaId(null);
     setActiveTimerDrill(drill);
   }, []);
 
@@ -464,6 +465,7 @@ export const VillageMapView = React.memo(function VillageMapView({
           visible={!!selectedArenaId}
           arenaId={selectedArenaId}
           arenaSummary={selectedArenaSummary}
+          league={selectedArenaLeague}
           dailyMinutesAlreadyLogged={dailyMinutesLogged}
           onStartDrillTimer={handleStartDrillTimer}
           onExploreZones={() => setShowZonesScreen(true)}
