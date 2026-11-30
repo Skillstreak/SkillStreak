@@ -686,7 +686,6 @@ export function HomeScreen({ onSessionInvalid, onGoalBonusTriggered }: HomeScree
         screenName={me.player.screenName}
         avatarId={me.player.avatarId}
         onAvatarPress={() => setView('profile')}
-        onVillagePress={isApproved && VILLAGE_ENABLED ? () => setView('village') : undefined}
       />
 
       <View style={styles.content}>

@@ -46,6 +46,8 @@ import { TrainingReminderCard } from './TrainingReminderCard';
 import { PtRelationshipsScreen } from './PtRelationshipsScreen';
 import { BugReportScreen } from './bugReport/BugReportScreen';
 import { BugReportSentScreen } from './bugReport/BugReportSentScreen';
+import { SuggestIdeaScreen } from '../tips/SuggestIdeaScreen';
+import { IdeaSentScreen } from '../tips/IdeaSentScreen';
 import { AboutHealthView } from './AboutHealthView';
 import { APP_VERSION } from '../appVersion';
 
@@ -98,6 +100,8 @@ type ProfileView =
   // is the same call Fas 4.2's three erasure steps made.
   | 'bugReport'
   | 'bugReportSent'
+  | 'idea'
+  | 'ideaSent'
   | 'aboutHealth';
 
 /** Fas 4.1 — docs/adr/0012-profile-page-and-contact-email-change.md.
@@ -720,6 +724,33 @@ export function ProfileScreen({
     return <BugReportSentScreen onDone={() => setView('view')} />;
   }
 
+  // Idéformulär – flyttad från bottenflik till knapp under profilen (2026-11-30)
+  if (view === 'idea') {
+    return (
+      <View style={styles.container}>
+        <SuggestIdeaScreen
+          onCancel={() => setView('view')}
+          onSent={() => setView('ideaSent')}
+          onToast={(message) => {
+            setToastDurationMs(4000);
+            setToastMessage(message);
+          }}
+        />
+        {toastMessage ? (
+          <Toast
+            message={toastMessage}
+            durationMs={toastDurationMs}
+            onDismiss={() => setToastMessage(null)}
+          />
+        ) : null}
+      </View>
+    );
+  }
+
+  if (view === 'ideaSent') {
+    return <IdeaSentScreen onDone={() => setView('view')} />;
+  }
+
   if (view === 'aboutHealth') {
     return (
       <View style={styles.container}>
@@ -821,6 +852,11 @@ export function ProfileScreen({
         <SecondaryLink
           label={t('profileScreen.view.aboutHealth')}
           onPress={() => setView('aboutHealth')}
+        />
+
+        <SecondaryLink
+          label={t('profileScreen.view.suggestIdea', { defaultValue: '💡 Föreslå en idé' })}
+          onPress={() => setView('idea')}
         />
 
         <SecondaryLink

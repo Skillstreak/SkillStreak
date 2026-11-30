@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { colors } from '../theme/colors';
 import { fonts } from '../theme/fonts';
 
-export type TabKey = 'home' | 'chat' | 'clips' | 'goal' | 'team' | 'tips';
+export type TabKey = 'home' | 'chat' | 'clips' | 'goal' | 'team' | 'arena';
 
 interface TabDef {
   key: TabKey;
@@ -18,7 +18,7 @@ interface TabDef {
     | 'tabs.clips'
     | 'tabs.goal'
     | 'tabs.team'
-    | 'tabs.tips';
+    | 'tabs.arena';
 }
 
 // Fas 2.6b added "Chatt" as a real fourth tab, placed *second* — a
@@ -31,16 +31,15 @@ interface TabDef {
 // docs/design/phase3-flows.md's judgment call 1, a real, frequently-checked
 // pull, but a small roster realistically posts new clips less often than
 // new chat messages, so it sits just behind Chatt rather than tied with it.
+// Arena (Skillstreak Village) ligger som sjätte flik i bottenmenyn;
+// Idé (💡) har flyttats in under profilen.
 const TABS: TabDef[] = [
   { key: 'home', icon: '🏠', labelKey: 'tabs.home' },
   { key: 'chat', icon: '💬', labelKey: 'tabs.chat' },
   { key: 'clips', icon: '🎬', labelKey: 'tabs.clips' },
   { key: 'goal', icon: '🎯', labelKey: 'tabs.goal' },
   { key: 'team', icon: '👥', labelKey: 'tabs.team' },
-  // Last on purpose. The four before it are what a player opens the
-  // app to do; tips are something to browse when they have already
-  // done it.
-  { key: 'tips', icon: '💡', labelKey: 'tabs.tips' },
+  { key: 'arena', icon: '🏟️', labelKey: 'tabs.arena' },
 ];
 
 interface TabBarProps {
