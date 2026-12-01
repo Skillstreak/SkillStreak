@@ -9,6 +9,18 @@ import { ChatScreen } from './chat/ChatScreen';
 import { ClipsScreen } from './clips/ClipsScreen';
 import { VillageScreen } from './village';
 import { TabBar, TabKey } from './navigation/TabBar';
+import { initUiMetrics, trackScreen, type UiCounterKey } from './api/uiMetricsClient';
+
+// I-003 (ADR-0039 Decision 4): one fixed key per tab, never per team/clip.
+// The Arena tab has no counter key yet (adding one is a backend allow-list change).
+const TAB_METRIC_KEY: Record<TabKey, Extract<UiCounterKey, `screen_${string}`> | null> = {
+  home: 'screen_home',
+  clips: 'screen_shorts',
+  goal: 'screen_goal',
+  team: 'screen_team',
+  chat: 'screen_chat',
+  arena: null,
+};
 import { Toast } from './components/Toast';
 import { CaptainBanner } from './components/CaptainBanner';
 import { TeamJoinWaitingView } from './team/TeamJoinWaitingView';
@@ -16,6 +28,7 @@ import {
   getChatMessages,
   getClips,
   getMe,
+  getVillageAccess,
   getPendingClipChallenges,
   getTeamDashboard,
   getWeeklyGoal,
@@ -29,6 +42,7 @@ import {
   setLastSeenBonusAwardedAt,
 } from './api/localFlags';
 import { ApiError } from './api/ApiError';
+import { VILLAGE_ENABLED } from './api/config';
 import type { ConsentStatus, TeamJoinStatus } from './api/types';
 import { rearmReminder } from './api/trainingReminder';
 import i18n from './i18n';
@@ -368,6 +382,37 @@ export function AppShell({ onSessionInvalid }: AppShellProps) {
     setActiveTab('goal');
   }, []);
 
+  // I-003 (ADR-0039 Decisions 2/3): the click-statistics client stays off
+  // until the signed-in account is known, then reads that account's own
+  // opt-in. Under-13 accounts (isSelfVerification false) are never
+  // eligible. trackScreen is a no-op unless the opt-in is on.
+  const statsSelfVerified = joinGate?.isSelfVerification;
+  useEffect(() => {
+    if (playerId && statsSelfVerified !== undefined) {
+      void initUiMetrics(playerId, statsSelfVerified);
+    }
+  }, [playerId, statsSelfVerified]);
+  useEffect(() => {
+    const metricKey = TAB_METRIC_KEY[activeTab];
+    if (metricKey) trackScreen(metricKey);
+  }, [activeTab]);
+
+  // I-004 — the server decides who sees the Arena tab, so the owner preview
+  // (VILLAGE_PREVIEW_PLAYER_IDS) works without a special build. The build
+  // flag still turns it on for everyone. Any failure: hidden.
+  const [villageAccess, setVillageAccess] = useState(false);
+  useEffect(() => {
+    let cancelled = false;
+    getVillageAccess()
+      .then((access) => {
+        if (!cancelled) setVillageAccess(access.enabled);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   // Manual tab-bar taps always land on G1's card, never on a stale 'detail'
   // left over from a previous "Se vem som är klar" shortcut tap.
   const handleTabSelect = useCallback((tab: TabKey) => {
@@ -516,6 +561,7 @@ export function AppShell({ onSessionInvalid }: AppShellProps) {
         chatTabDot={chatUnread}
         clipsTabDot={clipsUnread}
         teamTabDot={teamChallengesPending}
+        showArenaTab={VILLAGE_ENABLED || villageAccess}
       />
     </View>
   );

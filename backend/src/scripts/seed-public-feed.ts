@@ -11,6 +11,7 @@ import { Player } from '../players/entities/player.entity';
 import { ParentalConsentStatus } from '../players/player-consent-status.enum';
 import { TeamJoinStatus } from '../players/team-join-status.enum';
 import { PlayerLocale } from '../common/locale/player-locale.enum';
+import { Jurisdiction } from '../common/age/article8-age';
 import { Team } from '../teams/entities/team.entity';
 import {
   PublicSharingConsent,
@@ -128,18 +129,20 @@ export async function run(): Promise<void> {
     (await teamRepo.findOne({ where: { inviteCode: PUBLIC_FEED_INVITE_CODE } }));
 
   if (!team) {
-    team = await teamRepo.save(
-      teamRepo.create({
-        id: PUBLIC_FEED_TEAM_ID,
-        name: PUBLIC_FEED_TEAM_NAME,
-        inviteCode: PUBLIC_FEED_INVITE_CODE,
-        jurisdiction: 'SE',
-      }),
-    );
-    console.log(`Created content team ${team.id} (${team.name})`);
+    const createdTeam = teamRepo.create({
+      id: PUBLIC_FEED_TEAM_ID,
+      name: PUBLIC_FEED_TEAM_NAME,
+      inviteCode: PUBLIC_FEED_INVITE_CODE,
+      jurisdiction: Jurisdiction.SE,
+    });
+    team = await teamRepo.save(createdTeam as any);
+    console.log(`Created content team ${team!.id} (${team!.name})`);
   } else {
     console.log(`Using existing content team ${team.id} (${team.name})`);
   }
+
+  if (!team) throw new Error('Failed to obtain content team');
+  const targetTeam = team;
 
   const drills = loadPublicFeedDrills();
   console.log(`Loaded ${drills.length} public feed drills to seed.`);
@@ -150,27 +153,26 @@ export async function run(): Promise<void> {
 
     // 2. Ensure mascot player exists
     let player = await playerRepo.findOne({
-      where: { teamId: team.id, screenName: drill.screen_name },
+      where: { teamId: targetTeam.id, screenName: drill.screen_name },
     });
 
     const birthYear = drill.age_band === '9-11' ? 2015 : 2013;
 
     if (!player) {
-      player = await playerRepo.save(
-        playerRepo.create({
-          teamId: team.id,
-          screenName: drill.screen_name,
-          avatarId: drill.avatar_id,
-          birthYear,
-          jurisdiction: 'SE',
-          parentalConsentStatus: ParentalConsentStatus.APPROVED,
-          teamJoinStatus: TeamJoinStatus.APPROVED,
-          locale: PlayerLocale.SV,
-          isCaptain: false,
-        }),
-      );
+      const createdPlayer = playerRepo.create({
+        teamId: targetTeam.id,
+        screenName: drill.screen_name,
+        avatarId: drill.avatar_id,
+        birthYear,
+        jurisdiction: Jurisdiction.SE,
+        parentalConsentStatus: ParentalConsentStatus.APPROVED,
+        teamJoinStatus: TeamJoinStatus.APPROVED,
+        locale: PlayerLocale.SV,
+        isCaptain: false,
+      });
+      player = await playerRepo.save(createdPlayer as any);
       console.log(
-        `[${orderNum}/10] Created player ${player.screenName} (${player.id}) [avatar=${player.avatarId}]`,
+        `[${orderNum}/10] Created player ${player!.screenName} (${player!.id}) [avatar=${player!.avatarId}]`,
       );
     } else {
       let updated = false;
@@ -194,27 +196,30 @@ export async function run(): Promise<void> {
       }
     }
 
+    if (!player) throw new Error('Player not available');
+    const targetPlayer = player;
+
     // 3. Ensure active public-sharing consent
     let consent = await consentRepo.findOne({
-      where: { playerId: player.id },
+      where: { playerId: targetPlayer.id },
     });
 
     if (!consent) {
       consent = await consentRepo.save(
         consentRepo.create({
-          playerId: player.id,
+          playerId: targetPlayer.id,
           status: PublicSharingConsentStatus.ACTIVE,
         }),
       );
-      console.log(`  -> Created active PublicSharingConsent for ${player.screenName}`);
+      console.log(`  -> Created active PublicSharingConsent for ${targetPlayer.screenName}`);
     } else if (consent.status !== PublicSharingConsentStatus.ACTIVE) {
       consent.status = PublicSharingConsentStatus.ACTIVE;
       await consentRepo.save(consent);
-      console.log(`  -> Activated PublicSharingConsent for ${player.screenName}`);
+      console.log(`  -> Activated PublicSharingConsent for ${targetPlayer.screenName}`);
     }
 
     // 4. Ensure video clip exists and is published + approved
-    const storageKey = `clips/${team.id}/${drill.drill_id}.published-seed.mp4`;
+    const storageKey = `clips/${targetTeam.id}/${drill.drill_id}.published-seed.mp4`;
     const publishedAt = new Date(BASE_PUBLISHED_TIME_MS - index * 60 * 1000);
     const caption = drill.title.slice(0, 140);
 
@@ -222,8 +227,8 @@ export async function run(): Promise<void> {
     if (!clip) {
       clip = await clipRepo.save(
         clipRepo.create({
-          teamId: team.id,
-          uploaderPlayerId: player.id,
+          teamId: targetTeam.id,
+          uploaderPlayerId: targetPlayer.id,
           storageKey,
           mimeType: 'video/mp4',
           fileSizeBytes: 5242880, // 5 MB representative payload

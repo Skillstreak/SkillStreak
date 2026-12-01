@@ -1,31 +1,55 @@
 /**
- * Village types and contracts (spec I-004 v3, section 5.1).
+ * Skillstreak Village (I-004) — response contract, ADR-0040.
  *
- * Implements Krav K3:
- * - All team names in VillageArena.name must pass through displayTeamNameFor.
- * - Minimum 10 external qualified teams per sport (k-anonymity), otherwise arenas: [] and level: 'CALM'.
- * - slot is a one-off pseudonym (s1, s2, ...), never a real team ID.
+ * What may cross a team bubble here is exactly: another opted-in team's
+ * display name (masked unless it is a name-builder name), its sport, and
+ * one coarse activity level per sport. Nothing in these types identifies a
+ * team or a child: no team id, no player count, no per-team time, no
+ * screen name, no ranking.
  */
+
+/** The sports a team can have. Kept in step with `chk_team_sport`. */
+export const VILLAGE_SPORTS = ['FLOORBALL', 'FOOTBALL', 'ICE_HOCKEY'] as const;
+export type VillageSportCode = (typeof VILLAGE_SPORTS)[number];
 
 export type VillageLevel = 'CALM' | 'SOME' | 'MANY' | 'VERY_MANY';
 
 export interface VillageArena {
-  /** One-off per response. Never a team id; do not store or log it. */
+  /** One-off per response (s1, s2, …), shuffled. Never a team id. */
   slot: string;
-  /** Already passed through `displayTeamNameFor` on the server. */
+  /** Already passed through `villageTeamName`. */
   name: string;
 }
 
 export interface VillageSport {
-  /** Backend sport value, e.g. FLOORBALL, FOOTBALL, ICE_HOCKEY */
-  sport: string;
+  sport: VillageSportCode;
+  /** Coarse "how much training is happening", never per team. */
   level: VillageLevel;
-  /** Empty unless at least 10 other qualified teams exist for the sport. */
+  /** Empty unless the viewer's team is opted in and the sport has at
+   * least K other opted-in teams. */
   arenas: VillageArena[];
+}
+
+export interface VillageOwnArena {
+  sport: VillageSportCode;
+  /** The viewer's own team's chosen name — the viewer already knows it. */
+  name: string;
+  optedIn: boolean;
+  /** True when the viewer is the captain allowed to toggle `optedIn`. */
+  canManage: boolean;
 }
 
 export interface VillageView {
   generatedAt: string;
-  ownArena: { sport: string; name: string; optedIn: boolean } | null;
+  /** Set only on the owner-preview response (VILLAGE_PREVIEW_PLAYER_IDS):
+   * every arena in `sports` is made up and no real team is behind it. */
+  preview?: true;
+  ownArena: VillageOwnArena;
   sports: VillageSport[];
+}
+
+/** GET /village/access — whether the app should show the village entry. */
+export interface VillageAccess {
+  enabled: boolean;
+  preview: boolean;
 }

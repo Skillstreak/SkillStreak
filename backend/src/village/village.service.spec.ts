@@ -1,134 +1,299 @@
-import { Team } from '../teams/entities/team.entity';
-import { TeamNameStatus } from '../teams/display-team-name.util';
-import { VillageService } from './village.service';
+import {
+  VILLAGE_ACTIVITY_WINDOW_MS,
+  VILLAGE_ARENAS_PER_SPORT,
+  VILLAGE_K_THRESHOLD,
+  VILLAGE_MIN_QUALIFIED_MEMBERS,
+  VILLAGE_MIN_TEAM_AGE_MS,
+  VillageService,
+  levelFor,
+} from './village.service';
 
-describe('VillageService (Krav K3 & Spec I-004 v3)', () => {
-  function createMockRepo(teams: Partial<Team>[]) {
-    return {
-      find: jest.fn(({ where }: { where?: Partial<Team> }) => {
-        let result = teams;
-        if (where?.isTest !== undefined) {
-          result = result.filter((t) => t.isTest === where.isTest);
-        }
-        return Promise.resolve(result);
-      }),
-      findOne: jest.fn(({ where }: { where: { id: string } }) => {
-        const found = teams.find((t) => t.id === where.id) || null;
-        return Promise.resolve(found);
-      }),
-    };
-  }
+interface OwnTeam {
+  id: string;
+  name: string;
+  sport: string;
+  villageOptIn: boolean;
+  isTest: boolean;
+}
+interface Row {
+  id: string;
+  name: string;
+  sport: string;
+}
 
-  describe('k-anonymitet (<10 utomstående lag)', () => {
-    it('returns empty arenas and CALM level when fewer than 10 qualified teams exist', async () => {
-      const teams: Partial<Team>[] = [
-        { id: 't1', name: 'Snabba Falkarna', isTest: false, isNameBuilder: true },
-        { id: 't2', name: 'Modiga Drakarna', isTest: false, isNameBuilder: true },
-        { id: 't3', name: 'Blixtarna', isTest: false, isNameBuilder: true },
-      ];
+function chain(rows: unknown[]) {
+  const qb = {
+    select: jest.fn().mockReturnThis(),
+    addSelect: jest.fn().mockReturnThis(),
+    where: jest.fn().mockReturnThis(),
+    andWhere: jest.fn().mockReturnThis(),
+    getRawMany: jest.fn(() => Promise.resolve(rows)),
+  };
+  return qb;
+}
 
-      const repo = createMockRepo(teams);
-      const service = new VillageService(repo as never);
+/**
+ * `qualified` stands for what the SQL returns (qualification is done in
+ * the query, asserted separately via the recorded where clauses).
+ */
+function setup(
+  own: OwnTeam,
+  qualified: Row[],
+  activeIds: string[] = [],
+  viewerQualifies = true,
+) {
+  // Two team queries: the viewer's own qualification (filtered by
+  // `t.id = :teamId`) and the list of other qualifying teams.
+  const viewerQb = chain(
+    viewerQualifies ? [{ id: own.id, name: own.name, sport: own.sport }] : [],
+  );
+  const teamQb = chain(qualified);
+  const logQb = chain(activeIds.map((teamId) => ({ teamId })));
+  const teamRepository = {
+    findOneOrFail: jest.fn(() => Promise.resolve(own)),
+    createQueryBuilder: jest
+      .fn()
+      .mockReturnValueOnce(viewerQb)
+      .mockReturnValue(teamQb),
+    update: jest.fn(() => Promise.resolve({ affected: 1 })),
+  };
+  const trainingLogRepository = { createQueryBuilder: jest.fn(() => logQb) };
+  const service = new VillageService(
+    teamRepository as never,
+    trainingLogRepository as never,
+  );
+  return { service, teamRepository, viewerQb, teamQb, logQb };
+}
 
-      const view = await service.getVillageView('t1');
+const own: OwnTeam = {
+  id: 'own',
+  name: 'Ackers P15',
+  sport: 'FLOORBALL',
+  villageOptIn: true,
+  isTest: false,
+};
+const viewer = { teamId: 'own', canManage: false };
 
-      expect(view.ownArena).toEqual({
-        sport: 'FLOORBALL',
-        name: 'Snabba Falkarna',
-        optedIn: true,
-      });
+function rows(n: number, overrides: Partial<Row> = {}): Row[] {
+  return Array.from({ length: n }, (_, i) => ({
+    id: `t${i}`,
+    name: 'Snabba Falkarna',
+    sport: 'FLOORBALL',
+    ...overrides,
+  }));
+}
 
-      for (const sport of view.sports) {
-        expect(sport.level).toBe('CALM');
-        expect(sport.arenas).toEqual([]);
-      }
+const sport = (view: { sports: { sport: string }[] }, code = 'FLOORBALL') =>
+  view.sports.find((s) => s.sport === code) as {
+    level: string;
+    arenas: { slot: string; name: string }[];
+  };
+
+describe('VillageService', () => {
+  const now = new Date('2026-11-20T12:07:31Z');
+  const bucket = new Date('2026-11-20T12:00:00Z');
+
+  it('qualifies teams in SQL: opted in, not test, not viewer, old enough, enough approved members', async () => {
+    const { service, teamQb } = setup(own, []);
+    await service.getVillageView(viewer, now);
+    type Clause = [string, Record<string, unknown>?];
+    const clauses: Clause[] = [
+      ...(teamQb.where.mock.calls as Clause[]),
+      ...(teamQb.andWhere.mock.calls as Clause[]),
+    ];
+    const sql = clauses.map((c) => c[0]).join('\n');
+    expect(sql).toContain('t.village_opt_in = true');
+    expect(sql).toContain('t.is_test = false');
+    expect(sql).toContain('t.id <> :viewerTeamId');
+    expect(sql).toContain('t.created_at <= :createdBefore');
+    expect(sql).toContain('p.team_join_status = :joinApproved');
+    expect(sql).toContain('p.parental_consent_status = :consentApproved');
+    // ADR-0040: distinct parent contacts, by blind index only.
+    expect(sql).toContain('COUNT(DISTINCT ppi.parent_contact_index)');
+    expect(sql).not.toMatch(/parent_contact[^_]/);
+    const params = Object.assign(
+      {},
+      ...clauses.map((c) => c[1] ?? {}),
+    ) as Record<string, unknown>;
+    expect(params).toMatchObject({
+      viewerTeamId: 'own',
+      createdBefore: new Date(bucket.getTime() - VILLAGE_MIN_TEAM_AGE_MS),
+      joinApproved: 'approved',
+      consentApproved: 'approved',
+      minMembers: VILLAGE_MIN_QUALIFIED_MEMBERS,
     });
   });
 
-  describe('Maskering av utomstående lag (Krav K3)', () => {
-    it('masks non-namebuilder team names and preserves namebuilder names for >=10 teams', async () => {
-      const teams: Partial<Team>[] = [
-        { id: 'own-1', name: 'Ackers P15', isTest: false, isNameBuilder: false },
-        // 10 other teams
-        { id: 't1', name: 'Ackers P15', isTest: false, isNameBuilder: false }, // Should be masked!
-        { id: 't2', name: 'Täby F13', isTest: false, isNameBuilder: false }, // Should be masked!
-        { id: 't3', name: 'Snabba Falkarna', isTest: false, isNameBuilder: true }, // Preserved!
-        { id: 't4', name: 'Modiga Drakarna', isTest: false, isNameBuilder: true }, // Preserved!
-        { id: 't5', name: 'Blixtarna', isTest: false, isNameBuilder: true }, // Preserved!
-        { id: 't6', name: 'Tigrarna', isTest: false, isNameBuilder: true }, // Preserved!
-        { id: 't7', name: 'Gyllene Drakarna', isTest: false, isNameBuilder: true }, // Preserved!
-        { id: 't8', name: 'Innebandyhjältarna', isTest: false, isNameBuilder: true }, // Preserved!
-        { id: 't9', name: 'Vilda Vargarna', isTest: false, isNameBuilder: true }, // Preserved!
-        {
-          id: 't10',
-          name: 'Snabba Falkarna',
-          isTest: false,
-          isNameBuilder: true,
-          nameStatus: TeamNameStatus.HIDDEN,
-        }, // Hidden => masked!
-        { id: 't11', name: 'Modiga Lodjuren', isTest: false, isNameBuilder: true }, // Preserved!
-      ];
-
-      const repo = createMockRepo(teams);
-      const service = new VillageService(repo as never);
-
-      const view = await service.getVillageView('own-1');
-
-      // Own team sees its own name in ownArena
-      expect(view.ownArena).toEqual({
-        sport: 'FLOORBALL',
-        name: 'Ackers P15',
-        optedIn: true,
-      });
-
-      const floorball = view.sports.find((s) => s.sport === 'FLOORBALL');
-      expect(floorball).toBeDefined();
-      expect(floorball!.arenas.length).toBe(11);
-
-      // t1: Ackers P15 (not namebuilder) -> masked to neutral sport name 'Klubbhjältarna'
-      expect(floorball!.arenas[0].name).toBe('Klubbhjältarna');
-      expect(floorball!.arenas[0].slot).toBe('s1');
-
-      // t2: Täby F13 (not namebuilder) -> masked to 'Klubbhjältarna'
-      expect(floorball!.arenas[1].name).toBe('Klubbhjältarna');
-
-      // t3: Snabba Falkarna (official name builder) -> unmasked
-      expect(floorball!.arenas[2].name).toBe('Snabba Falkarna');
-
-      // t4: Modiga Drakarna (official name builder) -> unmasked
-      expect(floorball!.arenas[3].name).toBe('Modiga Drakarna');
-
-      // t10: Hidden status -> masked to 'Klubbhjältarna'
-      expect(floorball!.arenas[9].name).toBe('Klubbhjältarna');
-
-      // Verify that no arena entry leaks a real team ID
-      for (const arena of floorball!.arenas) {
-        expect(arena.slot).toMatch(/^s\d+$/);
-        expect(arena.slot).not.toContain('own-1');
-        expect(arena.slot).not.toContain('t1');
-      }
-
-      // Verify that "Ackers P15" or "Täby F13" NEVER appears in any external arena
-      for (const sport of view.sports) {
-        for (const arena of sport.arenas) {
-          expect(arena.name).not.toBe('Ackers P15');
-          expect(arena.name).not.toBe('Täby F13');
-        }
-      }
+  it('returns real own-arena values and the quarter-hour bucket', async () => {
+    const { service } = setup(
+      { ...own, sport: 'ICE_HOCKEY', villageOptIn: false },
+      [],
+    );
+    const view = await service.getVillageView(
+      { teamId: 'own', canManage: true },
+      now,
+    );
+    expect(view.ownArena).toEqual({
+      sport: 'ICE_HOCKEY',
+      name: 'Ackers P15',
+      optedIn: false,
+      canManage: true,
     });
+    expect(view.generatedAt).toBe(bucket.toISOString());
+  });
 
-    it('excludes test teams from Village arena calculations', async () => {
-      const teams: Partial<Team>[] = [
-        { id: 'test-1', name: 'Test Team', isTest: true },
-      ];
+  it('is reciprocal: a viewer team that is not in gets no names and no levels, and nothing is queried', async () => {
+    const { service, teamRepository, logQb } = setup(
+      { ...own, villageOptIn: false },
+      rows(VILLAGE_K_THRESHOLD + 5),
+      ['t0', 't1', 't2', 't3'],
+    );
+    const view = await service.getVillageView(viewer, now);
+    for (const s of view.sports) {
+      expect(s).toEqual({ sport: s.sport, level: 'CALM', arenas: [] });
+    }
+    expect(teamRepository.createQueryBuilder).not.toHaveBeenCalled();
+    expect(logQb.getRawMany).not.toHaveBeenCalled();
+  });
 
-      const repo = createMockRepo(teams);
-      const service = new VillageService(repo as never);
-
-      const view = await service.getVillageView('test-1');
-      for (const sport of view.sports) {
-        expect(sport.arenas).toEqual([]);
-      }
+  it('applies the same qualification to the viewer team (symmetric)', async () => {
+    const { service, viewerQb, logQb } = setup(
+      own,
+      rows(VILLAGE_K_THRESHOLD + 5),
+      ['t0', 't1', 't2'],
+      false,
+    );
+    const view = await service.getVillageView(viewer, now);
+    for (const s of view.sports) {
+      expect(s).toEqual({ sport: s.sport, level: 'CALM', arenas: [] });
+    }
+    expect(viewerQb.andWhere).toHaveBeenCalledWith('t.id = :teamId', {
+      teamId: 'own',
     });
+    expect(logQb.getRawMany).not.toHaveBeenCalled();
+  });
+
+  it('treats a test team viewer as not in', async () => {
+    const { service } = setup(
+      { ...own, isTest: true },
+      rows(VILLAGE_K_THRESHOLD),
+    );
+    const view = await service.getVillageView(viewer, now);
+    expect(sport(view).arenas).toEqual([]);
+  });
+
+  it('lists no names and stays CALM below k', async () => {
+    const { service } = setup(own, rows(VILLAGE_K_THRESHOLD - 1), [
+      't0',
+      't1',
+      't2',
+    ]);
+    const view = await service.getVillageView(viewer, now);
+    for (const s of view.sports) {
+      expect(s.level).toBe('CALM');
+      expect(s.arenas).toEqual([]);
+    }
+  });
+
+  it('always lists exactly the fixed number of names once k is met', async () => {
+    for (const n of [VILLAGE_K_THRESHOLD, 17, 40]) {
+      const { service } = setup(own, rows(n));
+      const view = await service.getVillageView(viewer, now);
+      const fb = sport(view);
+      expect(fb.arenas).toHaveLength(VILLAGE_ARENAS_PER_SPORT);
+      expect(new Set(fb.arenas.map((a) => a.slot)).size).toBe(
+        VILLAGE_ARENAS_PER_SPORT,
+      );
+      for (const arena of fb.arenas) expect(arena.slot).toMatch(/^s\d+$/);
+    }
+  });
+
+  it('gives the same sample for every request within one bucket', async () => {
+    const qualified = Array.from({ length: 30 }, (_, i) => ({
+      id: `t${i}`,
+      name: i % 2 ? 'Snabba Falkarna' : 'Modiga Drakarna',
+      sport: 'FLOORBALL',
+    }));
+    const a = await setup(own, qualified).service.getVillageView(viewer, now);
+    const b = await setup(own, qualified).service.getVillageView(
+      viewer,
+      new Date('2026-11-20T12:14:59Z'),
+    );
+    expect(sport(a).arenas).toEqual(sport(b).arenas);
+  });
+
+  it('places each team under its own sport only', async () => {
+    const { service } = setup(own, [
+      ...rows(VILLAGE_K_THRESHOLD, { sport: 'FOOTBALL' }),
+      ...rows(3).map((r, i) => ({ ...r, id: `fb${i}` })),
+    ]);
+    const view = await service.getVillageView(viewer, now);
+    expect(sport(view, 'FOOTBALL').arenas).toHaveLength(VILLAGE_K_THRESHOLD);
+    expect(sport(view).arenas).toEqual([]);
+    expect(sport(view, 'ICE_HOCKEY').arenas).toEqual([]);
+  });
+
+  it('masks free-text names of other teams', async () => {
+    const { service } = setup(own, [
+      ...rows(VILLAGE_K_THRESHOLD - 1),
+      { id: 'free', name: 'Täby F13', sport: 'FLOORBALL' },
+    ]);
+    const view = await service.getVillageView(viewer, now);
+    const names = sport(view).arenas.map((a) => a.name);
+    expect(names).not.toContain('Täby F13');
+    expect(names).toContain('Klubbhjältarna');
+  });
+
+  it('bases the level on activity in the 3h window ending at the bucket start', async () => {
+    const { service, logQb } = setup(own, rows(VILLAGE_K_THRESHOLD + 5), [
+      't0',
+      't1',
+      't2',
+      't3',
+    ]);
+    const view = await service.getVillageView(viewer, now);
+    expect(sport(view).level).toBe('MANY');
+    expect(logQb.andWhere).toHaveBeenCalledWith('e.created_at >= :since', {
+      since: new Date(bucket.getTime() - VILLAGE_ACTIVITY_WINDOW_MS),
+    });
+    expect(logQb.andWhere).toHaveBeenCalledWith('e.created_at < :until', {
+      until: bucket,
+    });
+  });
+
+  it('ignores activity reported for teams outside the qualified set', async () => {
+    const { service } = setup(own, rows(VILLAGE_K_THRESHOLD), [
+      'own',
+      'stranger',
+    ]);
+    const view = await service.getVillageView(viewer, now);
+    expect(sport(view).level).toBe('CALM');
+  });
+
+  it('setOptIn updates only the given team and records who and when', async () => {
+    const { service, teamRepository } = setup(own, []);
+    await service.setOptIn('own', true, 'captain-1', now);
+    expect(teamRepository.update).toHaveBeenCalledWith(
+      { id: 'own' },
+      {
+        villageOptIn: true,
+        villageOptInChangedAt: now,
+        villageOptInChangedBy: 'captain-1',
+      },
+    );
+  });
+});
+
+describe('levelFor', () => {
+  it.each([
+    [0, 'CALM'],
+    [1, 'SOME'],
+    [2, 'SOME'],
+    [3, 'MANY'],
+    [5, 'MANY'],
+    [6, 'VERY_MANY'],
+    [50, 'VERY_MANY'],
+  ])('%i active teams -> %s', (n, level) => {
+    expect(levelFor(n)).toBe(level);
   });
 });

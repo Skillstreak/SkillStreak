@@ -30,6 +30,7 @@ import {
   getClickOnlyAllowance,
   getMe,
   getProfile,
+  getVillageAccess,
   postTrainingLog,
   postTrainingTimer,
 } from '../api/endpoints';
@@ -50,6 +51,7 @@ import {
 import type { ActiveTimer } from '../api/trainingTimer';
 import { colors } from '../theme/colors';
 import { UploadFlow } from '../clips/upload/UploadFlow';
+import { trackButton } from '../api/uiMetricsClient';
 import type {
   ClickOnlyAllowance,
   CreateTrainingLogRequest,
@@ -180,6 +182,22 @@ export function HomeScreen({ onSessionInvalid, onGoalBonusTriggered }: HomeScree
   // reached via AppHeader's avatar circle. 'village' added for I-004
   // (Sportmetropolen), reached via AppHeader's arena button or reward card.
   const [view, setView] = useState<'home' | 'leaderboard' | 'profile' | 'village'>('home');
+
+  // I-004 — the server decides who sees the village entry, so the owner
+  // preview (VILLAGE_PREVIEW_PLAYER_IDS) works without a special build.
+  // The build flag still turns it on for everyone. Any failure: hidden.
+  const [villageAccess, setVillageAccess] = useState(false);
+  useEffect(() => {
+    let cancelled = false;
+    getVillageAccess()
+      .then((access) => {
+        if (!cancelled) setVillageAccess(access.enabled);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // I-002 — weekly quick-feedback card. Starts "handled" so the card never
   // flashes before the local flag has been read.
@@ -320,6 +338,7 @@ export function HomeScreen({ onSessionInvalid, onGoalBonusTriggered }: HomeScree
   /** docs/adr/0038 Decision 2 — the server starts the clock; the phone
    * only displays it. */
   const startTimer = async () => {
+    trackButton('btn_start_timer');
     setSheetLoading(true);
     setSheetError(null);
     try {
@@ -360,6 +379,7 @@ export function HomeScreen({ onSessionInvalid, onGoalBonusTriggered }: HomeScree
    * upload-then-log path as an untimed video log, carrying the timer. */
   const handleTimerLog = (minutesDone: number, choice: TimerLogChoice) => {
     if (!activeTimer) return;
+    trackButton('btn_log_training');
     const base = {
       durationMinutes: minutesDone,
       timerId: activeTimer.timerId,
@@ -390,6 +410,9 @@ export function HomeScreen({ onSessionInvalid, onGoalBonusTriggered }: HomeScree
     durationMinutes: number,
     evidence: EvidenceChoice,
   ) => {
+    // I-003: the log button on the sheet, counted once per press — not in
+    // writeTrainingLog, which also runs for retries and fallbacks.
+    trackButton('btn_log_training');
     if (evidence !== 'none') {
       setSheetOpen(false);
       setPendingEvidenceLog({ durationMinutes, evidence });
@@ -758,7 +781,7 @@ export function HomeScreen({ onSessionInvalid, onGoalBonusTriggered }: HomeScree
           />
         ) : null}
 
-        {isApproved && me.streak.alreadyLoggedToday && VILLAGE_ENABLED ? (
+        {isApproved && me.streak.alreadyLoggedToday && (VILLAGE_ENABLED || villageAccess) ? (
           <VillageRewardCard onPress={() => setView('village')} />
         ) : null}
 

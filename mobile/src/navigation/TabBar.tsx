@@ -60,6 +60,9 @@ interface TabBarProps {
    * fourth exception (docs/design/clip-challenge-notifications-ui.md
    * §1.3). */
   teamTabDot?: boolean;
+  /** I-004 — the Arena tab (Skillstreak Village) is shown only when the server
+   * says this player may see the village. */
+  showArenaTab?: boolean;
 }
 
 /** A plain bottom tab bar — not a navigation library, matching AppRoot's
@@ -72,11 +75,12 @@ export function TabBar({
   chatTabDot = false,
   clipsTabDot = false,
   teamTabDot = false,
+  showArenaTab = true,
 }: TabBarProps) {
   const { t } = useTranslation('common');
   return (
     <View style={styles.bar}>
-      {TABS.map((tab) => {
+      {TABS.filter((tab) => tab.key !== 'arena' || showArenaTab).map((tab) => {
         const active = tab.key === activeTab;
         const showDot =
           (tab.key === 'goal' && goalTabDot) ||

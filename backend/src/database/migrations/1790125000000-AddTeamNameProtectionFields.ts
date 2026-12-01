@@ -7,10 +7,10 @@ import { MigrationInterface, QueryRunner } from 'typeorm';
  * - is_name_builder: boolean flag indicating if the team name originated from the
  *   official Name Builder (used for safe unmasked display in Village).
  */
-export class AddTeamNameProtectionFields1790100000000
+export class AddTeamNameProtectionFields1790125000000
   implements MigrationInterface
 {
-  name = 'AddTeamNameProtectionFields1790100000000';
+  name = 'AddTeamNameProtectionFields1790125000000';
 
   public async up(queryRunner: QueryRunner): Promise<void> {
     await queryRunner.query(
