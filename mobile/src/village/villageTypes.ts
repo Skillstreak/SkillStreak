@@ -231,6 +231,7 @@ export interface HomeDrillDto {
   instructions: HomeDrillStep[];      // Steg-för-steg-instruktioner
   coachTip: string;                   // 'Tyst landning = bra landning!'
   praiseText: string;                 // 'Stabilt fotarbete! Du bygger snabbhet...'
+  videoPromptDisabledUnder13?: boolean; // Under 13 years video prompt lock (GDPR art. 8, J13)
 }
 
 export interface ArenaDrillSheetProps {

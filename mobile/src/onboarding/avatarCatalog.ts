@@ -219,6 +219,11 @@ export const SPORT_MASCOTS: SportMascot[] = [
     image: require('../../assets/avatars/mascots/hare_floorball.png') as ImageSourcePropType,
   },
   {
+    sport: 'handball',
+    mascotId: 'cheetah',
+    image: require('../../assets/avatars/mascots/cheetah.png') as ImageSourcePropType,
+  },
+  {
     sport: 'volleyball',
     mascotId: 'kangaroo_volleyball',
     image: require('../../assets/avatars/mascots/kangaroo_volleyball.png') as ImageSourcePropType,
@@ -255,7 +260,12 @@ export const SPORT_MASCOTS: SportMascot[] = [
   },
 ];
 
-/** Lookup by sport key; undefined means "no mascot, show the placeholder". */
+/** 
+ * Lookup by sport key or mascot id; undefined means "no mascot, show the placeholder". 
+ * Resilient to both arena summary (sport) and drill card (mascotId) call sites.
+ */
 export function sportMascotFor(sport: string | null | undefined) {
-  return SPORT_MASCOTS.find((mascot) => mascot.sport === sport);
+  if (!sport) return undefined;
+  const key = sport.toLowerCase();
+  return SPORT_MASCOTS.find((mascot) => mascot.sport === key || mascot.mascotId === key);
 }

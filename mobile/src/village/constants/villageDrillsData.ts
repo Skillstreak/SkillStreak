@@ -197,6 +197,195 @@ export const VILLAGE_HOME_DRILLS: HomeDrillDto[] = [
     coachTip: 'Snabba fötter, tyst kontakt! Håll tyngdpunkten låg när du vänder, som en katt som jagar.',
     praiseText: 'Blixtrande snabbhet! Den här typen av fotarbete gör dig svårstoppad i alla lagidrotter.',
   },
+  // Batch 3 övningar (Ishockey, Handboll, Racket)
+  {
+    id: 'hockey_indragare_release_v1',
+    arenaId: 'ice_hockey',
+    sportName: 'Ishockey',
+    title: 'Maskerad Release & Snabb Indragare',
+    durationMinutes: 2,
+    points: 2,
+    difficulty: 'Lätt',
+    mascotId: 'moose_hockey',
+    mascotName: 'Älgen Moppe',
+    sportIcon: '🏒',
+    equipmentHousehold: [
+      '1 mjuk sockboll',
+      '1 soffkudde på golvet som måltavla',
+    ],
+    safetyWarnings: [
+      'Minst 2 x 2 meter fri golvyta. Flytta lösa mattor och bord.',
+      'Träna alltid barfota eller i inneskor med gummisula. ALDRIG vanliga strumpor på halt golv!',
+      'Använd ENDAST mjuk sockboll inomhus. Inga hårda puckar eller klubbor!',
+      '⚠️ Avbryt omedelbart om det gör ont eller om du känner dig yr!',
+    ],
+    instructions: [
+      { stepNumber: 1, instruction: 'Stå i låg hockeyposition med fötterna lite bredare än axelbrett och böjda knän.' },
+      { stepNumber: 2, instruction: 'Placera sockbollen snett framför främre foten och kudden 1,5 meter framför dig.' },
+      { stepNumber: 3, instruction: 'Dra snabbt in bollen mot kroppen i en mjuk båge med händerna för att maskera skottet.' },
+      { stepNumber: 4, instruction: 'Flytta kroppsvikten framåt och släpp iväg bollen med en snabb handledsknäpp mot kudden.' },
+    ],
+    coachTip: 'Snabb release slår hårt skott! Överraska målvakten genom att skjuta utan lång baksving.',
+    praiseText: 'Kanonfin handledssnärt! Din tyngdöverföring sitter som en smäck.',
+    videoPromptDisabledUnder13: true,
+  },
+  {
+    id: 'hockey_malvakt_fjaril_v1',
+    arenaId: 'ice_hockey',
+    sportName: 'Ishockey',
+    title: 'Fjärilsfall & Handledsreflexer',
+    durationMinutes: 2,
+    points: 2,
+    difficulty: 'Medel',
+    mascotId: 'moose_hockey',
+    mascotName: 'Älgen Moppe',
+    sportIcon: '🏒',
+    equipmentHousehold: [
+      '2 mjuka soffkuddar eller vikt filt som knäskydd',
+      '2 mjuka sockbollar',
+    ],
+    safetyWarnings: [
+      'Minst 2 x 2 meter fri golvyta med gott avstånd till hårda möbler.',
+      'Placera ALLTID mjuka kuddar under knäna för att dämpa fallet mjukt.',
+      'Träna barfota eller i inneskor. ALDRIG vanliga strumpor på glatta trägolv!',
+      '⚠️ Avbryt omedelbart om det gör ont eller om du känner dig yr!',
+    ],
+    instructions: [
+      { stepNumber: 1, instruction: 'Stå 30 cm framför de utlagda kuddarna med händerna framåt i målvaktsposition.' },
+      { stepNumber: 2, instruction: 'Sjunk mjukt ner med knäna på varsin kudde. Håll överkroppen stolt och upprätt.' },
+      { stepNumber: 3, instruction: 'Kasta en sockboll lätt i luften och parera eller fånga den med ett snabbt handgrepp framåt.' },
+      { stepNumber: 4, instruction: 'Skjut ifrån med benen och res dig smidigt upp till stående grundposition.' },
+    ],
+    coachTip: 'Mjuk som en katt i fallet! Låt kuddarna ta emot knäna helt utan dunsar.',
+    praiseText: 'Vilka målvaktsreflexer! Du täcker målet med grym rörlighet och balans.',
+    videoPromptDisabledUnder13: true,
+  },
+  {
+    id: 'handboll_ansats_skottarm_v1',
+    arenaId: 'handball',
+    sportName: 'Handboll',
+    title: '3-stegsansats & Skottarm i Luften',
+    durationMinutes: 2,
+    points: 2,
+    difficulty: 'Medel',
+    mascotId: 'cheetah',
+    mascotName: 'Geparden Leo',
+    sportIcon: '🤾',
+    equipmentHousehold: [
+      '1 mjuk sockboll',
+      '3 bitar maskeringstejp på golvet (eller 3 utlagda strumpor) som stegmarkörer',
+    ],
+    safetyWarnings: [
+      'Minst 2 x 2 meter fri golvyta. Kontrollera takhöjd och taklampor vid upphopp!',
+      'Träna barfota eller i inneskor. Strängt förbud mot vanliga strumpor på glatta golv!',
+      'Håll ett fast klogrepp om bollen under hela hoppet – kasta ALDRIG iväg den i luften!',
+      'Landa ALLTID mjukt och fjädrande på båda fötterna samtidigt med böjda knän.',
+      '⚠️ Avbryt omedelbart om det gör ont eller om du känner dig yr!',
+    ],
+    instructions: [
+      { stepNumber: 1, instruction: 'Ställ dig bakom tejp 1 med sockbollen hållen i ett fast klogrepp.' },
+      { stepNumber: 2, instruction: 'Ta tre rytmiska steg framåt: Vänster-Höger-Vänster över markeringarna (omvänd ordning för vänsterhänta).' },
+      { stepNumber: 3, instruction: 'Hoppa uppåt på sista steget, dra upp armbågen i öronhöjd och gör en skottrörelse (håll fast bollen!).' },
+      { stepNumber: 4, instruction: 'Landa fjädrande på båda fötterna samtidigt med böjda knän för att skydda lederna.' },
+    ],
+    coachTip: 'Tyst landning skyddar knäna! Bollen stannar i handen – låt armbågen leda skottet.',
+    praiseText: 'Vilket lyft i steget! Rytmen i din 3-stegsansats är helt klockren.',
+    videoPromptDisabledUnder13: true,
+  },
+  {
+    id: 'handboll_klogrepp_studs_v1',
+    arenaId: 'handball',
+    sportName: 'Handboll',
+    title: 'Väggstuds & Klopassning mot Kudde',
+    durationMinutes: 2,
+    points: 2,
+    difficulty: 'Lätt',
+    mascotId: 'cheetah',
+    mascotName: 'Geparden Leo',
+    sportIcon: '🤾',
+    equipmentHousehold: [
+      '1 mjuk sockboll (gärna större nystan)',
+      '1 soffkudde lutad mot stadig vägg eller soffkant (ALDRIG stol)',
+    ],
+    safetyWarnings: [
+      'Minst 2 x 2 meter fri yta framför väggen.',
+      'Luta kudden mot en stadig vägg eller soffkant. Använd ALDRIG en lös stol eller pall som kan välta!',
+      'Träna barfota eller i inneskor med gummisula. Aldrig vanliga strumpor!',
+      'Kasta ENDAST mjuk sockboll mot kudden för att skydda hemmet.',
+      '⚠️ Avbryt omedelbart om det gör ont eller om du känner dig yr!',
+    ],
+    instructions: [
+      { stepNumber: 1, instruction: 'Ställ dig 1–1,5 meter framför kudden som vilar stadigt mot en fast vägg.' },
+      { stepNumber: 2, instruction: 'Kasta sockbollen med en snabb handledsrörelse mot kuddens mitt så att den studsar tillbaka.' },
+      { stepNumber: 3, instruction: 'Fånga bollen i luften med en hand genom att spreta med fingrarna i ett starkt klogrepp.' },
+      { stepNumber: 4, instruction: 'Kör 30 sekunder med höger hand, vila 10 sekunder och växla sedan till vänster hand.' },
+    ],
+    coachTip: 'Spreta med fingrarna som en gepardklo! Greppstyrkan ger total bollkontroll.',
+    praiseText: 'Stenhårt enhandsgrepp! Du suger åt dig bollen precis som ett proffs.',
+    videoPromptDisabledUnder13: true,
+  },
+  {
+    id: 'racket_multiboll_reflexer_v1',
+    arenaId: 'racket',
+    sportName: 'Racketsporter',
+    title: 'Multibollsreflexer & Lugnt Fokus ("Control Your Anxiety")',
+    durationMinutes: 3,
+    points: 3,
+    difficulty: 'Medel',
+    mascotId: 'owl_tennis',
+    mascotName: 'Ugglan Uffe',
+    sportIcon: '🏸',
+    equipmentHousehold: [
+      '1 plattvikt badhandduk eller maskeringstejp som nätlinje',
+      '2–3 mjuka sockbollar',
+    ],
+    safetyWarnings: [
+      'Minst 2 x 2 meter fri golvyta utan hinder eller lampor i närheten.',
+      'Träna barfota eller i inneskor. Strängt förbud mot vanliga strumpor på glatta golv!',
+      'Vik handduken platt så att den inte kan rulla under foten! På glatta golv rekommenderas tejp.',
+      'Använd ENDAST mjuka sockbollar inomhus.',
+      '⚠️ Avbryt omedelbart om det gör ont eller om du känner dig yr!',
+    ],
+    instructions: [
+      { stepNumber: 1, instruction: 'Lägg den plattvikta handduken (eller tejpen) på golvet som nätlinje och ställ dig bakom den.' },
+      { stepNumber: 2, instruction: 'Lyft händerna i brösthöjd med två sockbollar redo i händerna.' },
+      { stepNumber: 3, instruction: 'Kasta upp och reflexdutta bollarna i luften i ett snabbt och intensivt växel-tempo.' },
+      { stepNumber: 4, instruction: 'Fäst blicken framåt, sänk axlarna och andas djupt och lugnt även när farten ökar.' },
+    ],
+    coachTip: 'Lugn i sinnet = blixtrande händer! Låt inte tempot stressa dig, andas lugnt genom näsan.',
+    praiseText: 'Enastående fokus under press! Du hanterar stressiga matchsituationer som en mästare.',
+    videoPromptDisabledUnder13: true,
+  },
+  {
+    id: 'racket_natreflexer_position_v1',
+    arenaId: 'racket',
+    sportName: 'Racketsporter',
+    title: 'Hög Racketposition & Nätreflexer',
+    durationMinutes: 2,
+    points: 2,
+    difficulty: 'Lätt',
+    mascotId: 'owl_tennis',
+    mascotName: 'Ugglan Uffe',
+    sportIcon: '🏸',
+    equipmentHousehold: [
+      '1 liten mjuk sockboll eller hopknycklad pappersboll',
+    ],
+    safetyWarnings: [
+      'Minst 2 x 2 meter fri golvyta. Se upp för tak och taklampor!',
+      'Träna barfota eller i inneskor med gummisula. Aldrig vanliga strumpor!',
+      'Använd ENDAST mjuk sockboll inomhus.',
+      '⚠️ Avbryt omedelbart om det gör ont eller om du känner dig yr!',
+    ],
+    instructions: [
+      { stepNumber: 1, instruction: 'Stå i atletisk ställning med axelbrett mellan fötterna och lätt böjda knän.' },
+      { stepNumber: 2, instruction: 'Lyft handen till ögonhöjd med böjd armbåge och stabil handled (sänk aldrig handen!).' },
+      { stepNumber: 3, instruction: 'Kasta sockbollen 10–20 cm upp och håll den svävande med korta handflateduttar i ögonhöjd.' },
+      { stepNumber: 4, instruction: 'Växla mellan handflata (forehand) och handrygg (backhand) med korta handledsknyckar.' },
+    ],
+    coachTip: 'Håll handen hög! Vid nätet i badminton vinner den som möter bollen tidigast.',
+    praiseText: 'Kvicka handleder! Med den nätkontrollen vinner du varje duell vid nätet.',
+    videoPromptDisabledUnder13: true,
+  },
 ];
 
 /**
@@ -213,8 +402,11 @@ export function getDrillsForArena(arenaId: string, sport?: SportType): HomeDrill
   if (normId === 'football' || normSport === 'FOOTBALL') {
     return [VILLAGE_HOME_DRILLS[2], VILLAGE_HOME_DRILLS[3]];
   }
-  if (normId === 'hockey' || normSport === 'ICE_HOCKEY') {
-    return [VILLAGE_HOME_DRILLS[0], VILLAGE_HOME_DRILLS[5]];
+  if (normId === 'hockey' || normId === 'ice_hockey' || normSport === 'ICE_HOCKEY') {
+    return [VILLAGE_HOME_DRILLS[6], VILLAGE_HOME_DRILLS[7]];
+  }
+  if (normId === 'handball' || normSport === 'HANDBALL') {
+    return [VILLAGE_HOME_DRILLS[8], VILLAGE_HOME_DRILLS[9]];
   }
   if (normId === 'athletics' || normId === 'vm-torget' || normSport === 'ATHLETICS') {
     return [VILLAGE_HOME_DRILLS[4], VILLAGE_HOME_DRILLS[5]];
@@ -222,8 +414,8 @@ export function getDrillsForArena(arenaId: string, sport?: SportType): HomeDrill
   if (normId === 'basketball' || normSport === 'BASKETBALL') {
     return [VILLAGE_HOME_DRILLS[2], VILLAGE_HOME_DRILLS[5]];
   }
-  if (normId === 'tennis' || normSport === 'TENNIS') {
-    return [VILLAGE_HOME_DRILLS[3], VILLAGE_HOME_DRILLS[5]];
+  if (normId === 'tennis' || normId === 'racket' || normSport === 'TENNIS') {
+    return [VILLAGE_HOME_DRILLS[10], VILLAGE_HOME_DRILLS[11]];
   }
   if (normId === 'volleyball' || normSport === 'VOLLEYBALL') {
     return [VILLAGE_HOME_DRILLS[0], VILLAGE_HOME_DRILLS[4]];
