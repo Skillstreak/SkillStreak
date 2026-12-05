@@ -91,3 +91,4 @@ export { LeagueStandingsList, type LeagueStandingsListProps } from './components
 export { ArenaFieldZones, type ArenaFieldZonesProps } from './components/ArenaFieldZones';
 export { AmbientRunnerLayer, type AmbientRunnerLayerProps } from './components/AmbientRunnerLayer';
 export { VillageMapView, type VillageMapViewProps } from './VillageMapView';
+export { Village3DView, type Village3DViewProps } from './Village3DView';

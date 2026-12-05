@@ -40,6 +40,7 @@ import { ArenaNode } from './components/ArenaNode';
 import { ArenaDrillSheet } from './ArenaDrillSheet';
 import { TrainingTimerModal } from './TrainingTimerModal';
 import { TimerFinishDialog } from './TimerFinishDialog';
+import { Village3DView } from './Village3DView';
 
 export interface VillageMapViewProps {
   /** Full village overview DTO with all arena summaries. */
@@ -92,6 +93,7 @@ export const VillageMapView = React.memo(function VillageMapView({
   const [selectedArenaId, setSelectedArenaId] = useState<string | null>(null);
   const [showZonesScreen, setShowZonesScreen] = useState<boolean>(false);
   const [currentScaleValue, setCurrentScaleValue] = useState<number>(VIEWPORT_CONFIG.defaultScale);
+  const [is3DMode, setIs3DMode] = useState<boolean>(false);
 
   // Active home exercise timer & finish dialog states (I-010)
   const [activeTimerDrill, setActiveTimerDrill] = useState<HomeDrillDto | null>(null);
@@ -309,21 +311,36 @@ export const VillageMapView = React.memo(function VillageMapView({
 
         <View style={styles.topTitleBox}>
           <Text style={styles.topTitle}>Skillstreak Village</Text>
-          <Text style={styles.topSubtitle}>2D Svävvy · 10 Arenor</Text>
+          <Text style={styles.topSubtitle}>
+            {is3DMode ? '🎮 3D Drönarvy · Three.js' : '2D Svävvy · 10 Arenor'}
+          </Text>
         </View>
 
-        {onToggleViewMode ? (
+        <View style={styles.topActionsRow}>
           <Pressable
-            onPress={onToggleViewMode}
-            style={({ pressed }) => [styles.toggleButton, pressed && styles.buttonPressed]}
+            onPress={() => setIs3DMode(!is3DMode)}
+            style={({ pressed }) => [
+              styles.toggleButton,
+              styles.toggle3DButton,
+              pressed && styles.buttonPressed,
+            ]}
             accessibilityRole="button"
-            accessibilityLabel="Byt till listvy"
+            accessibilityLabel={is3DMode ? 'Växla till 2D-karta' : 'Växla till 3D-drönarvy'}
           >
-            <Text style={styles.toggleButtonText}>📋 Lista</Text>
+            <Text style={styles.toggle3DButtonText}>{is3DMode ? '🗺️ 2D' : '🎮 3D'}</Text>
           </Pressable>
-        ) : (
-          <View style={{ width: 70 }} />
-        )}
+
+          {onToggleViewMode ? (
+            <Pressable
+              onPress={onToggleViewMode}
+              style={({ pressed }) => [styles.toggleButton, pressed && styles.buttonPressed]}
+              accessibilityRole="button"
+              accessibilityLabel="Byt till listvy"
+            >
+              <Text style={styles.toggleButtonText}>📋 Lista</Text>
+            </Pressable>
+          ) : null}
+        </View>
       </View>
 
       {/* Motivational Training Banner if streak not yet logged today */}
@@ -346,118 +363,143 @@ export const VillageMapView = React.memo(function VillageMapView({
         </View>
       )}
 
-      {/* Main 2D Panning/Zooming Viewport */}
-      <View style={styles.viewport} {...panResponder.panHandlers}>
-        <Animated.View
-          style={[
-            styles.canvas,
-            {
-              transform: [
-                { translateX: pan.x },
-                { translateY: pan.y },
-                { scale: scale },
-              ],
-            },
-          ]}
-        >
-          {/* Static SVG Map Background Decor: Grass, Cobblestone Street Network, and VM-Torget */}
-          <Svg width={CANVAS_WIDTH} height={CANVAS_HEIGHT} style={StyleSheet.absoluteFill}>
-            {/* Background grass landscape */}
-            <Rect x="0" y="0" width={CANVAS_WIDTH} height={CANVAS_HEIGHT} fill="#182E22" />
+      {/* Viewport: 3D Drone View or 2D Panning/Zooming Viewport */}
+      {is3DMode ? (
+        <Village3DView
+          onSelectArena={(sportKey) => {
+            const arenaMap: Record<string, string> = {
+              football: 'football',
+              floorball: 'floorball',
+              ice_hockey: 'hockey',
+              handball: 'handball',
+              athletics: 'athletics',
+            };
+            const mappedId = arenaMap[sportKey] || sportKey;
+            const targetNode = ARENA_NODES.find(
+              (n) => n.id === mappedId || n.sport.toLowerCase() === sportKey.toLowerCase()
+            );
+            if (targetNode) {
+              handleSelectArena(targetNode.id);
+            }
+          }}
+          onFallbackTo2D={() => setIs3DMode(false)}
+        />
+      ) : (
+        <>
+          {/* Main 2D Panning/Zooming Viewport */}
+          <View style={styles.viewport} {...panResponder.panHandlers}>
+            <Animated.View
+              style={[
+                styles.canvas,
+                {
+                  transform: [
+                    { translateX: pan.x },
+                    { translateY: pan.y },
+                    { scale: scale },
+                  ],
+                },
+              ]}
+            >
+              {/* Static SVG Map Background Decor: Grass, Cobblestone Street Network, and VM-Torget */}
+              <Svg width={CANVAS_WIDTH} height={CANVAS_HEIGHT} style={StyleSheet.absoluteFill}>
+                {/* Background grass landscape */}
+                <Rect x="0" y="0" width={CANVAS_WIDTH} height={CANVAS_HEIGHT} fill="#182E22" />
 
-            {/* Connecting cobblestone street grid */}
-            <Path
-              d="M 60 800 H 2340 M 1200 60 V 1540"
-              stroke="#D8CDB8"
-              strokeWidth="48"
-              opacity="0.85"
-            />
-            {/* Diagonal road spokes from VM-Guld Torget */}
-            <Path
-              d="M 260 275 L 1200 800 L 2110 560 M 260 1060 L 1200 800 L 2110 1060 M 730 600 L 1200 800 L 1610 570 M 730 1060 L 1200 800 L 1610 1060"
-              stroke="#C8BCA6"
-              strokeWidth="32"
-              opacity="0.70"
-            />
+                {/* Connecting cobblestone street grid */}
+                <Path
+                  d="M 60 800 H 2340 M 1200 60 V 1540"
+                  stroke="#D8CDB8"
+                  strokeWidth="48"
+                  opacity="0.85"
+                />
+                {/* Diagonal road spokes from VM-Guld Torget */}
+                <Path
+                  d="M 260 275 L 1200 800 L 2110 560 M 260 1060 L 1200 800 L 2110 1060 M 730 600 L 1200 800 L 1610 570 M 730 1060 L 1200 800 L 1610 1060"
+                  stroke="#C8BCA6"
+                  strokeWidth="32"
+                  opacity="0.70"
+                />
 
-            {/* VM-Guld Torget Central Plaza with Golden Rings */}
-            <Circle
-              cx={VM_TORGET_NODE.anchor.x}
-              cy={VM_TORGET_NODE.anchor.y}
-              r="160"
-              fill="#D8CDB8"
-              stroke={colors.gold}
-              strokeWidth="10"
-            />
-            <Circle
-              cx={VM_TORGET_NODE.anchor.x}
-              cy={VM_TORGET_NODE.anchor.y}
-              r="100"
-              fill={colors.gold}
-              opacity="0.35"
-            />
-          </Svg>
+                {/* VM-Guld Torget Central Plaza with Golden Rings */}
+                <Circle
+                  cx={VM_TORGET_NODE.anchor.x}
+                  cy={VM_TORGET_NODE.anchor.y}
+                  r="160"
+                  fill="#D8CDB8"
+                  stroke={colors.gold}
+                  strokeWidth="10"
+                />
+                <Circle
+                  cx={VM_TORGET_NODE.anchor.x}
+                  cy={VM_TORGET_NODE.anchor.y}
+                  r="100"
+                  fill={colors.gold}
+                  opacity="0.35"
+                />
+              </Svg>
 
-          {/* VM-Guld Torget Centerpiece Badge */}
-          <View
-            style={[
-              styles.torgetBadge,
-              {
-                left: VM_TORGET_NODE.anchor.x - 100,
-                top: VM_TORGET_NODE.anchor.y - 24,
-              },
-            ]}
-          >
-            <Text style={styles.torgetText}>★ VM-GULD TORGET ★</Text>
-            <Text style={styles.torgetSubtext}>Byns hjärta</Text>
+              {/* VM-Guld Torget Centerpiece Badge */}
+              <View
+                style={[
+                  styles.torgetBadge,
+                  {
+                    left: VM_TORGET_NODE.anchor.x - 100,
+                    top: VM_TORGET_NODE.anchor.y - 24,
+                  },
+                ]}
+              >
+                <Text style={styles.torgetText}>★ VM-GULD TORGET ★</Text>
+                <Text style={styles.torgetSubtext}>Byns hjärta</Text>
+              </View>
+
+              {/* Decorative Ambient Mini-Runners (Ä3) */}
+              <AmbientRunnerLayer runners={MOCK_AMBIENT_RUNNERS} />
+
+              {/* 10 Sports Arena Nodes with Transparent Retina Mascots */}
+              {ARENA_NODES.map((node) => {
+                const summary = overview.arenas.find((a) => a.sport === node.sport);
+                return (
+                  <ArenaNode
+                    key={node.id}
+                    node={node}
+                    summary={summary}
+                    isSelected={node.id === selectedArenaId}
+                    onSelectArena={handleSelectArena}
+                  />
+                );
+              })}
+            </Animated.View>
           </View>
 
-          {/* Decorative Ambient Mini-Runners (Ä3) */}
-          <AmbientRunnerLayer runners={MOCK_AMBIENT_RUNNERS} />
-
-          {/* 10 Sports Arena Nodes with Transparent Retina Mascots */}
-          {ARENA_NODES.map((node) => {
-            const summary = overview.arenas.find((a) => a.sport === node.sport);
-            return (
-              <ArenaNode
-                key={node.id}
-                node={node}
-                summary={summary}
-                isSelected={node.id === selectedArenaId}
-                onSelectArena={handleSelectArena}
-              />
-            );
-          })}
-        </Animated.View>
-      </View>
-
-      {/* Quick Zoom Controls Floating at bottom-right */}
-      <View style={styles.zoomControls}>
-        <Pressable
-          onPress={() => handleZoom(0.20)}
-          style={({ pressed }) => [styles.zoomBtn, pressed && styles.buttonPressed]}
-          accessibilityRole="button"
-          accessibilityLabel="Zooma in"
-        >
-          <Text style={styles.zoomBtnText}>＋</Text>
-        </Pressable>
-        <Pressable
-          onPress={() => handleZoom(-0.20)}
-          style={({ pressed }) => [styles.zoomBtn, pressed && styles.buttonPressed]}
-          accessibilityRole="button"
-          accessibilityLabel="Zooma ut"
-        >
-          <Text style={styles.zoomBtnText}>－</Text>
-        </Pressable>
-        <Pressable
-          onPress={handleResetCamera}
-          style={({ pressed }) => [styles.zoomBtn, pressed && styles.buttonPressed]}
-          accessibilityRole="button"
-          accessibilityLabel="Återställ kamera"
-        >
-          <Text style={styles.zoomBtnResetText}>⟲</Text>
-        </Pressable>
-      </View>
+          {/* Quick Zoom Controls Floating at bottom-right */}
+          <View style={styles.zoomControls}>
+            <Pressable
+              onPress={() => handleZoom(0.20)}
+              style={({ pressed }) => [styles.zoomBtn, pressed && styles.buttonPressed]}
+              accessibilityRole="button"
+              accessibilityLabel="Zooma in"
+            >
+              <Text style={styles.zoomBtnText}>＋</Text>
+            </Pressable>
+            <Pressable
+              onPress={() => handleZoom(-0.20)}
+              style={({ pressed }) => [styles.zoomBtn, pressed && styles.buttonPressed]}
+              accessibilityRole="button"
+              accessibilityLabel="Zooma ut"
+            >
+              <Text style={styles.zoomBtnText}>－</Text>
+            </Pressable>
+            <Pressable
+              onPress={handleResetCamera}
+              style={({ pressed }) => [styles.zoomBtn, pressed && styles.buttonPressed]}
+              accessibilityRole="button"
+              accessibilityLabel="Återställ kamera"
+            >
+              <Text style={styles.zoomBtnResetText}>⟲</Text>
+            </Pressable>
+          </View>
+        </>
+      )}
 
       {/* Screen 2: Interactive Arena Drill Sheet with Snap Points (0%, 48%, 90%) and Backdrop */}
       {selectedArenaSummary && !showZonesScreen && (
@@ -578,6 +620,11 @@ const styles = StyleSheet.create({
     fontSize: 10,
     marginTop: 1,
   },
+  topActionsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
   toggleButton: {
     backgroundColor: 'rgba(27, 27, 58, 0.90)',
     paddingVertical: 8,
@@ -588,6 +635,14 @@ const styles = StyleSheet.create({
   },
   toggleButtonText: {
     color: colors.gold,
+    fontFamily: fonts.bodyBold,
+    fontSize: 12,
+  },
+  toggle3DButton: {
+    borderColor: '#FF6B35',
+  },
+  toggle3DButtonText: {
+    color: '#FF6B35',
     fontFamily: fonts.bodyBold,
     fontSize: 12,
   },

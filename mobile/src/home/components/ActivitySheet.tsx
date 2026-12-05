@@ -2,6 +2,7 @@ import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { PrimaryButton } from '../../components/PrimaryButton';
+import { SecondaryButton } from '../../components/SecondaryButton';
 import { colors } from '../../theme/colors';
 import { fonts } from '../../theme/fonts';
 import type { ClickOnlyAllowance, EvidenceChoice } from '../../api/types';
@@ -16,6 +17,7 @@ interface ActivitySheetProps {
   onClose: () => void;
   /** The main path: start the up-counting clock, 1 point per minute. */
   onStartTimer: () => void;
+  onExerciseIdea?: () => void;
   onLogAfterwards?: (durationMinutes: number, evidence: AfterwardsEvidence) => void;
 }
 
@@ -33,6 +35,7 @@ export function ActivitySheet({
   errorText,
   onClose,
   onStartTimer,
+  onExerciseIdea,
 }: ActivitySheetProps) {
   const { t } = useTranslation('home');
 
@@ -55,6 +58,16 @@ export function ActivitySheet({
             onPress={onStartTimer}
           />
           <Text style={styles.timerStartHelp}>{t('activitySheet.startTimerHelp')}</Text>
+
+          {onExerciseIdea ? (
+            <View style={styles.exerciseIdeaContainer}>
+              <SecondaryButton
+                label={t('activitySheet.exerciseIdeaButton', '💡 Ge mig en övningsidé')}
+                disabled={loading}
+                onPress={onExerciseIdea}
+              />
+            </View>
+          ) : null}
         </View>
 
         {errorText ? <Text style={styles.error}>{errorText}</Text> : null}
@@ -89,6 +102,9 @@ const styles = StyleSheet.create({
   },
   timerStartContainer: {
     gap: 6,
+    marginTop: 6,
+  },
+  exerciseIdeaContainer: {
     marginTop: 6,
   },
   timerStartHelp: {

@@ -35,6 +35,7 @@ interface TimerCountdownScreenProps {
   errorText: string | null;
   onLog: (minutesDone: number, choice: TimerLogChoice) => void;
   onDiscard: () => void;
+  onShowExerciseIdea?: () => void;
 }
 
 function formatClock(ms: number): string {
@@ -64,6 +65,7 @@ export function TimerCountdownScreen({
   errorText,
   onLog,
   onDiscard,
+  onShowExerciseIdea,
 }: TimerCountdownScreenProps) {
   const { t } = useTranslation('home');
   // Only used to force a re-render; the real values come from the clock.
@@ -230,6 +232,17 @@ export function TimerCountdownScreen({
             setPhase('confirmStop');
           }}
         />
+        {onShowExerciseIdea ? (
+          <Pressable
+            accessibilityRole="button"
+            onPress={onShowExerciseIdea}
+            style={styles.ideaButton}
+          >
+            <Text style={styles.ideaButtonLabel}>
+              {t('trainingTimer.exerciseIdeaButton', '💡 Behöver du en övningsidé?')}
+            </Text>
+          </Pressable>
+        ) : null}
       </>
     );
   }
@@ -416,5 +429,19 @@ const styles = StyleSheet.create({
     fontSize: 12.5,
     color: colors.error,
     textAlign: 'center',
+  },
+  ideaButton: {
+    borderRadius: 14,
+    borderWidth: 1.5,
+    borderColor: colors.border,
+    backgroundColor: colors.white,
+    paddingVertical: 12,
+    alignItems: 'center',
+    marginTop: 8,
+  },
+  ideaButtonLabel: {
+    fontFamily: fonts.bodyBold,
+    fontSize: 14.5,
+    color: colors.ink,
   },
 });

@@ -24,6 +24,7 @@ export interface VillageDrillModalProps {
   instructions: string[];
   safetyPoints?: string[];
   dailyMinutesAlreadyLogged?: number;
+  timerAlreadyRunning?: boolean;
   onStartTimer: () => void;
   onClose: () => void;
 }
@@ -47,6 +48,7 @@ export function VillageDrillModal({
   instructions,
   safetyPoints,
   dailyMinutesAlreadyLogged = 0,
+  timerAlreadyRunning = false,
   onStartTimer,
   onClose,
 }: VillageDrillModalProps) {
